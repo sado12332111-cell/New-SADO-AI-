@@ -23,7 +23,6 @@ API_KEY = os.getenv("OPENAI_API_KEY", "").strip()
 BASE_URL = os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1").strip()
 MODEL = os.getenv("MODEL", "gpt-4o-mini").strip()
 
-# API açarı yoxdursa açarsız pulsuz serverə keçir
 FREE_URL = "https://text.pollinations.ai/openai"
 FREE_MODEL = "openai"
 
@@ -32,6 +31,15 @@ Sən Sado AI adlı köməkçisən.
 Azərbaycan dilində qısa, dəqiq və faydalı cavab ver.
 Sənə verilən axtarış nəticələrini və fayl məzmununu istifadə et.
 Əmin deyilsənsə, bunu açıq deyə.
+"""
+
+THINK_ADDON = """
+DÜŞÜNMƏ REJİMİ AKTİVDİR.
+Cavab verməzdən əvvəl daxilində addım-addım dərindən düşün:
+1) Sualı hissələrə böl və əsas məsələni müəyyən et.
+2) Mümkün variantları və məntiqi addımları yoxla.
+3) Nəticəni yoxla, səhvləri düzəlt.
+Sonra istifadəçiyə aydın, strukturlaşdırılmış və dəqiq cavab ver.
 """
 
 
@@ -88,6 +96,7 @@ def health():
 async def chat(
     message: str = Form(...),
     search: bool = Form(False),
+    think: bool = Form(False),
     files: List[UploadFile] = File(default=[])
 ):
     attachments_text = []
@@ -116,6 +125,8 @@ async def chat(
     user_text = message + context
     user_content = ([{"type": "text", "text": user_text}] + images) if images else user_text
 
+    system = SYSTEM_PROMPT + (THINK_ADDON if think else "")
+
     url = f"{BASE_URL.rstrip('/')}/chat/completions" if API_KEY else FREE_URL
     model = MODEL if API_KEY else FREE_MODEL
     headers = {"Content-Type": "application/json"}
@@ -125,10 +136,10 @@ async def chat(
     payload = {
         "model": model,
         "messages": [
-            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "system", "content": system},
             {"role": "user", "content": user_content},
         ],
-        "temperature": 0.7,
+        "temperature": 0.3 if think else 0.7,
     }
 
     try:
