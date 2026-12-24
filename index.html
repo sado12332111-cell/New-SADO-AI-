@@ -189,26 +189,15 @@
       overflow: hidden;
       flex-shrink: 0;
     }
-    .user-avatar img { width: 100%; height: 100%; object-fit: cover; }
 
-    .user-info {
-      flex: 1;
-      min-width: 0;
-    }
+    .user-info { flex: 1; min-width: 0; }
     .user-info .u-name {
-      font-size: 13px;
-      font-weight: 600;
-      color: #fff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: 13px; font-weight: 600; color: #fff;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .user-info .u-email {
-      font-size: 11px;
-      color: #9ca3af;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: 11px; color: #9ca3af;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
 
     .logout-btn {
@@ -376,6 +365,26 @@
       color: #991b1b;
     }
 
+    /* Şəkillər mesajın içində */
+    .msg-images {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .msg-images img {
+      max-width: 220px;
+      max-height: 220px;
+      border-radius: 12px;
+      object-fit: cover;
+      cursor: pointer;
+      border: 2px solid rgba(255,255,255,0.6);
+      background: #fff;
+    }
+
+    .msg-text { white-space: pre-wrap; }
+
     .msg-files {
       margin-top: 6px;
       font-size: 12px;
@@ -481,12 +490,12 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       box-shadow: 0 8px 24px rgba(0,0,0,0.15);
-      padding: 6px;
+      padding: 8px;
       display: none;
       flex-direction: column;
       gap: 4px;
       z-index: 30;
-      min-width: 190px;
+      min-width: 210px;
     }
     .attach-menu.open { display: flex; }
 
@@ -505,6 +514,35 @@
     }
     .attach-menu button:hover { background: var(--accent-soft); color: var(--accent); }
 
+    .recent-section {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      margin-bottom: 4px;
+    }
+
+    .recent-title {
+      font-size: 12px;
+      color: var(--text-soft);
+      padding: 2px 6px 6px;
+    }
+
+    .recent-grid {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 0 4px;
+    }
+
+    .recent-grid img {
+      width: 54px;
+      height: 54px;
+      border-radius: 8px;
+      object-fit: cover;
+      cursor: pointer;
+      border: 2px solid var(--border);
+    }
+    .recent-grid img:hover { border-color: var(--accent); }
+
     .file-chip {
       display: inline-flex;
       align-items: center;
@@ -514,7 +552,7 @@
       padding: 4px 8px;
       border-radius: 8px;
       font-size: 12px;
-      max-width: 180px;
+      max-width: 190px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -522,6 +560,34 @@
     .file-chip button {
       background: none; border: none; cursor: pointer;
       color: var(--accent); font-size: 14px; line-height: 1;
+    }
+
+    .chip-img {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .chip-thumb-wrap {
+      position: relative;
+      display: inline-block;
+    }
+    .chip-thumb-wrap .rm-img {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      font-size: 12px;
+      line-height: 18px;
+      cursor: pointer;
+      padding: 0;
     }
 
     .send-btn {
@@ -543,7 +609,7 @@
 
     .hidden { display: none !important; }
 
-    /* Google login modal */
+    /* Modals */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(0,0,0,0.5);
       display: none; align-items: center; justify-content: center;
@@ -572,6 +638,18 @@
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-secondary { background: var(--bg-soft); color: var(--text); border: 1px solid var(--border); }
 
+    /* Fullscreen image preview */
+    .img-modal {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.9);
+      display: none; align-items: center; justify-content: center;
+      z-index: 200; padding: 16px;
+    }
+    .img-modal.open { display: flex; }
+    .img-modal img {
+      max-width: 100%; max-height: 100%;
+      border-radius: 8px;
+    }
+
     @media (max-width: 768px) {
       .sidebar {
         position: fixed;
@@ -594,7 +672,7 @@
       <div class="brand">
         <span class="dot"></span>
         Sado AI
-        <small>v2</small>
+        <small>v3</small>
         <button class="close-sidebar" id="closeSidebarBtn" title="Bağla">✕</button>
       </div>
 
@@ -618,7 +696,7 @@
     <main class="main">
       <div class="topbar">
         <button class="menu-btn" id="menuBtn">☰</button>
-        <h1>Sado AI <span class="badge">v2</span></h1>
+        <h1>Sado AI <span class="badge">v3</span></h1>
         <button class="close-top" id="closeTopBtn" title="Bağla">✕</button>
       </div>
 
@@ -629,6 +707,10 @@
       <div class="composer">
         <div class="composer-inner">
           <div class="attach-menu" id="attachMenu">
+            <div class="recent-section hidden" id="recentSection">
+              <div class="recent-title">Son 5 şəkil</div>
+              <div class="recent-grid" id="recentGrid"></div>
+            </div>
             <button type="button" id="pickImagesBtn">🖼️ Şəkil / Albom seç</button>
             <button type="button" id="pickFilesBtn">📄 Fayl seç (PDF, TXT...)</button>
           </div>
@@ -661,14 +743,19 @@
   <div class="modal-backdrop" id="googleModal">
     <div class="modal">
       <h3>Google hesabı ilə giriş</h3>
-      <p>Ad və e-poçtunu yaz (və ya Google hesabı məlumatlarını daxil et). Söhbətlərin hesabına bağlanacaq.</p>
-      <input type="text" id="gName" placeholder="Ad Soyad (məs. Sadiq)" />
-      <input type="email" id="gEmail" placeholder="Google e-poçt (məs. sadiq@gmail.com)" />
+      <p>Ad və e-poçtunu yaz. Söhbətlərin hesabına bağlanacaq.</p>
+      <input type="text" id="gName" placeholder="Ad Soyad" />
+      <input type="email" id="gEmail" placeholder="Google e-poçt" />
       <div class="modal-actions">
         <button class="btn-secondary" id="gCancel">İmtina</button>
         <button class="btn-primary" id="gLogin">Daxil ol</button>
       </div>
     </div>
+  </div>
+
+  <!-- Fullscreen image modal -->
+  <div class="img-modal" id="imgModal">
+    <img id="imgModalSrc" src="" alt="preview" />
   </div>
 
   <script>
@@ -700,38 +787,48 @@
     const gEmail = $("gEmail");
     const gCancel = $("gCancel");
     const gLogin = $("gLogin");
+    const recentSection = $("recentSection");
+    const recentGrid = $("recentGrid");
+    const imgModal = $("imgModal");
+    const imgModalSrc = $("imgModalSrc");
 
     let searchOn = false;
     let thinkOn = false;
-    let selectedFiles = [];
+    let selectedFiles = []; // { file, name, type, isImage, previewUrl }
     let typingEl = null;
 
     /* ---------- Storage helpers ---------- */
-    const CHATS_KEY = "sado_ai_chats_v2";
-    const ACTIVE_KEY = "sado_ai_active_v2";
-    const USER_KEY = "sado_ai_user_v2";
+    const CHATS_KEY = "sado_ai_chats_v3";
+    const ACTIVE_KEY = "sado_ai_active_v3";
+    const USER_KEY = "sado_ai_user_v3";
+    const RECENT_IMG_KEY = "sado_ai_recent_imgs_v3";
 
     function loadChats() {
       try { return JSON.parse(localStorage.getItem(CHATS_KEY) || "[]"); }
       catch { return []; }
     }
-
     function saveChats(chats) {
-      localStorage.setItem(CHATS_KEY, JSON.stringify(chats));
+      try { localStorage.setItem(CHATS_KEY, JSON.stringify(chats)); } catch {}
     }
-
     function loadUser() {
       try { return JSON.parse(localStorage.getItem(USER_KEY) || "null"); }
       catch { return null; }
     }
-
     function saveUser(user) {
       if (user) localStorage.setItem(USER_KEY, JSON.stringify(user));
       else localStorage.removeItem(USER_KEY);
     }
+    function loadRecentImages() {
+      try { return JSON.parse(localStorage.getItem(RECENT_IMG_KEY) || "[]"); }
+      catch { return []; }
+    }
+    function saveRecentImages() {
+      try { localStorage.setItem(RECENT_IMG_KEY, JSON.stringify(recentImages)); } catch {}
+    }
 
     let chats = loadChats();
     let activeChatId = localStorage.getItem(ACTIVE_KEY);
+    let recentImages = loadRecentImages(); // [{ name, dataUrl }]
 
     if (!chats.length) {
       const first = createChatObject("Yeni söhbət");
@@ -740,7 +837,6 @@
       saveChats(chats);
       localStorage.setItem(ACTIVE_KEY, activeChatId);
     }
-
     if (!chats.find(c => c.id === activeChatId)) {
       activeChatId = chats[0].id;
       localStorage.setItem(ACTIVE_KEY, activeChatId);
@@ -754,9 +850,50 @@
         createdAt: Date.now()
       };
     }
-
     function getActiveChat() {
       return chats.find(c => c.id === activeChatId) || chats[0];
+    }
+
+    /* ---------- Image helpers ---------- */
+    function openImageModal(src) {
+      imgModalSrc.src = src;
+      imgModal.classList.add("open");
+    }
+    imgModal.addEventListener("click", () => imgModal.classList.remove("open"));
+
+    function makeThumb(file, maxSide = 360, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width, h = img.height;
+            if (w > h && w > maxSide) {
+              h = Math.round(h * maxSide / w);
+              w = maxSide;
+            } else if (h >= w && h > maxSide) {
+              w = Math.round(w * maxSide / h);
+              h = maxSide;
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function dataUrlToFile(dataUrl, filename) {
+      const res = await fetch(dataUrl);
+      const blob = await res.blob();
+      return new File([blob], filename || "sekil.jpg", { type: blob.type || "image/jpeg" });
     }
 
     /* ---------- Sidebar ---------- */
@@ -764,7 +901,6 @@
       sidebar.classList.add("open");
       backdrop.classList.add("open");
     }
-
     function closeSidebar() {
       sidebar.classList.remove("open");
       backdrop.classList.remove("open");
@@ -780,7 +916,6 @@
 
     function renderSidebar() {
       sidebarList.innerHTML = "";
-
       chats.slice().reverse().forEach((c) => {
         const item = document.createElement("div");
         item.className = "sidebar-item" + (c.id === activeChatId ? " active" : "");
@@ -886,15 +1021,12 @@
           </svg>
           Google ilə giriş
         `;
-        btn.onclick = () => {
-          googleModal.classList.add("open");
-        };
+        btn.onclick = () => googleModal.classList.add("open");
         userBox.appendChild(btn);
       }
     }
 
     gCancel.addEventListener("click", () => googleModal.classList.remove("open"));
-
     gLogin.addEventListener("click", () => {
       const name = gName.value.trim() || "Google İstifadəçi";
       const email = gEmail.value.trim() || "istifadeci@gmail.com";
@@ -926,7 +1058,7 @@
           <p>Sual ver, şəkil/albom və ya fayl yüklə, 🧠 Düşün rejimini yoxla.</p>
           <div class="suggestions">
             <div class="suggestion">Bu gün hava necədir?</div>
-            <div class="suggestion">PDF faylımı izah et</div>
+            <div class="suggestion">Şəkildəki mətni tərcümə et</div>
             <div class="suggestion">Məsələni addım-addım həll et</div>
             <div class="suggestion">Qısa şeir yaz</div>
           </div>
@@ -937,30 +1069,60 @@
       }
 
       c.messages.forEach(m => {
-        const row = document.createElement("div");
-        row.className = "row " + (m.role === "user" ? "user" : "bot");
-
-        const avatar = document.createElement("div");
-        avatar.className = "avatar " + (m.role === "user" ? "user" : "bot");
-        avatar.textContent = m.role === "user" ? "S" : "AI";
-
-        const bubble = document.createElement("div");
-        bubble.className = "bubble";
-        bubble.textContent = m.content || "";
-
-        if (m.files && m.files.length) {
-          const fdiv = document.createElement("div");
-          fdiv.className = "msg-files";
-          fdiv.textContent = "📎 " + m.files.join(", ");
-          bubble.appendChild(fdiv);
-        }
-
-        row.appendChild(avatar);
-        row.appendChild(bubble);
-        chatInner.appendChild(row);
+        renderMessageRow(m.role, m.content, m.files, m.images);
       });
 
       chat.scrollTop = chat.scrollHeight;
+    }
+
+    function renderMessageRow(role, content, filesList, imagesList) {
+      const row = document.createElement("div");
+      row.className = "row " + (role === "user" ? "user" : "bot");
+
+      const avatar = document.createElement("div");
+      avatar.className = "avatar " + (role === "user" ? "user" : "bot");
+      avatar.textContent = role === "user" ? "S" : "AI";
+
+      const bubble = document.createElement("div");
+      bubble.className = "bubble";
+
+      if (imagesList && imagesList.length) {
+        const imgWrap = document.createElement("div");
+        imgWrap.className = "msg-images";
+        imagesList.forEach(src => {
+          const im = document.createElement("img");
+          im.src = src;
+          im.alt = "şəkil";
+          im.onclick = () => openImageModal(src);
+          imgWrap.appendChild(im);
+        });
+        bubble.appendChild(imgWrap);
+      }
+
+      if (content) {
+        if (imagesList && imagesList.length) {
+          const txt = document.createElement("div");
+          txt.className = "msg-text";
+          txt.textContent = content;
+          bubble.appendChild(txt);
+        } else {
+          bubble.textContent = content;
+        }
+      }
+
+      const nonImgFiles = (filesList || []).filter(n => !/\.(jpg|jpeg|png|webp|gif|bmp|heic)$/i.test(n));
+      if (nonImgFiles.length) {
+        const fdiv = document.createElement("div");
+        fdiv.className = "msg-files";
+        fdiv.textContent = "📎 " + nonImgFiles.join(", ");
+        bubble.appendChild(fdiv);
+      }
+
+      row.appendChild(avatar);
+      row.appendChild(bubble);
+      chatInner.appendChild(row);
+      chat.scrollTop = chat.scrollHeight;
+      return { row, bubble };
     }
 
     function bindSuggestions() {
@@ -977,7 +1139,7 @@
     message.addEventListener("input", () => {
       message.style.height = "auto";
       message.style.height = Math.min(message.scrollHeight, 150) + "px";
-      sendBtn.disabled = message.value.trim().length === 0;
+      sendBtn.disabled = message.value.trim().length === 0 && selectedFiles.length === 0;
     });
 
     message.addEventListener("keydown", (e) => {
@@ -999,6 +1161,7 @@
 
     plusBtn.addEventListener("click", (e) => {
       e.stopPropagation();
+      renderRecentImages();
       attachMenu.classList.toggle("open");
     });
 
@@ -1018,65 +1181,94 @@
       fileInput.click();
     });
 
-    imageInput.addEventListener("change", () => {
-      for (const f of imageInput.files) selectedFiles.push(f);
-      imageInput.value = "";
+    async function addFiles(fileList) {
+      for (const f of fileList) {
+        const isImg = (f.type || "").startsWith("image/");
+        let previewUrl = "";
+        if (isImg) {
+          try { previewUrl = await makeThumb(f, 360, 0.72); } catch {}
+        }
+        selectedFiles.push({
+          file: f,
+          name: f.name,
+          type: f.type || "",
+          isImage: isImg,
+          previewUrl
+        });
+      }
       renderChips();
+      sendBtn.disabled = message.value.trim().length === 0 && selectedFiles.length === 0;
+    }
+
+    imageInput.addEventListener("change", async () => {
+      const arr = Array.from(imageInput.files || []);
+      imageInput.value = "";
+      await addFiles(arr);
     });
 
-    fileInput.addEventListener("change", () => {
-      for (const f of fileInput.files) selectedFiles.push(f);
+    fileInput.addEventListener("change", async () => {
+      const arr = Array.from(fileInput.files || []);
       fileInput.value = "";
-      renderChips();
+      await addFiles(arr);
     });
 
     function renderChips() {
       chips.innerHTML = "";
-      selectedFiles.forEach((f, idx) => {
-        const chip = document.createElement("span");
-        chip.className = "file-chip";
-        const isImg = (f.type || "").startsWith("image/");
-        chip.innerHTML = `${isImg ? "🖼️" : "📄"} ${escapeHtml(f.name)} <button data-idx="${idx}">×</button>`;
-        chip.querySelector("button").onclick = () => {
-          selectedFiles.splice(idx, 1);
-          renderChips();
+      selectedFiles.forEach((item, idx) => {
+        if (item.isImage && item.previewUrl) {
+          const wrap = document.createElement("span");
+          wrap.className = "chip-thumb-wrap";
+          wrap.innerHTML = `<img class="chip-img" src="${item.previewUrl}" alt="önizləmə" />
+            <button class="rm-img" data-idx="${idx}">×</button>`;
+          wrap.querySelector("img").onclick = () => openImageModal(item.previewUrl);
+          wrap.querySelector("button").onclick = () => {
+            selectedFiles.splice(idx, 1);
+            renderChips();
+            sendBtn.disabled = message.value.trim().length === 0 && selectedFiles.length === 0;
+          };
+          chips.appendChild(wrap);
+        } else {
+          const chip = document.createElement("span");
+          chip.className = "file-chip";
+          chip.innerHTML = `📄 ${escapeHtml(item.name)} <button data-idx="${idx}">×</button>`;
+          chip.querySelector("button").onclick = () => {
+            selectedFiles.splice(idx, 1);
+            renderChips();
+            sendBtn.disabled = message.value.trim().length === 0 && selectedFiles.length === 0;
+          };
+          chips.appendChild(chip);
+        }
+      });
+    }
+
+    /* ---------- Recent 5 images ---------- */
+    function renderRecentImages() {
+      if (!recentImages.length) {
+        recentSection.classList.add("hidden");
+        recentGrid.innerHTML = "";
+        return;
+      }
+      recentSection.classList.remove("hidden");
+      recentGrid.innerHTML = "";
+
+      recentImages.slice(0, 5).forEach((item) => {
+        const im = document.createElement("img");
+        im.src = item.dataUrl;
+        im.title = item.name || "Şəkil";
+        im.onclick = async () => {
+          attachMenu.classList.remove("open");
+          try {
+            const file = await dataUrlToFile(item.dataUrl, item.name || "sekil.jpg");
+            await addFiles([file]);
+          } catch {}
         };
-        chips.appendChild(chip);
+        recentGrid.appendChild(im);
       });
     }
 
     /* ---------- Send ---------- */
-    function appendMessageToUI(role, content, filesList) {
-      const emptyEl = chatInner.querySelector(".empty");
-      if (emptyEl) emptyEl.remove();
-
-      const row = document.createElement("div");
-      row.className = "row " + (role === "user" ? "user" : "bot");
-
-      const avatar = document.createElement("div");
-      avatar.className = "avatar " + (role === "user" ? "user" : "bot");
-      avatar.textContent = role === "user" ? "S" : "AI";
-
-      const bubble = document.createElement("div");
-      bubble.className = "bubble";
-      bubble.textContent = content;
-
-      if (filesList && filesList.length) {
-        const fdiv = document.createElement("div");
-        fdiv.className = "msg-files";
-        fdiv.textContent = "📎 " + filesList.join(", ");
-        bubble.appendChild(fdiv);
-      }
-
-      row.appendChild(avatar);
-      row.appendChild(bubble);
-      chatInner.appendChild(row);
-      chat.scrollTop = chat.scrollHeight;
-      return { row, bubble };
-    }
-
     function showTyping() {
-      const { row, bubble } = appendMessageToUI("assistant", "");
+      const { row, bubble } = renderMessageRow("assistant", "", [], []);
       const label = thinkOn ? "🧠 Dərindən düşünür" : "Yazır";
       bubble.innerHTML = `${label} <span class="typing"><span></span><span></span><span></span></span>`;
       typingEl = { row, bubble };
@@ -1084,23 +1276,41 @@
 
     async function send() {
       const text = message.value.trim();
-      if (!text) return;
+      if (!text && !selectedFiles.length) return;
 
       const c = getActiveChat();
 
-      const filesToSend = [...selectedFiles];
-      const fileNames = filesToSend.map(f => f.name);
+      const filesToSend = selectedFiles.map(x => x.file);
+      const fileNames = selectedFiles.map(x => x.name);
+      const imagesPreview = selectedFiles.filter(x => x.isImage && x.previewUrl).map(x => x.previewUrl);
 
-      // first user message -> update chat title
+      const displayText = text || (imagesPreview.length ? "Şəkli oxu və izah et" : "Faylı oxu");
+
       if (c.messages.length === 0) {
-        c.title = text.slice(0, 28) + (text.length > 28 ? "..." : "");
+        c.title = displayText.slice(0, 28) + (displayText.length > 28 ? "..." : "");
       }
 
-      c.messages.push({ role: "user", content: text, files: fileNames });
+      c.messages.push({
+        role: "user",
+        content: displayText,
+        files: fileNames,
+        images: imagesPreview
+      });
       saveChats(chats);
       renderSidebar();
 
-      appendMessageToUI("user", text, fileNames);
+      // mesajı ekrana əlavə et (şəkillərlə birlikdə)
+      renderMessageRow("user", displayText, fileNames, imagesPreview);
+
+      // Son 5 şəkil siyahısına əlavə et
+      if (imagesPreview.length) {
+        const imgMeta = selectedFiles.filter(x => x.isImage);
+        imgMeta.forEach((it, i) => {
+          recentImages.unshift({ name: it.name, dataUrl: it.previewUrl });
+        });
+        recentImages = recentImages.slice(0, 5);
+        saveRecentImages();
+      }
 
       message.value = "";
       message.style.height = "auto";
@@ -1112,7 +1322,7 @@
       showTyping();
 
       const formData = new FormData();
-      formData.append("message", text);
+      formData.append("message", displayText);
       formData.append("search", searchOn);
       formData.append("think", thinkOn);
       filesToSend.forEach((f) => formData.append("files", f));
@@ -1143,7 +1353,7 @@
         c.messages.push({ role: "assistant", content: errText });
         saveChats(chats);
       } finally {
-        sendBtn.disabled = message.value.trim().length === 0;
+        sendBtn.disabled = message.value.trim().length === 0 && selectedFiles.length === 0;
         chat.scrollTop = chat.scrollHeight;
         typingEl = null;
       }
