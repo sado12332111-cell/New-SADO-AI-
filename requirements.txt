@@ -4,3 +4,4 @@ python-multipart
 httpx
 duckduckgo-search
 pypdf
+Pillow
