@@ -9,6 +9,7 @@ from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 from duckduckgo_search import DDGS
 from pypdf import PdfReader
+from PIL import Image
 
 app = FastAPI()
 
@@ -29,17 +30,13 @@ FREE_MODEL = "openai"
 SYSTEM_PROMPT = """
 Sən Sado AI adlı köməkçisən.
 Azərbaycan dilində qısa, dəqiq və faydalı cavab ver.
-Sənə verilən axtarış nəticələrini və fayl məzmununu istifadə et.
+Sənə verilən axtarış nəticələrini, şəkil və fayl məzmununu istifadə et.
 Əmin deyilsənsə, bunu açıq deyə.
 """
 
 THINK_ADDON = """
 DÜŞÜNMƏ REJİMİ AKTİVDİR.
-Cavab verməzdən əvvəl daxilində addım-addım dərindən düşün:
-1) Sualı hissələrə böl və əsas məsələni müəyyən et.
-2) Mümkün variantları və məntiqi addımları yoxla.
-3) Nəticəni yoxla, səhvləri düzəlt.
-Sonra istifadəçiyə aydın, strukturlaşdırılmış və dəqiq cavab ver.
+Cavab verməzdən əvvəl daxilində addım-addım dərindən düşün və dəqiq cavab ver.
 """
 
 
@@ -54,6 +51,31 @@ def extract_text(filename: str, data: bytes) -> str:
         except Exception as e:
             return f"PDF oxunmadı: {e}"
     return ""
+
+
+def compress_image(data: bytes):
+    """
+    Şəkli kiçildir və base64 data URL qaytarır.
+    Pulsuz API-nin 16,000 simvol limitinə sığması üçün aqressiv sıxır.
+    """
+    try:
+        img = Image.open(io.BytesIO(data))
+        if img.mode != "RGB":
+            img = img.convert("RGB")
+
+        b64 = ""
+        for max_side, quality in ((384, 45), (256, 35), (192, 25), (128, 20)):
+            copy = img.copy()
+            copy.thumbnail((max_side, max_side))
+            buf = io.BytesIO()
+            copy.save(buf, format="JPEG", quality=quality, optimize=True)
+            b64 = base64.b64encode(buf.getvalue()).decode("utf-8")
+            if len(b64) <= 6500:
+                break
+
+        return f"data:image/jpeg;base64,{b64}", b64
+    except Exception:
+        return None, None
 
 
 def search_web(query: str) -> str:
@@ -101,31 +123,61 @@ async def chat(
 ):
     attachments_text = []
     images = []
+    image_names = []
+    total_img_chars = 0
 
     for file in files:
         data = await file.read()
         content_type = file.content_type or ""
+
         if content_type.startswith("image/"):
-            b64 = base64.b64encode(data).decode("utf-8")
-            images.append({
-                "type": "image_url",
-                "image_url": {"url": f"data:{content_type};base64,{b64}"}
-            })
+            data_url, b64 = compress_image(data)
+            if data_url:
+                # Pulsuz rejimdə ümumi base64 limitini 12,000 simvolda saxla
+                if not API_KEY and total_img_chars + len(b64) > 12000:
+                    if images:
+                        attachments_text.append(
+                            f"(Şəkil {file.filename} ölçü limitinə görə göndərilmədi)"
+                        )
+                        continue
+                images.append({
+                    "type": "image_url",
+                    "image_url": {"url": data_url}
+                })
+                image_names.append(file.filename)
+                total_img_chars += len(b64)
         else:
             text = extract_text(file.filename, data)
             if text:
-                attachments_text.append(f"Fayl: {file.filename}\n{text[:8000]}")
+                attachments_text.append(f"Fayl: {file.filename}\n{text[:6000]}")
 
     context = ""
+
     if search:
-        context += f"\n\n[Axtarış nəticələri]\n{search_web(message)}"
+        sr = search_web(message)
+        context += f"\n\n[Axtarış nəticələri]\n{sr[:3000]}"
+
     if attachments_text:
-        context += "\n\n[Fayl məzmunu]\n" + "\n\n".join(attachments_text)
+        joined = "\n\n".join(attachments_text)
+        if not API_KEY:
+            joined = joined[:3000]
+        context += "\n\n[Fayl məzmunu]\n" + joined
 
     user_text = message + context
-    user_content = ([{"type": "text", "text": user_text}] + images) if images else user_text
+
+    # Pulsuz rejimdə ümumi mətn uzunluğunu da məhdudlaşdır
+    if not API_KEY and len(user_text) > 4000:
+        user_text = user_text[:4000]
+
+    if images:
+        user_content = [{"type": "text", "text": user_text}] + images
+    else:
+        user_content = user_text
 
     system = SYSTEM_PROMPT + (THINK_ADDON if think else "")
+
+    if not API_KEY and len(system) > 800:
+        system = system[:800]
 
     url = f"{BASE_URL.rstrip('/')}/chat/completions" if API_KEY else FREE_URL
     model = MODEL if API_KEY else FREE_MODEL
