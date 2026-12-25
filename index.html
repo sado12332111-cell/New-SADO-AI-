@@ -109,6 +109,7 @@
     }
     .new-chat:hover { background: #ff2a2a; }
     .new-chat:active { transform: scale(0.97); }
+    .new-chat:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .sidebar-list {
       flex: 1;
@@ -235,7 +236,6 @@
       background: var(--bg);
     }
 
-    /* KOMPAKT YUXARI PANEL */
     .topbar {
       display: flex;
       align-items: center;
@@ -298,6 +298,7 @@
     }
     .topbar .top-new:hover { background: #ff2a2a; }
     .topbar .top-new:active { transform: scale(0.95); }
+    .topbar .top-new:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .topbar .close-top {
       background: var(--bg-soft);
@@ -397,6 +398,7 @@
       flex-direction: column;
       max-width: calc(100% - 38px);
       gap: 4px;
+      min-width: 0;
     }
     .row.user .bubble-wrap { align-items: flex-end; }
 
@@ -407,8 +409,11 @@
       font-size: 14.5px;
       white-space: pre-wrap;
       word-wrap: break-word;
+      overflow-wrap: anywhere;
       transition: box-shadow 0.2s, transform 0.15s;
       position: relative;
+      width: fit-content;
+      max-width: 100%;
     }
 
     .row.user .bubble {
@@ -429,7 +434,57 @@
       color: #991b1b;
     }
 
-    /* Şəkillər mesajın YUXARISINDA (ChatGPT kimi) */
+    /* Kod blokları */
+    .code-block {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 10px;
+      margin: 8px 0;
+      overflow: hidden;
+      border: 1px solid #1e293b;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      white-space: normal;
+    }
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #1e293b;
+      padding: 4px 10px;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+    .code-copy {
+      background: #334155;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .code-copy:hover { background: var(--accent); }
+    .code-block code {
+      display: block;
+      padding: 10px 12px;
+      overflow-x: auto;
+      white-space: pre;
+      line-height: 1.45;
+    }
+    .inline-code {
+      background: #e2e8f0;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      font-size: 13px;
+    }
+    .row.user .inline-code {
+      background: rgba(255,255,255,0.25);
+      color: #fff;
+    }
+
+    /* Şəkillər mesajın yuxarısında */
     .msg-images {
       position: relative;
       margin-bottom: 8px;
@@ -494,7 +549,6 @@
       opacity: 0.85;
     }
 
-    /* Mesaj əməliyyatları: kopyala, redaktə et, yeni söhbət */
     .msg-actions {
       display: flex;
       gap: 4px;
@@ -502,6 +556,7 @@
       transform: translateY(-2px);
       transition: opacity 0.18s ease, transform 0.18s ease;
       padding: 0 2px;
+      flex-wrap: wrap;
     }
     .row:hover .msg-actions,
     .row:focus-within .msg-actions,
@@ -532,8 +587,8 @@
       background: var(--accent-soft);
       transform: translateY(-1px);
     }
+    .act-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
-    /* Redaktə qutusu */
     .edit-box {
       display: flex;
       flex-direction: column;
@@ -572,7 +627,6 @@
     .edit-save { background: var(--accent); color: #fff; }
     .edit-cancel { background: var(--bg-soft); color: var(--text); border: 1px solid var(--border) !important; }
 
-    /* Typing animasiyası */
     .typing { display: inline-flex; gap: 4px; align-items: center; height: 18px; }
     .typing span {
       width: 5px; height: 5px; border-radius: 50%;
@@ -598,7 +652,7 @@
     }
     @keyframes shimmer { to { background-position: 200% center; } }
 
-    /* BALACA, KOMPAKT COMPOSER */
+    /* Composer */
     .composer {
       border-top: 1px solid var(--border);
       padding: 6px 10px 8px;
@@ -621,6 +675,10 @@
       border-color: var(--accent);
       box-shadow: 0 0 0 3px rgba(225, 29, 29, 0.12);
     }
+    .composer-inner.busy {
+      opacity: 0.85;
+      background: #fafafa;
+    }
 
     textarea#message {
       width: 100%;
@@ -633,6 +691,10 @@
       max-height: 105px;
       padding: 2px;
       line-height: 1.35;
+    }
+    textarea#message:disabled {
+      color: #9ca3af;
+      cursor: not-allowed;
     }
 
     .composer-toolbar {
@@ -656,13 +718,14 @@
       color: var(--text-soft);
       transition: all 0.18s ease;
     }
-    .tool-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .tool-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
     .tool-btn.active {
       background: var(--accent-soft);
       border-color: var(--accent);
       color: var(--accent);
       font-weight: 600;
     }
+    .tool-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .plus-btn {
       width: 28px;
@@ -679,7 +742,8 @@
       justify-content: center;
       transition: all 0.15s;
     }
-    .plus-btn:hover { border-color: var(--accent); color: var(--accent); transform: rotate(90deg); }
+    .plus-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); transform: rotate(90deg); }
+    .plus-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .attach-menu {
       position: absolute;
@@ -694,7 +758,7 @@
       flex-direction: column;
       gap: 4px;
       z-index: 30;
-      min-width: 200px;
+      min-width: 210px;
     }
     .attach-menu.open {
       display: flex;
@@ -719,7 +783,8 @@
       gap: 8px;
       color: var(--text);
     }
-    .attach-menu button:hover { background: var(--accent-soft); color: var(--accent); }
+    .attach-menu button:hover:not(:disabled) { background: var(--accent-soft); color: var(--accent); }
+    .attach-menu button:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .recent-section {
       border-bottom: 1px solid var(--border);
@@ -775,10 +840,21 @@
       cursor: pointer;
       transition: background 0.15s, transform 0.1s;
     }
-    .send-btn:hover { background: #ff2a2a; }
-    .send-btn:active { transform: scale(0.92); }
+    .send-btn:hover:not(:disabled) { background: #ff2a2a; }
+    .send-btn:active:not(:disabled) { transform: scale(0.92); }
     .send-btn:disabled { opacity: 0.4; cursor: not-allowed; }
     .send-btn svg { width: 16px; height: 16px; }
+
+    .send-btn.loading {
+      background: #9ca3af;
+      cursor: wait;
+    }
+    .send-btn.loading svg {
+      animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
 
     .hidden { display: none !important; }
 
@@ -813,7 +889,6 @@
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-secondary { background: var(--bg-soft); color: var(--text); border: 1px solid var(--border); }
 
-    /* Fullscreen image preview */
     .img-modal {
       position: fixed; inset: 0; background: rgba(0,0,0,0.92);
       display: none; align-items: center; justify-content: center;
@@ -826,7 +901,6 @@
       animation: zoomIn 0.22s ease;
     }
 
-    /* Toast bildirişi */
     .toast {
       position: fixed;
       bottom: 74px;
@@ -843,6 +917,7 @@
       transition: opacity 0.22s ease, transform 0.22s ease;
       z-index: 300;
       box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+      white-space: nowrap;
     }
     .toast.show {
       opacity: 1;
@@ -870,7 +945,7 @@
       <div class="brand">
         <span class="dot"></span>
         Sado AI
-        <small>v5</small>
+        <small>v6</small>
         <button class="close-sidebar" id="closeSidebarBtn" title="Bağla">✕</button>
       </div>
 
@@ -883,13 +958,13 @@
 
       <div class="sidebar-list" id="sidebarList"></div>
       <div class="user-box" id="userBox"></div>
-      <div class="sidebar-footer">🧠 Düşün • 🌐 Axtarış • 📎 Şəkil/Fayl</div>
+      <div class="sidebar-footer">🧠 Düşün • 🌐 Axtarış • 📎 Fayl/Kod/Şəkil</div>
     </aside>
 
     <main class="main">
       <div class="topbar">
         <button class="menu-btn" id="menuBtn" title="Menyu">☰</button>
-        <h1>Sado AI <span class="badge">v5</span></h1>
+        <h1>Sado AI <span class="badge">v6</span></h1>
         <button class="top-new" id="topNewBtn" title="Yeni söhbət">+ Yeni</button>
         <button class="close-top" id="closeTopBtn" title="Bağla">✕</button>
       </div>
@@ -899,14 +974,14 @@
       </div>
 
       <div class="composer">
-        <div class="composer-inner">
+        <div class="composer-inner" id="composerInner">
           <div class="attach-menu" id="attachMenu">
             <div class="recent-section hidden" id="recentSection">
               <div class="recent-title">Son 5 şəkil</div>
               <div class="recent-grid" id="recentGrid"></div>
             </div>
             <button type="button" id="pickImagesBtn">🖼️ Şəkil / Albom seç</button>
-            <button type="button" id="pickFilesBtn">📄 Fayl seç (PDF, TXT...)</button>
+            <button type="button" id="pickFilesBtn">📄 Fayl / Kod seç (PDF, PY, JS...)</button>
           </div>
 
           <textarea id="message" rows="1" placeholder="Sado AI-yə mesaj yaz..."></textarea>
@@ -986,16 +1061,18 @@
     const imgModal = $("imgModal");
     const imgModalSrc = $("imgModalSrc");
     const toastEl = $("toast");
+    const composerInner = $("composerInner");
 
     let searchOn = false;
     let thinkOn = false;
     let selectedFiles = [];
     let typingEl = null;
+    let isBusy = false;
 
-    const CHATS_KEY = "sado_ai_chats_v5";
-    const ACTIVE_KEY = "sado_ai_active_v5";
-    const USER_KEY = "sado_ai_user_v5";
-    const RECENT_IMG_KEY = "sado_ai_recent_imgs_v5";
+    const CHATS_KEY = "sado_ai_chats_v6";
+    const ACTIVE_KEY = "sado_ai_active_v6";
+    const USER_KEY = "sado_ai_user_v6";
+    const RECENT_IMG_KEY = "sado_ai_recent_imgs_v6";
 
     function loadChats() {
       try { return JSON.parse(localStorage.getItem(CHATS_KEY) || "[]"); }
@@ -1074,7 +1151,32 @@
       toastEl.textContent = msg;
       toastEl.classList.add("show");
       clearTimeout(toastEl._t);
-      toastEl._t = setTimeout(() => toastEl.classList.remove("show"), 1600);
+      toastEl._t = setTimeout(() => toastEl.classList.remove("show"), 1700);
+    }
+
+    function setBusy(busy) {
+      isBusy = busy;
+      message.disabled = busy;
+      plusBtn.disabled = busy;
+      searchBtn.disabled = busy;
+      thinkBtn.disabled = busy;
+      imageInput.disabled = busy;
+      fileInput.disabled = busy;
+      pickImagesBtn.disabled = busy;
+      pickFilesBtn.disabled = busy;
+      newChatBtn.disabled = busy;
+      topNewBtn.disabled = busy;
+      sendBtn.classList.toggle("loading", busy);
+      composerInner.classList.toggle("busy", busy);
+
+      if (busy) {
+        message.placeholder = "Cavab gözlənilir...";
+        sendBtn.disabled = true;
+        attachMenu.classList.remove("open");
+      } else {
+        message.placeholder = "Sado AI-yə mesaj yaz...";
+        updateSendBtn();
+      }
     }
 
     function openImageModal(src) {
@@ -1155,6 +1257,10 @@
         del.title = "Sil";
         del.onclick = (e) => {
           e.stopPropagation();
+          if (isBusy) {
+            showToast("Cavab gözlənilir...");
+            return;
+          }
           deleteChat(c.id);
         };
 
@@ -1162,6 +1268,10 @@
         item.appendChild(del);
 
         item.onclick = () => {
+          if (isBusy) {
+            showToast("Cavab gözlənilir...");
+            return;
+          }
           activeChatId = c.id;
           localStorage.setItem(ACTIVE_KEY, activeChatId);
           renderSidebar();
@@ -1187,6 +1297,10 @@
     }
 
     function startNewChat() {
+      if (isBusy) {
+        showToast("Cavab gözlənilir...");
+        return;
+      }
       const c = createChatObject("Yeni söhbət");
       chats.push(c);
       activeChatId = c.id;
@@ -1267,6 +1381,16 @@
         .replaceAll('"', "&quot;");
     }
 
+    function formatContent(raw) {
+      let s = escapeHtml(raw || "");
+      s = s.replace(/```([\w+-]*)\r?\n?([\s\S]*?)```/g, (m, lang, code) => {
+        const label = (lang || "kod").trim() || "kod";
+        return `<pre class="code-block"><div class="code-head"><span>${label}</span><button type="button" class="code-copy">📋 Kopyala</button></div><code>${code.replace(/^\n+|\n+$/g, "")}</code></pre>`;
+      });
+      s = s.replace(/`([^`\n]+)`/g, `<code class="inline-code">$1</code>`);
+      return s;
+    }
+
     function renderActiveChat() {
       const c = getActiveChat();
       chatInner.innerHTML = "";
@@ -1276,12 +1400,12 @@
         empty.className = "empty";
         empty.innerHTML = `
           <h2>Salam, mən Sado AI</h2>
-          <p>Sual ver, şəkil/albom və ya fayl yüklə, 🧠 Düşün rejimini yoxla.</p>
+          <p>Sual ver, şəkil/albom, fayl/kod yüklə, 🧠 Düşün rejimini yoxla.</p>
           <div class="suggestions">
             <div class="suggestion">Bu gün hava necədir?</div>
             <div class="suggestion">Şəkildəki mətni tərcümə et</div>
             <div class="suggestion">Məsələni addım-addım həll et</div>
-            <div class="suggestion">Qısa şeir yaz</div>
+            <div class="suggestion">Python kodu yaz</div>
           </div>
         `;
         chatInner.appendChild(empty);
@@ -1313,23 +1437,34 @@
           btn.innerHTML = "✓ Kopyalandı";
           setTimeout(() => { btn.innerHTML = old; }, 1200);
         }
-        showToast("Mesaj kopyalandı ✓");
+        showToast("Kopyalandı ✓");
       } catch {
         showToast("Kopyalamaq alınmadı");
       }
     }
 
-    function startNewChatWithImage(imagesList, textSnippet) {
-      const c = createChatObject("Yeni söhbət");
-      if (imagesList && imagesList.length) {
-        c.pendingImages = imagesList;
+    chatInner.addEventListener("click", (e) => {
+      const btn = e.target.closest(".code-copy");
+      if (btn) {
+        e.stopPropagation();
+        const codeEl = btn.closest(".code-block")?.querySelector("code");
+        if (codeEl) copyMessageText(codeEl.innerText, btn);
       }
+    });
+
+    function startNewChatWithImage(imagesList, textSnippet) {
+      if (isBusy) {
+        showToast("Cavab gözlənilir...");
+        return;
+      }
+      const c = createChatObject("Yeni söhbət");
       chats.push(c);
       activeChatId = c.id;
       saveChats(chats);
       localStorage.setItem(ACTIVE_KEY, activeChatId);
       renderSidebar();
       renderActiveChat();
+
       if (imagesList && imagesList.length) {
         loadPendingImagesIntoComposer(imagesList);
       }
@@ -1405,10 +1540,10 @@
         if (imagesList && imagesList.length) {
           const txt = document.createElement("div");
           txt.className = "msg-text";
-          txt.textContent = content;
+          txt.innerHTML = formatContent(content);
           bubble.appendChild(txt);
         } else {
-          bubble.textContent = content;
+          bubble.innerHTML = formatContent(content);
         }
       }
 
@@ -1422,7 +1557,6 @@
 
       wrap.appendChild(bubble);
 
-      // Əməliyyat düymələri
       if (msgIndex >= 0) {
         const actions = document.createElement("div");
         actions.className = "msg-actions";
@@ -1442,6 +1576,10 @@
           editBtn.innerHTML = "✏️ Redaktə";
           editBtn.onclick = (e) => {
             e.stopPropagation();
+            if (isBusy) {
+              showToast("Cavab gözlənilir...");
+              return;
+            }
             startInlineEdit(wrap, bubble, msgIndex);
           };
           actions.appendChild(editBtn);
@@ -1500,15 +1638,19 @@
       ta.focus();
 
       cancelBtn.onclick = () => {
+        if (isBusy) return;
         editBox.replaceWith(bubbleEl);
       };
 
       saveBtn.onclick = async () => {
+        if (isBusy) {
+          showToast("Cavab gözlənilir...");
+          return;
+        }
         const newText = ta.value.trim();
         if (!newText) return;
 
         c.messages[msgIndex].content = newText;
-        // Bundan sonrakı köhnə cavabları sil
         c.messages = c.messages.slice(0, msgIndex + 1);
         saveChats(chats);
         renderActiveChat();
@@ -1520,6 +1662,7 @@
     function bindSuggestions() {
       document.querySelectorAll(".suggestion").forEach((s) => {
         s.addEventListener("click", () => {
+          if (isBusy) return;
           message.value = s.textContent;
           message.dispatchEvent(new Event("input"));
           message.focus();
@@ -1528,6 +1671,10 @@
     }
 
     function updateSendBtn() {
+      if (isBusy) {
+        sendBtn.disabled = true;
+        return;
+      }
       sendBtn.disabled = message.value.trim().length === 0 && selectedFiles.length === 0;
     }
 
@@ -1540,22 +1687,25 @@
     message.addEventListener("keydown", (e) => {
       if (e.key === "Enter" && !e.shiftKey) {
         e.preventDefault();
-        if (!sendBtn.disabled) send();
+        if (!isBusy && !sendBtn.disabled) send();
       }
     });
 
     searchBtn.addEventListener("click", () => {
+      if (isBusy) return;
       searchOn = !searchOn;
       searchBtn.classList.toggle("active", searchOn);
     });
 
     thinkBtn.addEventListener("click", () => {
+      if (isBusy) return;
       thinkOn = !thinkOn;
       thinkBtn.classList.toggle("active", thinkOn);
     });
 
     plusBtn.addEventListener("click", (e) => {
       e.stopPropagation();
+      if (isBusy) return;
       renderRecentImages();
       attachMenu.classList.toggle("open");
     });
@@ -1567,16 +1717,19 @@
     });
 
     pickImagesBtn.addEventListener("click", () => {
+      if (isBusy) return;
       attachMenu.classList.remove("open");
       imageInput.click();
     });
 
     pickFilesBtn.addEventListener("click", () => {
+      if (isBusy) return;
       attachMenu.classList.remove("open");
       fileInput.click();
     });
 
     async function addFiles(fileList) {
+      if (isBusy) return;
       for (const f of fileList) {
         const isImg = (f.type || "").startsWith("image/");
         let previewUrl = "";
@@ -1593,6 +1746,7 @@
       }
       renderChips();
       updateSendBtn();
+      if (fileList.length) showToast("Fayl əlavə olundu ✓");
     }
 
     imageInput.addEventListener("change", async () => {
@@ -1617,6 +1771,7 @@
             <button class="rm-img" data-idx="${idx}">×</button>`;
           wrap.querySelector("img").onclick = () => openImageModal(item.previewUrl);
           wrap.querySelector("button").onclick = () => {
+            if (isBusy) return;
             selectedFiles.splice(idx, 1);
             renderChips();
             updateSendBtn();
@@ -1627,6 +1782,7 @@
           chip.className = "file-chip";
           chip.innerHTML = `📄 ${escapeHtml(item.name)} <button data-idx="${idx}">×</button>`;
           chip.querySelector("button").onclick = () => {
+            if (isBusy) return;
             selectedFiles.splice(idx, 1);
             renderChips();
             updateSendBtn();
@@ -1650,6 +1806,7 @@
         im.src = item.dataUrl;
         im.title = item.name || "Şəkil";
         im.onclick = async () => {
+          if (isBusy) return;
           attachMenu.classList.remove("open");
           try {
             const file = await dataUrlToFile(item.dataUrl, item.name || "sekil.jpg");
@@ -1670,12 +1827,12 @@
     }
 
     async function requestAssistantReply(chatObj, displayText, filesToSend, userMsgIndex) {
+      if (isBusy) return;
+      setBusy(true);
       showTyping();
 
-      // Kontekst tarixçəsi: cari mesajdan əvvəlki son 10 mesaj
       const historyArr = [];
       const before = chatObj.messages.slice(0, userMsgIndex + 1);
-      // Cari user mesajını ayrıca göndəririk, ona görə tarixçəyə ondan əvvəlkiləri qoyuruq
       const prev = before.slice(0, -1).slice(-10);
       prev.forEach(m => {
         if (m.role === "user" || m.role === "assistant") {
@@ -1717,13 +1874,14 @@
         chatObj.messages.push({ role: "assistant", content: errText });
         saveChats(chats);
       } finally {
-        updateSendBtn();
+        setBusy(false);
         chat.scrollTop = chat.scrollHeight;
         typingEl = null;
       }
     }
 
     async function send() {
+      if (isBusy) return;
       const text = message.value.trim();
       if (!text && !selectedFiles.length) return;
 
@@ -1760,8 +1918,6 @@
 
       message.value = "";
       message.style.height = "auto";
-      sendBtn.disabled = true;
-
       selectedFiles = [];
       renderChips();
 
