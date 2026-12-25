@@ -30,29 +30,51 @@ FREE_MODEL = "openai"
 
 SYSTEM_PROMPT = """
 Sən Sado AI adlı köməkçisən.
-Azərbaycan dilində qısa, dəqiq və sürətli cavab ver.
-Şəkil göndərilərsə, üzərindəki bütün yazıları hərf-hərf diqqətlə oxu və dəqiq tərcümə et.
+Azərbaycan dilində dəqiq, tam və faydalı cavab ver.
+Cavablarını heç vaxt yarımçıq buraxma; uzun izahları və kodları tam yekunlaşdır.
+İstifadəçi fayl və ya kod göndərirsə, məzmununu diqqətlə oxu, təhlil et və tam cavab ver.
+Şəkil göndərilirsə, üzərindəki bütün yazıları hərf-hərf diqqətlə oxu və dəqiq tərcümə et.
 "Bulanıqdır" deyə rədd etmə; əlindən gələn ən yüksək dəqiqliklə oxu.
 Əmin deyilsənsə, bunu açıq deyə.
 """
 
 THINK_ADDON = """
 DÜŞÜNMƏ REJİMİ AKTİVDİR.
-Cavab verməzdən əvvəl daxilində addım-addım düşün və strukturlaşdırılmış cavab ver.
+Cavab verməzdən əvvəl daxilində addım-addım düşün və strukturlaşdırılmış, tam cavab ver.
 """
+
+TEXT_EXTS = (
+    ".txt", ".md", ".markdown", ".csv", ".tsv", ".json", ".jsonl", ".xml",
+    ".yaml", ".yml", ".py", ".pyw", ".js", ".mjs", ".cjs", ".jsx", ".ts",
+    ".tsx", ".html", ".htm", ".css", ".scss", ".sass", ".less", ".php",
+    ".java", ".kt", ".kts", ".c", ".h", ".cpp", ".cc", ".cxx", ".hpp",
+    ".cs", ".go", ".rs", ".rb", ".swift", ".sql", ".sh", ".bash", ".zsh",
+    ".bat", ".cmd", ".ps1", ".ini", ".cfg", ".conf", ".env", ".log",
+    ".vue", ".svelte", ".dockerfile", ".gitignore"
+)
 
 
 def extract_text(filename: str, data: bytes) -> str:
-    name = (filename or "").lower()
-    if name.endswith((".txt", ".md", ".csv", ".json", ".py", ".html", ".css", ".js")):
-        return data.decode("utf-8", errors="ignore")
+    name = (filename or "").lower().strip()
+
     if name.endswith(".pdf"):
         try:
             reader = PdfReader(io.BytesIO(data))
             return "\n".join((page.extract_text() or "") for page in reader.pages)
         except Exception as e:
             return f"PDF oxunmadı: {e}"
-    return ""
+
+    if name.endswith(TEXT_EXTS) or name in ("dockerfile", "makefile", "readme"):
+        return data.decode("utf-8", errors="ignore")
+
+    # Naməlum fayl: UTF-8 kimi oxunursa götür
+    try:
+        if b"\x00" not in data[:2048]:
+            return data.decode("utf-8", errors="ignore")
+    except Exception:
+        pass
+
+    return f"[İkili fayl: {filename} — mətn kimi oxunmur]"
 
 
 def compress_image(data: bytes, content_type: str = "", high_quality: bool = True):
@@ -164,7 +186,7 @@ async def chat(
         else:
             text = extract_text(file.filename, data)
             if text:
-                limit = 12000 if not is_free else 6000
+                limit = 15000 if not is_free else 6000
                 attachments_text.append(f"Fayl: {file.filename}\n{text[:limit]}")
 
     context = ""
@@ -187,7 +209,6 @@ async def chat(
     else:
         user_content = user_text
 
-    # Kontekst tarixçəsini oxu (son 10 mesaj)
     parsed_history = []
     try:
         raw_hist = json.loads(history or "[]")
@@ -198,17 +219,16 @@ async def chat(
                 r = item.get("role")
                 c = str(item.get("content") or "").strip()
                 if r in ("user", "assistant") and c:
-                    if len(c) > 1200:
-                        c = c[:1200] + "..."
+                    if len(c) > 1500:
+                        c = c[:1500] + "..."
                     parsed_history.append({"role": r, "content": c})
     except Exception:
         parsed_history = []
 
     system = SYSTEM_PROMPT + (THINK_ADDON if think else "")
-
-    messages = [{"role": "system", "content": system}]
-    messages.extend(parsed_history)
-    messages.append({"role": "user", "content": user_content})
+    base_messages = [{"role": "system", "content": system}]
+    base_messages.extend(parsed_history)
+    base_messages.append({"role": "user", "content": user_content})
 
     url = f"{BASE_URL.rstrip('/')}/chat/completions" if API_KEY else FREE_URL
     model = MODEL if API_KEY else FREE_MODEL
@@ -216,26 +236,47 @@ async def chat(
     if API_KEY:
         headers["Authorization"] = f"Bearer {API_KEY}"
 
-    payload = {
-        "model": model,
-        "messages": messages,
-        "temperature": 0.3 if think else 0.65,
-        "max_tokens": 1200 if think else 800,
-    }
+    max_out = 8192 if think else 4096
+    full_reply = ""
 
     try:
-        async with httpx.AsyncClient(timeout=60) as client:
-            response = await client.post(url, headers=headers, json=payload)
+        async with httpx.AsyncClient(timeout=180) as client:
+            current_messages = base_messages[:]
 
-        if response.status_code >= 400:
-            return JSONResponse(
-                {"error": f"API xətası ({response.status_code}): {response.text}"},
-                status_code=500,
-            )
+            for attempt in range(3):
+                payload = {
+                    "model": model,
+                    "messages": current_messages,
+                    "temperature": 0.3 if think else 0.65,
+                    "max_tokens": max_out,
+                }
 
-        data = response.json()
-        reply = data["choices"][0]["message"]["content"]
-        return {"reply": reply}
+                response = await client.post(url, headers=headers, json=payload)
+
+                if response.status_code >= 400:
+                    return JSONResponse(
+                        {"error": f"API xətası ({response.status_code}): {response.text}"},
+                        status_code=500,
+                    )
+
+                data = response.json()
+                choice = data["choices"][0]
+                part = choice["message"]["content"] or ""
+                full_reply += part
+
+                finish = choice.get("finish_reason")
+                if finish != "length":
+                    break
+                if not part.strip():
+                    break
+
+                current_messages.append({"role": "assistant", "content": part})
+                current_messages.append({
+                    "role": "user",
+                    "content": "Cavabın yarımçıq qaldı. Zəhmət olmasa qaldığın yerdən davam et və cavabı tam yekunlaşdır."
+                })
+
+        return {"reply": full_reply.strip()}
 
     except Exception as e:
         return JSONResponse({"error": f"Server xətası: {e}"}, status_code=500)
