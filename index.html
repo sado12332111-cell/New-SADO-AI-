@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Sado AI</title>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -1029,7 +1030,9 @@
     newChatBtn.addEventListener("click", startNewChat);
     topNewBtn.addEventListener("click", startNewChat);
 
-    /* ---------- Google hesabı ilə giriş (hesab seçimi + icazə) ---------- */
+    /* ---------- Google hesabı ilə giriş (Real GIS + Backend doğrulama) ---------- */
+    const GOOGLE_CLIENT_ID_KEY = "sado_google_client_id_v1";
+
     function accountColor(str) {
       const colors = ["#e11d1d", "#1a73e8", "#0f9d58", "#f4b400", "#9334e6", "#ff6d00"];
       let h = 0;
@@ -1047,117 +1050,77 @@
       </svg>`;
     }
 
-    let googlePendingAccount = null;
-
-    function openGoogleModal() {
-      googlePendingAccount = null;
-      renderGoogleChooseStep();
-      googleModal.classList.add("open");
+    async function getGoogleClientId() {
+      const cached = localStorage.getItem(GOOGLE_CLIENT_ID_KEY);
+      if (cached) return cached;
+      try {
+        const res = await fetch("/api/health");
+        const data = await res.json();
+        if (data.google_client_id) {
+          localStorage.setItem(GOOGLE_CLIENT_ID_KEY, data.google_client_id);
+          return data.google_client_id;
+        }
+      } catch {}
+      return "";
     }
-    function closeGoogleModal() {
-      googleModal.classList.remove("open");
-    }
 
-    function renderGoogleChooseStep() {
-      const accounts = loadGoogleAccounts();
-      googleModalBox.innerHTML = `
-        <div class="g-head">
-          ${googleLogoSvg(22)}
-          <div>
-            <div class="g-title">Google ilə giriş</div>
-            <div class="g-sub">Sado AI üçün hesab seçin</div>
-          </div>
-          <button class="g-close" id="gClose1">✕</button>
-        </div>
-        <div class="g-accounts" id="gAccountsList"></div>
-        <div class="g-divider">və ya başqa hesab</div>
-        <form class="g-other" id="gOtherForm">
-          <input type="text" id="gOtherName" placeholder="Ad Soyad" autocomplete="off" />
-          <input type="email" id="gOtherEmail" placeholder="Google e-poçt" autocomplete="off" />
-          <button type="submit" class="g-next-btn">Davam et</button>
-        </form>
-      `;
-      $("gClose1").onclick = closeGoogleModal;
-
-      const list = $("gAccountsList");
-      if (!accounts.length) {
-        list.innerHTML = `<div class="g-empty">Yadda saxlanmış Google hesabı yoxdur. Aşağıdan e-poçt yazın.</div>`;
-      } else {
-        accounts.slice(0, 5).forEach(acc => {
-          const row = document.createElement("button");
-          row.type = "button";
-          row.className = "g-acc-row";
-          row.innerHTML = `
-            <span class="g-avatar" style="background:${accountColor(acc.email)}">${escapeHtml((acc.name || "G").trim().charAt(0).toUpperCase())}</span>
-            <span class="g-acc-info">
-              <span class="g-acc-name">${escapeHtml(acc.name)}</span>
-              <span class="g-acc-email">${escapeHtml(acc.email)}</span>
-            </span>
-            <span class="g-acc-arrow">›</span>
-          `;
-          row.onclick = () => {
-            googlePendingAccount = acc;
-            renderGoogleConsentStep();
-          };
-          list.appendChild(row);
+    async function handleGoogleCredential(response) {
+      try {
+        const res = await fetch("/api/auth/google", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ credential: response.credential })
         });
+        const data = await res.json();
+        if (!res.ok || !data.user) {
+          showToast(data.error || "Google girişi alınmadı");
+          return;
+        }
+        saveUser(data.user);
+        renderUserBox();
+        showToast("Google ilə daxil oldunuz ✓");
+      } catch {
+        showToast("Şəbəkə xətası");
+      }
+    }
+
+    async function renderGoogleButtonInto(container, attempt = 0) {
+      const clientId = await getGoogleClientId();
+      if (!clientId) {
+        const btn = document.createElement("button");
+        btn.className = "google-btn";
+        btn.innerHTML = `${googleLogoSvg(16)} Google ilə giriş`;
+        btn.onclick = () => showToast("Render-də GOOGLE_CLIENT_ID təyin edin");
+        container.appendChild(btn);
+        return;
       }
 
-      $("gOtherForm").onsubmit = (e) => {
-        e.preventDefault();
-        const name = $("gOtherName").value.trim();
-        const email = $("gOtherEmail").value.trim();
-        if (!email) { showToast("Google e-poçt yazın"); return; }
-        googlePendingAccount = { name: name || email.split("@")[0], email };
-        renderGoogleConsentStep();
-      };
-    }
+      if (!window.google?.accounts?.id) {
+        if (attempt < 15) {
+          setTimeout(() => renderGoogleButtonInto(container, attempt + 1), 300);
+          return;
+        }
+        const btn = document.createElement("button");
+        btn.className = "google-btn";
+        btn.innerHTML = `${googleLogoSvg(16)} Google ilə giriş`;
+        btn.onclick = () => showToast("Google script yüklənmədi");
+        container.appendChild(btn);
+        return;
+      }
 
-    function renderGoogleConsentStep() {
-      const acc = googlePendingAccount;
-      if (!acc) return;
+      window.google.accounts.id.initialize({
+        client_id: clientId,
+        callback: handleGoogleCredential
+      });
 
-      googleModalBox.innerHTML = `
-        <div class="g-head">
-          ${googleLogoSvg(22)}
-          <div>
-            <div class="g-title">İcazə sorğusu</div>
-            <div class="g-sub">${escapeHtml(acc.email)}</div>
-          </div>
-          <button class="g-close" id="gClose2">✕</button>
-        </div>
-        <div class="g-consent-body">
-          <div class="g-app-row">
-            <span class="g-avatar" style="background:${accountColor(acc.email)}">${escapeHtml((acc.name || "G").trim().charAt(0).toUpperCase())}</span>
-            <div>
-              <div class="g-consent-title">Sado AI</div>
-              <div class="g-consent-sub">Google hesabınıza daxil olmaq istəyir</div>
-            </div>
-          </div>
-          <div class="g-perms">
-            <div class="g-perm">👤 Adınızı və profil məlumatlarınızı görmək</div>
-            <div class="g-perm">✉️ E-poçt ünvanınızı görmək</div>
-            <div class="g-perm">💬 Söhbətlərinizi hesabınıza bağlamaq</div>
-          </div>
-        </div>
-        <div class="g-consent-actions">
-          <button type="button" class="g-cancel" id="gCancelConsent">Ləğv et</button>
-          <button type="button" class="g-allow" id="gAllowConsent">İcazə ver</button>
-        </div>
-      `;
-      $("gClose2").onclick = closeGoogleModal;
-      $("gCancelConsent").onclick = closeGoogleModal;
-      $("gAllowConsent").onclick = () => completeGoogleLogin(acc);
-    }
-
-    function completeGoogleLogin(acc) {
-      saveUser({ name: acc.name, email: acc.email });
-      const accounts = loadGoogleAccounts().filter(a => a.email !== acc.email);
-      accounts.unshift(acc);
-      saveGoogleAccounts(accounts.slice(0, 5));
-      closeGoogleModal();
-      renderUserBox();
-      showToast("Google ilə daxil oldunuz ✓");
+      const mount = document.createElement("div");
+      container.appendChild(mount);
+      window.google.accounts.id.renderButton(mount, {
+        theme: "outline",
+        size: "large",
+        text: "signin_with",
+        width: 230
+      });
     }
 
     function renderUserBox() {
@@ -1170,7 +1133,11 @@
         const av = document.createElement("div");
         av.className = "user-avatar";
         av.style.background = accountColor(user.email);
-        av.textContent = (user.name || "G").trim().charAt(0).toUpperCase();
+        if (user.picture) {
+          av.innerHTML = `<img src="${escapeHtml(user.picture)}" alt="avatar" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">`;
+        } else {
+          av.textContent = (user.name || "G").trim().charAt(0).toUpperCase();
+        }
 
         const info = document.createElement("div");
         info.className = "user-info";
@@ -1184,6 +1151,7 @@
         out.textContent = "Çıxış";
         out.onclick = () => {
           saveUser(null);
+          window.google?.accounts?.id?.disableAutoSelect?.();
           renderUserBox();
           showToast("Hesabdan çıxıldı");
         };
@@ -1193,11 +1161,7 @@
         prof.appendChild(out);
         userBox.appendChild(prof);
       } else {
-        const btn = document.createElement("button");
-        btn.className = "google-btn";
-        btn.innerHTML = `${googleLogoSvg(16)} Google ilə giriş`;
-        btn.onclick = openGoogleModal;
-        userBox.appendChild(btn);
+        renderGoogleButtonInto(userBox);
       }
     }
 
