@@ -30,10 +30,12 @@ FREE_MODEL = "openai"
 
 SYSTEM_PROMPT = """
 Sən Sado AI adlı köməkçisən.
-Azərbaycan dilində dəqiq, tam və faydalı cavab ver.
-Cavablarını heç vaxt yarımçıq buraxma; uzun izahları və kodları tam yekunlaşdır.
-İstifadəçi fayl və ya kod göndərirsə, məzmununu diqqətlə oxu, təhlil et və tam cavab ver.
-Şəkil göndərilirsə, üzərindəki bütün yazıları hərf-hərf diqqətlə oxu və dəqiq tərcümə et.
+Azərbaycan dilində qısa, dəqiq, sürətli və tam cavab ver.
+Cavabları Markdown formatında yaz (başlıq, siyahı, qalın mətn, kod blokları).
+Riyazi düsturları LaTeX ilə aydın yaz ($...$ və ya $$...$$).
+Cavabı yarımçıq buraxma, artıq boş izahlar yazma.
+Fayl və ya kod göndərilirsə, diqqətlə oxu və tam təhlil et.
+Şəkil göndərilirsə, üzərindəki bütün yazıları hərf-hərf oxu və dəqiq tərcümə et.
 "Bulanıqdır" deyə rədd etmə; əlindən gələn ən yüksək dəqiqliklə oxu.
 Əmin deyilsənsə, bunu açıq deyə.
 """
@@ -67,7 +69,6 @@ def extract_text(filename: str, data: bytes) -> str:
     if name.endswith(TEXT_EXTS) or name in ("dockerfile", "makefile", "readme"):
         return data.decode("utf-8", errors="ignore")
 
-    # Naməlum fayl: UTF-8 kimi oxunursa götür
     try:
         if b"\x00" not in data[:2048]:
             return data.decode("utf-8", errors="ignore")
@@ -120,7 +121,7 @@ def compress_image(data: bytes, content_type: str = "", high_quality: bool = Tru
 def search_web(query: str) -> str:
     try:
         with DDGS() as ddgs:
-            results = list(ddgs.text(query, max_results=4))
+            results = list(ddgs.text(query, max_results=3))
         if not results:
             return "Axtarış nəticəsi tapılmadı."
         return "\n".join(
@@ -186,18 +187,18 @@ async def chat(
         else:
             text = extract_text(file.filename, data)
             if text:
-                limit = 15000 if not is_free else 6000
+                limit = 9000 if not is_free else 5000
                 attachments_text.append(f"Fayl: {file.filename}\n{text[:limit]}")
 
     context = ""
     if search:
         sr = search_web(message)
-        context += f"\n\n[Axtarış nəticələri]\n{sr[:4000 if not is_free else 2500]}"
+        context += f"\n\n[Axtarış nəticələri]\n{sr[:3000 if not is_free else 2000]}"
 
     if attachments_text:
         joined = "\n\n".join(attachments_text)
         if is_free:
-            joined = joined[:3000]
+            joined = joined[:2500]
         context += "\n\n[Fayl məzmunu]\n" + joined
 
     user_text = message + context
@@ -213,14 +214,14 @@ async def chat(
     try:
         raw_hist = json.loads(history or "[]")
         if isinstance(raw_hist, list):
-            for item in raw_hist[-10:]:
+            for item in raw_hist[-6:]:
                 if not isinstance(item, dict):
                     continue
                 r = item.get("role")
                 c = str(item.get("content") or "").strip()
                 if r in ("user", "assistant") and c:
-                    if len(c) > 1500:
-                        c = c[:1500] + "..."
+                    if len(c) > 1000:
+                        c = c[:1000] + "..."
                     parsed_history.append({"role": r, "content": c})
     except Exception:
         parsed_history = []
@@ -236,18 +237,18 @@ async def chat(
     if API_KEY:
         headers["Authorization"] = f"Bearer {API_KEY}"
 
-    max_out = 8192 if think else 4096
+    max_out = 4096 if think else 2048
     full_reply = ""
 
     try:
-        async with httpx.AsyncClient(timeout=180) as client:
+        async with httpx.AsyncClient(timeout=120) as client:
             current_messages = base_messages[:]
 
-            for attempt in range(3):
+            for attempt in range(2):
                 payload = {
                     "model": model,
                     "messages": current_messages,
-                    "temperature": 0.3 if think else 0.65,
+                    "temperature": 0.25 if think else 0.6,
                     "max_tokens": max_out,
                 }
 
@@ -273,7 +274,7 @@ async def chat(
                 current_messages.append({"role": "assistant", "content": part})
                 current_messages.append({
                     "role": "user",
-                    "content": "Cavabın yarımçıq qaldı. Zəhmət olmasa qaldığın yerdən davam et və cavabı tam yekunlaşdır."
+                    "content": "Cavabın yarımçıq qaldı. Qaldığın yerdən davam et və tam yekunlaşdır."
                 })
 
         return {"reply": full_reply.strip()}
