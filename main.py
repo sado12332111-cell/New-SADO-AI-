@@ -24,6 +24,7 @@ app.add_middleware(
 API_KEY = os.getenv("OPENAI_API_KEY", "").strip()
 BASE_URL = os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1").strip()
 MODEL = os.getenv("MODEL", "gpt-4o-mini").strip()
+GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID", "").strip()
 
 FREE_URL = "https://text.pollinations.ai/openai"
 FREE_MODEL = "openai"
@@ -151,6 +152,7 @@ def health():
         "mode": "api" if API_KEY else "free",
         "base_url": BASE_URL if API_KEY else FREE_URL,
         "model": MODEL if API_KEY else FREE_MODEL,
+        "google_client_id": GOOGLE_CLIENT_ID,
     }
 
 
@@ -281,3 +283,36 @@ async def chat(
 
     except Exception as e:
         return JSONResponse({"error": f"Server xətası: {e}"}, status_code=500)
+
+
+@app.post("/api/auth/google")
+async def auth_google(payload: dict):
+    credential = (payload or {}).get("credential", "").strip()
+    if not credential:
+        return JSONResponse({"error": "Token tapılmadı"}, status_code=400)
+    if not GOOGLE_CLIENT_ID:
+        return JSONResponse({"error": "Serverdə GOOGLE_CLIENT_ID təyin edilməyib"}, status_code=500)
+
+    try:
+        async with httpx.AsyncClient(timeout=15) as client:
+            r = await client.get(
+                "https://oauth2.googleapis.com/tokeninfo",
+                params={"id_token": credential},
+            )
+        if r.status_code != 200:
+            return JSONResponse({"error": "Google tokeni etibarsızdır"}, status_code=401)
+
+        info = r.json()
+        if info.get("aud") != GOOGLE_CLIENT_ID:
+            return JSONResponse({"error": "Client ID uyğun gəlmir"}, status_code=401)
+
+        return {
+            "user": {
+                "sub": info.get("sub"),
+                "name": info.get("name") or (info.get("email", "").split("@")[0]),
+                "email": info.get("email", ""),
+                "picture": info.get("picture", ""),
+            }
+        }
+    except Exception as e:
+        return JSONResponse({"error": f"Auth xətası: {e}"}, status_code=500)
