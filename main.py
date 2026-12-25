@@ -1,5 +1,6 @@
 import os
 import io
+import json
 import base64
 from typing import List
 
@@ -29,21 +30,15 @@ FREE_MODEL = "openai"
 
 SYSTEM_PROMPT = """
 Sən Sado AI adlı köməkçisən.
-Azərbaycan dilində qısa, dəqiq və faydalı cavab ver.
-
-Əgər istifadəçi şəkil və ya skrinşot göndərirsə:
-- Şəkildəki bütün yazıları hərf-hərf, söz-söz diqqətlə oxu.
-- Heç bir mətni buraxma, təhrif etmə.
-- İstənilən tərcüməni tam, dəqiq və aydın şəkildə yaz.
-- Şəkli "bulanıqdır" deyə rədd etmə; əlindən gələn ən yüksək dəqiqliklə oxu və cavab ver.
-
-Sənə verilən axtarış nəticələrini, şəkil və fayl məzmununu istifadə et.
+Azərbaycan dilində qısa, dəqiq və sürətli cavab ver.
+Şəkil göndərilərsə, üzərindəki bütün yazıları hərf-hərf diqqətlə oxu və dəqiq tərcümə et.
+"Bulanıqdır" deyə rədd etmə; əlindən gələn ən yüksək dəqiqliklə oxu.
 Əmin deyilsənsə, bunu açıq deyə.
 """
 
 THINK_ADDON = """
 DÜŞÜNMƏ REJİMİ AKTİVDİR.
-Cavab verməzdən əvvəl daxilində addım-addım dərindən düşün və dəqiq, strukturlaşdırılmış cavab ver.
+Cavab verməzdən əvvəl daxilində addım-addım düşün və strukturlaşdırılmış cavab ver.
 """
 
 
@@ -61,19 +56,13 @@ def extract_text(filename: str, data: bytes) -> str:
 
 
 def compress_image(data: bytes, content_type: str = "", high_quality: bool = True):
-    """
-    API rejimində (Gemini/OpenAI):
-      - Şəkil 2048px-dən kiçikdirsə və 4MB-dan yüngüldürsə -> ORİJİNAL byte-larla göndərilir (0 itki, maksimum aydınlıq).
-      - Böyükdürsə -> 2048px-ə qədər kiçilir, JPEG quality=93, subsampling=0 (mətn iti qalır).
-    Pulsuz rejimdə: kiçildilir ki, 16k limitinə sığsın.
-    """
     try:
         img = Image.open(io.BytesIO(data))
         w, h = img.size
 
         if high_quality:
-            max_side = 2048
-            if max(w, h) <= max_side and len(data) <= 4_000_000:
+            max_side = 1600
+            if max(w, h) <= max_side and len(data) <= 3_500_000:
                 mime = content_type or Image.MIME.get(img.format, "image/jpeg")
                 if not mime.startswith("image/"):
                     mime = "image/jpeg"
@@ -85,11 +74,10 @@ def compress_image(data: bytes, content_type: str = "", high_quality: bool = Tru
             copy = img.copy()
             copy.thumbnail((max_side, max_side))
             buf = io.BytesIO()
-            copy.save(buf, format="JPEG", quality=93, subsampling=0, optimize=True)
+            copy.save(buf, format="JPEG", quality=90, subsampling=0, optimize=True)
             b64 = base64.b64encode(buf.getvalue()).decode("utf-8")
             return f"data:image/jpeg;base64,{b64}", b64
 
-        # Pulsuz rejim
         if img.mode != "RGB":
             img = img.convert("RGB")
         b64 = ""
@@ -110,7 +98,7 @@ def compress_image(data: bytes, content_type: str = "", high_quality: bool = Tru
 def search_web(query: str) -> str:
     try:
         with DDGS() as ddgs:
-            results = list(ddgs.text(query, max_results=5))
+            results = list(ddgs.text(query, max_results=4))
         if not results:
             return "Axtarış nəticəsi tapılmadı."
         return "\n".join(
@@ -148,6 +136,7 @@ async def chat(
     message: str = Form(...),
     search: bool = Form(False),
     think: bool = Form(False),
+    history: str = Form("[]"),
     files: List[UploadFile] = File(default=[])
 ):
     is_free = not bool(API_KEY)
@@ -166,9 +155,6 @@ async def chat(
             if data_url:
                 if is_free and total_img_chars + len(b64) > 12000:
                     if images:
-                        attachments_text.append(
-                            f"(Şəkil {file.filename} ölçü limitinə görə göndərilmədi)"
-                        )
                         continue
                 images.append({
                     "type": "image_url",
@@ -178,14 +164,13 @@ async def chat(
         else:
             text = extract_text(file.filename, data)
             if text:
-                limit = 14000 if not is_free else 6000
+                limit = 12000 if not is_free else 6000
                 attachments_text.append(f"Fayl: {file.filename}\n{text[:limit]}")
 
     context = ""
-
     if search:
         sr = search_web(message)
-        context += f"\n\n[Axtarış nəticələri]\n{sr[:5000 if not is_free else 3000]}"
+        context += f"\n\n[Axtarış nəticələri]\n{sr[:4000 if not is_free else 2500]}"
 
     if attachments_text:
         joined = "\n\n".join(attachments_text)
@@ -194,7 +179,6 @@ async def chat(
         context += "\n\n[Fayl məzmunu]\n" + joined
 
     user_text = message + context
-
     if is_free and len(user_text) > 4000:
         user_text = user_text[:4000]
 
@@ -203,7 +187,28 @@ async def chat(
     else:
         user_content = user_text
 
+    # Kontekst tarixçəsini oxu (son 10 mesaj)
+    parsed_history = []
+    try:
+        raw_hist = json.loads(history or "[]")
+        if isinstance(raw_hist, list):
+            for item in raw_hist[-10:]:
+                if not isinstance(item, dict):
+                    continue
+                r = item.get("role")
+                c = str(item.get("content") or "").strip()
+                if r in ("user", "assistant") and c:
+                    if len(c) > 1200:
+                        c = c[:1200] + "..."
+                    parsed_history.append({"role": r, "content": c})
+    except Exception:
+        parsed_history = []
+
     system = SYSTEM_PROMPT + (THINK_ADDON if think else "")
+
+    messages = [{"role": "system", "content": system}]
+    messages.extend(parsed_history)
+    messages.append({"role": "user", "content": user_content})
 
     url = f"{BASE_URL.rstrip('/')}/chat/completions" if API_KEY else FREE_URL
     model = MODEL if API_KEY else FREE_MODEL
@@ -213,15 +218,13 @@ async def chat(
 
     payload = {
         "model": model,
-        "messages": [
-            {"role": "system", "content": system},
-            {"role": "user", "content": user_content},
-        ],
-        "temperature": 0.3 if think else 0.7,
+        "messages": messages,
+        "temperature": 0.3 if think else 0.65,
+        "max_tokens": 1200 if think else 800,
     }
 
     try:
-        async with httpx.AsyncClient(timeout=120) as client:
+        async with httpx.AsyncClient(timeout=60) as client:
             response = await client.post(url, headers=headers, json=payload)
 
         if response.status_code >= 400:
