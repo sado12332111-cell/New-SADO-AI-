@@ -30,14 +30,20 @@ FREE_MODEL = "openai"
 SYSTEM_PROMPT = """
 Sən Sado AI adlı köməkçisən.
 Azərbaycan dilində qısa, dəqiq və faydalı cavab ver.
-Əgər istifadəçi şəkil göndəribsə, şəkildəki bütün mətnləri diqqətlə oxu və istənilən tərcüməni dəqiq yerinə yetir.
+
+Əgər istifadəçi şəkil və ya skrinşot göndərirsə:
+- Şəkildəki bütün yazıları hərf-hərf, söz-söz diqqətlə oxu.
+- Heç bir mətni buraxma, təhrif etmə.
+- İstənilən tərcüməni tam, dəqiq və aydın şəkildə yaz.
+- Şəkli "bulanıqdır" deyə rədd etmə; əlindən gələn ən yüksək dəqiqliklə oxu və cavab ver.
+
 Sənə verilən axtarış nəticələrini, şəkil və fayl məzmununu istifadə et.
 Əmin deyilsənsə, bunu açıq deyə.
 """
 
 THINK_ADDON = """
 DÜŞÜNMƏ REJİMİ AKTİVDİR.
-Cavab verməzdən əvvəl daxilində addım-addım dərindən düşün və dəqiq cavab ver.
+Cavab verməzdən əvvəl daxilində addım-addım dərindən düşün və dəqiq, strukturlaşdırılmış cavab ver.
 """
 
 
@@ -54,24 +60,38 @@ def extract_text(filename: str, data: bytes) -> str:
     return ""
 
 
-def compress_image(data: bytes, high_quality: bool = True):
+def compress_image(data: bytes, content_type: str = "", high_quality: bool = True):
     """
-    API varsa (Gemini/OpenAI) yüksək keyfiyyətli (1600px) saxlayır ki, mətn aydın oxunsun.
-    Pulsuz rejimdə isə kiçildir.
+    API rejimində (Gemini/OpenAI):
+      - Şəkil 2048px-dən kiçikdirsə və 4MB-dan yüngüldürsə -> ORİJİNAL byte-larla göndərilir (0 itki, maksimum aydınlıq).
+      - Böyükdürsə -> 2048px-ə qədər kiçilir, JPEG quality=93, subsampling=0 (mətn iti qalır).
+    Pulsuz rejimdə: kiçildilir ki, 16k limitinə sığsın.
     """
     try:
         img = Image.open(io.BytesIO(data))
-        if img.mode != "RGB":
-            img = img.convert("RGB")
+        w, h = img.size
 
         if high_quality:
+            max_side = 2048
+            if max(w, h) <= max_side and len(data) <= 4_000_000:
+                mime = content_type or Image.MIME.get(img.format, "image/jpeg")
+                if not mime.startswith("image/"):
+                    mime = "image/jpeg"
+                b64 = base64.b64encode(data).decode("utf-8")
+                return f"data:{mime};base64,{b64}", b64
+
+            if img.mode != "RGB":
+                img = img.convert("RGB")
             copy = img.copy()
-            copy.thumbnail((1600, 1600))
+            copy.thumbnail((max_side, max_side))
             buf = io.BytesIO()
-            copy.save(buf, format="JPEG", quality=88, optimize=True)
+            copy.save(buf, format="JPEG", quality=93, subsampling=0, optimize=True)
             b64 = base64.b64encode(buf.getvalue()).decode("utf-8")
             return f"data:image/jpeg;base64,{b64}", b64
 
+        # Pulsuz rejim
+        if img.mode != "RGB":
+            img = img.convert("RGB")
         b64 = ""
         for max_side, quality in ((384, 45), (256, 35), (192, 25), (128, 20)):
             copy = img.copy()
@@ -81,8 +101,8 @@ def compress_image(data: bytes, high_quality: bool = True):
             b64 = base64.b64encode(buf.getvalue()).decode("utf-8")
             if len(b64) <= 6500:
                 break
-
         return f"data:image/jpeg;base64,{b64}", b64
+
     except Exception:
         return None, None
 
@@ -140,7 +160,9 @@ async def chat(
         content_type = file.content_type or ""
 
         if content_type.startswith("image/"):
-            data_url, b64 = compress_image(data, high_quality=not is_free)
+            data_url, b64 = compress_image(
+                data, content_type=content_type, high_quality=not is_free
+            )
             if data_url:
                 if is_free and total_img_chars + len(b64) > 12000:
                     if images:
@@ -150,13 +172,13 @@ async def chat(
                         continue
                 images.append({
                     "type": "image_url",
-                    "image_url": {"url": data_url}
+                    "image_url": {"url": data_url, "detail": "high"}
                 })
                 total_img_chars += len(b64)
         else:
             text = extract_text(file.filename, data)
             if text:
-                limit = 12000 if not is_free else 6000
+                limit = 14000 if not is_free else 6000
                 attachments_text.append(f"Fayl: {file.filename}\n{text[:limit]}")
 
     context = ""
