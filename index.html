@@ -28,7 +28,6 @@
 
     .app { display: flex; height: 100dvh; overflow: hidden; position: relative; }
 
-    /* Sidebar */
     .sidebar {
       width: 265px;
       background: var(--sidebar);
@@ -73,38 +72,18 @@
       50% { box-shadow: 0 0 0 6px rgba(225, 29, 29, 0.10); }
     }
 
-    .brand small {
-      font-weight: 400;
-      font-size: 11px;
-      color: #9ca3af;
-      margin-left: auto;
-    }
+    .brand small { font-weight: 400; font-size: 11px; color: #9ca3af; margin-left: auto; }
 
     .close-sidebar {
-      background: transparent;
-      border: none;
-      color: #9ca3af;
-      font-size: 18px;
-      cursor: pointer;
-      padding: 2px 7px;
-      border-radius: 6px;
+      background: transparent; border: none; color: #9ca3af; font-size: 18px;
+      cursor: pointer; padding: 2px 7px; border-radius: 6px;
     }
     .close-sidebar:hover { background: #262626; color: #fff; }
 
     .new-chat {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 9px;
-      padding: 9px 12px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      margin-bottom: 10px;
-      width: 100%;
+      background: var(--accent); color: #fff; border: none; border-radius: 9px;
+      padding: 9px 12px; font-size: 13px; font-weight: 600; cursor: pointer;
+      display: flex; align-items: center; gap: 7px; margin-bottom: 10px; width: 100%;
       transition: transform 0.12s, background 0.15s;
     }
     .new-chat:hover { background: #ff2a2a; }
@@ -112,27 +91,14 @@
     .new-chat:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .sidebar-list {
-      flex: 1;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      padding-right: 2px;
+      flex: 1; overflow-y: auto; display: flex; flex-direction: column;
+      gap: 4px; padding-right: 2px;
     }
 
     .sidebar-item {
-      padding: 9px 11px;
-      border-radius: 8px;
-      font-size: 13px;
-      color: #d1d5db;
-      cursor: pointer;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
+      padding: 9px 11px; border-radius: 8px; font-size: 13px; color: #d1d5db;
+      cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
       animation: slideIn 0.2s ease;
     }
     @keyframes slideIn {
@@ -143,61 +109,32 @@
     .sidebar-item.active { background: #2a1414; color: #fff; border-left: 3px solid var(--accent); }
 
     .sidebar-item .del-chat {
-      background: none;
-      border: none;
-      color: #6b7280;
-      cursor: pointer;
-      font-size: 14px;
-      opacity: 0;
+      background: none; border: none; color: #6b7280; cursor: pointer;
+      font-size: 14px; opacity: 0;
     }
     .sidebar-item:hover .del-chat { opacity: 1; }
     .sidebar-item .del-chat:hover { color: #ff4d4d; }
 
     .user-box {
-      border-top: 1px solid #2a2a2a;
-      padding: 8px 4px 4px;
-      margin-top: 6px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+      border-top: 1px solid #2a2a2a; padding: 8px 4px 4px; margin-top: 6px;
+      display: flex; flex-direction: column; gap: 6px;
     }
 
     .google-btn {
-      width: 100%;
-      background: #fff;
-      color: #1f1f1f;
-      border: 1px solid #dadce0;
-      border-radius: 9px;
-      padding: 8px 10px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
+      width: 100%; background: #fff; color: #1f1f1f; border: 1px solid #dadce0;
+      border-radius: 9px; padding: 8px 10px; font-size: 13px; font-weight: 600;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px;
     }
 
     .user-profile {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 4px;
+      display: flex; align-items: center; gap: 8px; padding: 4px;
       animation: fadeSlideUp 0.22s ease;
     }
 
     .user-avatar {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: var(--accent);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 13px;
-      flex-shrink: 0;
+      width: 30px; height: 30px; border-radius: 50%; background: var(--accent);
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 13px; flex-shrink: 0;
     }
 
     .user-info { flex: 1; min-width: 0; }
@@ -211,89 +148,44 @@
     }
 
     .logout-btn {
-      background: #2a2a2a;
-      border: none;
-      color: #ff9999;
-      border-radius: 7px;
-      padding: 4px 7px;
-      font-size: 11px;
-      cursor: pointer;
+      background: #2a2a2a; border: none; color: #ff9999;
+      border-radius: 7px; padding: 4px 7px; font-size: 11px; cursor: pointer;
     }
 
     .sidebar-footer {
-      border-top: 1px solid #2a2a2a;
-      padding-top: 7px;
-      font-size: 10px;
-      color: #6b7280;
+      border-top: 1px solid #2a2a2a; padding-top: 7px;
+      font-size: 10px; color: #6b7280;
     }
 
-    /* Main */
     .main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      background: var(--bg);
+      flex: 1; display: flex; flex-direction: column; min-width: 0; background: var(--bg);
     }
 
     .topbar {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      padding: 5px 10px;
-      height: 40px;
-      border-bottom: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      flex-shrink: 0;
+      display: flex; align-items: center; gap: 7px; padding: 5px 10px;
+      height: 40px; border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px); flex-shrink: 0;
     }
 
     .menu-btn {
-      display: none;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      width: 28px;
-      height: 28px;
-      font-size: 16px;
-      cursor: pointer;
-      color: var(--text);
-      align-items: center;
-      justify-content: center;
-      line-height: 1;
+      display: none; background: var(--bg-soft); border: 1px solid var(--border);
+      border-radius: 8px; width: 28px; height: 28px; font-size: 16px;
+      cursor: pointer; color: var(--text); align-items: center; justify-content: center; line-height: 1;
     }
 
     .topbar h1 {
-      font-size: 14px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 5px;
+      font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 5px;
     }
 
     .topbar .badge {
-      font-size: 9px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      padding: 2px 6px;
-      border-radius: 999px;
-      font-weight: 700;
+      font-size: 9px; background: var(--accent-soft); color: var(--accent);
+      padding: 2px 6px; border-radius: 999px; font-weight: 700;
     }
 
     .topbar .top-new {
-      margin-left: auto;
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      height: 28px;
-      padding: 0 10px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
+      margin-left: auto; background: var(--accent); color: #fff; border: none;
+      border-radius: 8px; height: 28px; padding: 0 10px; font-size: 12px;
+      font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
       transition: transform 0.1s, background 0.15s;
     }
     .topbar .top-new:hover { background: #ff2a2a; }
@@ -301,74 +193,43 @@
     .topbar .top-new:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .topbar .close-top {
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      width: 28px;
-      height: 28px;
-      font-size: 15px;
-      cursor: pointer;
-      color: var(--text-soft);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      background: var(--bg-soft); border: 1px solid var(--border);
+      border-radius: 8px; width: 28px; height: 28px; font-size: 15px;
+      cursor: pointer; color: var(--text-soft);
+      display: inline-flex; align-items: center; justify-content: center;
     }
     .topbar .close-top:hover { border-color: var(--accent); color: var(--accent); }
 
-    /* Chat */
     .chat {
-      flex: 1;
-      overflow-y: auto;
-      padding: 14px 12px 10px;
-      scroll-behavior: smooth;
+      flex: 1; overflow-y: auto; padding: 14px 12px 10px; scroll-behavior: smooth;
     }
 
     .chat-inner {
-      max-width: 760px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px;
     }
 
     .empty {
-      text-align: center;
-      margin-top: 14vh;
-      color: var(--text-soft);
+      text-align: center; margin-top: 14vh; color: var(--text-soft);
       animation: fadeSlideUp 0.35s ease;
     }
     .empty h2 { font-size: 22px; color: var(--text); margin-bottom: 6px; font-weight: 700; }
     .empty p { font-size: 13px; }
 
     .suggestions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      justify-content: center;
-      margin-top: 16px;
+      display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 16px;
     }
 
     .suggestion {
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 7px 12px;
-      font-size: 12px;
-      cursor: pointer;
-      transition: all 0.18s;
+      background: var(--bg-soft); border: 1px solid var(--border); border-radius: 999px;
+      padding: 7px 12px; font-size: 12px; cursor: pointer; transition: all 0.18s;
     }
     .suggestion:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      transform: translateY(-2px);
+      border-color: var(--accent); color: var(--accent); transform: translateY(-2px);
     }
 
     .row {
-      display: flex;
-      gap: 8px;
-      align-items: flex-start;
-      animation: fadeSlideUp 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
-      position: relative;
+      display: flex; gap: 8px; align-items: flex-start;
+      animation: fadeSlideUp 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); position: relative;
     }
     @keyframes fadeSlideUp {
       from { opacity: 0; transform: translateY(10px); }
@@ -378,161 +239,105 @@
     .row.user { flex-direction: row-reverse; }
 
     .avatar {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      font-weight: 700;
-      color: #fff;
-      margin-top: 2px;
+      width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700; color: #fff; margin-top: 2px;
     }
     .avatar.user { background: var(--accent); }
     .avatar.bot { background: #18181b; }
 
     .bubble-wrap {
-      display: flex;
-      flex-direction: column;
-      max-width: calc(100% - 38px);
-      gap: 4px;
-      min-width: 0;
+      display: flex; flex-direction: column; max-width: calc(100% - 38px);
+      gap: 4px; min-width: 0;
     }
     .row.user .bubble-wrap { align-items: flex-end; }
 
     .bubble {
-      padding: 10px 13px;
-      border-radius: 16px;
-      line-height: 1.5;
-      font-size: 14.5px;
-      white-space: pre-wrap;
-      word-wrap: break-word;
-      overflow-wrap: anywhere;
-      transition: box-shadow 0.2s, transform 0.15s;
-      position: relative;
-      width: fit-content;
-      max-width: 100%;
+      padding: 10px 13px; border-radius: 16px; line-height: 1.55; font-size: 14.5px;
+      word-wrap: break-word; overflow-wrap: anywhere; position: relative;
+      width: fit-content; max-width: 100%;
     }
 
     .row.user .bubble {
-      background: var(--accent);
-      color: #fff;
-      border-bottom-right-radius: 5px;
-      box-shadow: 0 2px 10px rgba(225, 29, 29, 0.18);
+      background: var(--accent); color: #fff; border-bottom-right-radius: 5px;
+      box-shadow: 0 2px 10px rgba(225, 29, 29, 0.18); white-space: pre-wrap;
     }
     .row.bot .bubble {
-      background: var(--bg-soft);
-      color: var(--text);
-      border: 1px solid #eceef2;
-      border-bottom-left-radius: 5px;
+      background: var(--bg-soft); color: var(--text);
+      border: 1px solid #eceef2; border-bottom-left-radius: 5px;
     }
     .row.bot.error .bubble {
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      color: #991b1b;
+      background: #fef2f2; border: 1px solid #fecaca; color: #991b1b;
     }
 
-    /* Kod blokları */
+    /* Markdown görünüşü (ChatGPT/DeepSeek kimi) */
+    .bubble .md-p { margin: 4px 0; white-space: pre-wrap; }
+    .bubble .md-h {
+      margin: 8px 0 4px; font-weight: 700; color: var(--text);
+      line-height: 1.3;
+    }
+    .bubble h2.md-h { font-size: 16px; }
+    .bubble h3.md-h { font-size: 15px; }
+    .bubble h4.md-h { font-size: 14px; }
+    .bubble ul, .bubble ol {
+      margin: 4px 0 6px 18px; padding: 0;
+    }
+    .bubble li { margin: 2px 0; }
+    .bubble hr {
+      border: none; border-top: 1px solid var(--border); margin: 8px 0;
+    }
+    .bubble strong { font-weight: 700; color: #111; }
+
     .code-block {
-      background: #0f172a;
-      color: #e2e8f0;
-      border-radius: 10px;
-      margin: 8px 0;
-      overflow: hidden;
-      border: 1px solid #1e293b;
+      background: #0f172a; color: #e2e8f0; border-radius: 10px; margin: 8px 0;
+      overflow: hidden; border: 1px solid #1e293b;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 12.5px;
-      white-space: normal;
+      font-size: 12.5px; white-space: normal;
     }
     .code-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: #1e293b;
-      padding: 4px 10px;
-      font-size: 11px;
-      color: #94a3b8;
+      display: flex; align-items: center; justify-content: space-between;
+      background: #1e293b; padding: 4px 10px; font-size: 11px; color: #94a3b8;
     }
     .code-copy {
-      background: #334155;
-      color: #fff;
-      border: none;
-      border-radius: 6px;
-      padding: 2px 8px;
-      font-size: 11px;
-      cursor: pointer;
+      background: #334155; color: #fff; border: none; border-radius: 6px;
+      padding: 2px 8px; font-size: 11px; cursor: pointer;
     }
     .code-copy:hover { background: var(--accent); }
     .code-block code {
-      display: block;
-      padding: 10px 12px;
-      overflow-x: auto;
-      white-space: pre;
-      line-height: 1.45;
+      display: block; padding: 10px 12px; overflow-x: auto;
+      white-space: pre; line-height: 1.45;
     }
     .inline-code {
-      background: #e2e8f0;
-      padding: 1px 5px;
-      border-radius: 4px;
-      font-family: ui-monospace, Menlo, Consolas, monospace;
-      font-size: 13px;
+      background: #e2e8f0; padding: 1px 5px; border-radius: 4px;
+      font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px;
     }
-    .row.user .inline-code {
-      background: rgba(255,255,255,0.25);
-      color: #fff;
-    }
+    .row.user .inline-code { background: rgba(255,255,255,0.25); color: #fff; }
 
-    /* Şəkillər mesajın yuxarısında */
+    .katex-display { margin: 8px 0; overflow-x: auto; overflow-y: hidden; }
+
     .msg-images {
-      position: relative;
-      margin-bottom: 8px;
-      border-radius: 14px;
-      overflow: hidden;
-      background: #e5e7eb;
-      max-width: 260px;
-      box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+      position: relative; margin-bottom: 8px; border-radius: 14px; overflow: hidden;
+      background: #e5e7eb; max-width: 260px; box-shadow: 0 3px 12px rgba(0,0,0,0.12);
       animation: zoomIn 0.25s ease;
     }
 
     .msg-images img {
-      display: block;
-      width: 100%;
-      max-height: 240px;
-      object-fit: cover;
-      cursor: pointer;
-      transition: transform 0.22s ease;
+      display: block; width: 100%; max-height: 240px; object-fit: cover;
+      cursor: pointer; transition: transform 0.22s ease;
     }
     .msg-images:hover img { transform: scale(1.03); }
 
     .img-plus-btn {
-      position: absolute;
-      top: 6px;
-      right: 6px;
-      background: rgba(0,0,0,0.65);
-      color: #fff;
-      border: none;
-      border-radius: 50%;
-      width: 26px;
-      height: 26px;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      backdrop-filter: blur(4px);
-      transition: transform 0.15s, background 0.15s;
-      z-index: 2;
+      position: absolute; top: 6px; right: 6px; background: rgba(0,0,0,0.65);
+      color: #fff; border: none; border-radius: 50%; width: 26px; height: 26px;
+      font-size: 16px; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      backdrop-filter: blur(4px); transition: transform 0.15s, background 0.15s; z-index: 2;
     }
     .img-plus-btn:hover { background: var(--accent); transform: scale(1.1); }
 
     .msg-images.multi {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 3px;
-      max-width: 280px;
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 3px; max-width: 280px;
     }
     .msg-images.multi img { height: 110px; }
 
@@ -543,94 +348,51 @@
 
     .msg-text { white-space: pre-wrap; }
 
-    .msg-files {
-      margin-top: 5px;
-      font-size: 11px;
-      opacity: 0.85;
-    }
+    .msg-files { margin-top: 5px; font-size: 11px; opacity: 0.85; }
 
     .msg-actions {
-      display: flex;
-      gap: 4px;
-      opacity: 0;
-      transform: translateY(-2px);
-      transition: opacity 0.18s ease, transform 0.18s ease;
-      padding: 0 2px;
-      flex-wrap: wrap;
+      display: flex; gap: 4px; opacity: 0; transform: translateY(-2px);
+      transition: opacity 0.18s ease, transform 0.18s ease; padding: 0 2px; flex-wrap: wrap;
     }
     .row:hover .msg-actions,
     .row:focus-within .msg-actions,
-    .row .msg-actions.always-show {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .row .msg-actions.always-show { opacity: 1; transform: translateY(0); }
     @media (max-width: 768px) {
       .msg-actions { opacity: 0.85; transform: none; }
     }
 
     .act-btn {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 3px 7px;
-      font-size: 11px;
-      cursor: pointer;
-      color: var(--text-soft);
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      transition: all 0.15s;
+      background: #fff; border: 1px solid var(--border); border-radius: 8px;
+      padding: 3px 7px; font-size: 11px; cursor: pointer; color: var(--text-soft);
+      display: inline-flex; align-items: center; gap: 3px; transition: all 0.15s;
     }
     .act-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: var(--accent-soft);
-      transform: translateY(-1px);
+      border-color: var(--accent); color: var(--accent);
+      background: var(--accent-soft); transform: translateY(-1px);
     }
     .act-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
     .edit-box {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      background: #fff;
-      border: 2px solid var(--accent);
-      border-radius: 14px;
-      padding: 8px;
-      min-width: 220px;
-      animation: popIn 0.18s ease;
+      display: flex; flex-direction: column; gap: 6px; background: #fff;
+      border: 2px solid var(--accent); border-radius: 14px; padding: 8px;
+      min-width: 220px; animation: popIn 0.18s ease;
     }
     .edit-box textarea {
-      width: 100%;
-      border: none;
-      outline: none;
-      resize: vertical;
-      font-family: inherit;
-      font-size: 14px;
-      min-height: 50px;
-      color: var(--text);
+      width: 100%; border: none; outline: none; resize: vertical;
+      font-family: inherit; font-size: 14px; min-height: 50px; color: var(--text);
       background: transparent;
     }
-    .edit-actions {
-      display: flex;
-      gap: 6px;
-      justify-content: flex-end;
-    }
+    .edit-actions { display: flex; gap: 6px; justify-content: flex-end; }
     .edit-actions button {
-      border: none;
-      border-radius: 7px;
-      padding: 5px 10px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
+      border: none; border-radius: 7px; padding: 5px 10px;
+      font-size: 12px; font-weight: 600; cursor: pointer;
     }
     .edit-save { background: var(--accent); color: #fff; }
     .edit-cancel { background: var(--bg-soft); color: var(--text); border: 1px solid var(--border) !important; }
 
     .typing { display: inline-flex; gap: 4px; align-items: center; height: 18px; }
     .typing span {
-      width: 5px; height: 5px; border-radius: 50%;
-      background: var(--accent);
+      width: 5px; height: 5px; border-radius: 50%; background: var(--accent);
       animation: bounceDot 1.1s infinite ease-in-out;
     }
     .typing span:nth-child(2) { animation-delay: 0.18s; }
@@ -644,125 +406,68 @@
     .thinking-label {
       font-weight: 600;
       background: linear-gradient(90deg, #e11d1d, #ff6b6b, #e11d1d);
-      background-size: 200% auto;
-      color: transparent;
-      -webkit-background-clip: text;
-      background-clip: text;
+      background-size: 200% auto; color: transparent;
+      -webkit-background-clip: text; background-clip: text;
       animation: shimmer 1.5s linear infinite;
     }
     @keyframes shimmer { to { background-position: 200% center; } }
 
-    /* Composer */
     .composer {
-      border-top: 1px solid var(--border);
-      padding: 6px 10px 8px;
-      background: var(--bg);
-      flex-shrink: 0;
+      border-top: 1px solid var(--border); padding: 6px 10px 8px;
+      background: var(--bg); flex-shrink: 0;
     }
 
     .composer-inner {
-      max-width: 760px;
-      margin: 0 auto;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 7px 10px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
-      position: relative;
+      max-width: 760px; margin: 0 auto; background: var(--bg);
+      border: 1px solid var(--border); border-radius: 14px; padding: 7px 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04); position: relative;
       transition: border-color 0.18s, box-shadow 0.18s;
     }
     .composer-inner:focus-within {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(225, 29, 29, 0.12);
+      border-color: var(--accent); box-shadow: 0 0 0 3px rgba(225, 29, 29, 0.12);
     }
-    .composer-inner.busy {
-      opacity: 0.85;
-      background: #fafafa;
-    }
+    .composer-inner.busy { background: #fafafa; }
 
     textarea#message {
-      width: 100%;
-      border: none;
-      outline: none;
-      resize: none;
-      font-size: 14px;
-      font-family: inherit;
-      background: transparent;
-      max-height: 105px;
-      padding: 2px;
-      line-height: 1.35;
-    }
-    textarea#message:disabled {
-      color: #9ca3af;
-      cursor: not-allowed;
+      width: 100%; border: none; outline: none; resize: none;
+      font-size: 14px; font-family: inherit; background: transparent;
+      max-height: 105px; padding: 2px; line-height: 1.35;
     }
 
     .composer-toolbar {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      margin-top: 5px;
-      flex-wrap: wrap;
+      display: flex; align-items: center; gap: 5px; margin-top: 5px; flex-wrap: wrap;
     }
 
     .tool-btn {
-      background: transparent;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 4px 8px;
-      font-size: 12px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      color: var(--text-soft);
+      background: transparent; border: 1px solid var(--border); border-radius: 8px;
+      padding: 4px 8px; font-size: 12px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 4px; color: var(--text-soft);
       transition: all 0.18s ease;
     }
     .tool-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
     .tool-btn.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
-      font-weight: 600;
+      background: var(--accent-soft); border-color: var(--accent);
+      color: var(--accent); font-weight: 600;
     }
     .tool-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .plus-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
-      font-size: 17px;
-      font-weight: 600;
-      cursor: pointer;
-      color: var(--text);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg-soft); font-size: 17px; font-weight: 600; cursor: pointer;
+      color: var(--text); display: inline-flex; align-items: center; justify-content: center;
       transition: all 0.15s;
     }
     .plus-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); transform: rotate(90deg); }
     .plus-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .attach-menu {
-      position: absolute;
-      bottom: 56px;
-      left: 8px;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
-      padding: 7px;
-      display: none;
-      flex-direction: column;
-      gap: 4px;
-      z-index: 30;
-      min-width: 210px;
+      position: absolute; bottom: 56px; left: 8px; background: #fff;
+      border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15); padding: 7px;
+      display: none; flex-direction: column; gap: 4px; z-index: 30; min-width: 210px;
     }
     .attach-menu.open {
-      display: flex;
-      animation: popIn 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+      display: flex; animation: popIn 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
       transform-origin: bottom left;
     }
     @keyframes popIn {
@@ -771,25 +476,15 @@
     }
 
     .attach-menu button {
-      background: transparent;
-      border: none;
-      text-align: left;
-      padding: 8px 10px;
-      border-radius: 7px;
-      font-size: 13px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--text);
+      background: transparent; border: none; text-align: left; padding: 8px 10px;
+      border-radius: 7px; font-size: 13px; cursor: pointer;
+      display: flex; align-items: center; gap: 8px; color: var(--text);
     }
     .attach-menu button:hover:not(:disabled) { background: var(--accent-soft); color: var(--accent); }
     .attach-menu button:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .recent-section {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 6px;
-      margin-bottom: 3px;
+      border-bottom: 1px solid var(--border); padding-bottom: 6px; margin-bottom: 3px;
     }
     .recent-title { font-size: 11px; color: var(--text-soft); padding: 2px 5px 5px; }
     .recent-grid { display: flex; gap: 5px; flex-wrap: wrap; padding: 0 3px; }
@@ -801,18 +496,9 @@
     .recent-grid img:hover { border-color: var(--accent); transform: scale(1.08); }
 
     .file-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      padding: 3px 7px;
-      border-radius: 7px;
-      font-size: 11px;
-      max-width: 170px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 5px; background: var(--accent-soft);
+      color: var(--accent); padding: 3px 7px; border-radius: 7px; font-size: 11px;
+      max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
       animation: popIn 0.18s ease;
     }
     .file-chip button { background: none; border: none; cursor: pointer; color: var(--accent); font-size: 13px; }
@@ -820,74 +506,112 @@
     .chip-img { width: 34px; height: 34px; border-radius: 6px; object-fit: cover; display: block; }
     .chip-thumb-wrap { position: relative; display: inline-block; animation: popIn 0.18s ease; }
     .chip-thumb-wrap .rm-img {
-      position: absolute; top: -5px; right: -5px;
-      width: 16px; height: 16px; border-radius: 50%;
-      background: var(--accent); color: #fff; border: none;
+      position: absolute; top: -5px; right: -5px; width: 16px; height: 16px;
+      border-radius: 50%; background: var(--accent); color: #fff; border: none;
       font-size: 11px; line-height: 16px; cursor: pointer; padding: 0;
     }
 
     .send-btn {
-      margin-left: auto;
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      width: 30px;
-      height: 30px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: background 0.15s, transform 0.1s;
+      margin-left: auto; background: var(--accent); color: #fff; border: none;
+      border-radius: 6px; width: 30px; height: 30px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: background 0.15s, transform 0.1s;
     }
     .send-btn:hover:not(:disabled) { background: #ff2a2a; }
     .send-btn:active:not(:disabled) { transform: scale(0.92); }
     .send-btn:disabled { opacity: 0.4; cursor: not-allowed; }
     .send-btn svg { width: 16px; height: 16px; }
-
-    .send-btn.loading {
-      background: #9ca3af;
-      cursor: wait;
+    .send-btn.stop {
+      background: #18181b;
+      border-radius: 6px;
+      animation: stopPulse 1.2s infinite ease-in-out;
     }
-    .send-btn.loading svg {
-      animation: spin 0.9s linear infinite;
-    }
-    @keyframes spin {
-      to { transform: rotate(360deg); }
+    @keyframes stopPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(0,0,0,0.25); }
+      50% { box-shadow: 0 0 0 4px rgba(0,0,0,0.12); }
     }
 
     .hidden { display: none !important; }
 
-    /* Modals */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+      position: fixed; inset: 0; background: rgba(0,0,0,0.55);
       display: none; align-items: center; justify-content: center;
-      z-index: 100; padding: 16px;
+      z-index: 100; padding: 14px;
     }
     .modal-backdrop.open { display: flex; animation: fadeIn 0.2s ease; }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
-    .modal {
-      background: #fff; border-radius: 16px; padding: 20px;
-      width: 100%; max-width: 350px;
-      box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+    /* Google modal */
+    .google-modal {
+      background: #fff; border-radius: 18px; width: 100%; max-width: 370px;
+      box-shadow: 0 16px 50px rgba(0,0,0,0.3); overflow: hidden;
       animation: popIn 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+      color: #202124;
     }
-    .modal h3 { font-size: 17px; margin-bottom: 6px; }
-    .modal p { font-size: 12.5px; color: var(--text-soft); margin-bottom: 12px; }
-    .modal input {
-      width: 100%; padding: 9px 11px; margin-bottom: 9px;
-      border: 1px solid var(--border); border-radius: 9px;
-      font-size: 14px; outline: none;
+    .g-head {
+      display: flex; align-items: center; gap: 10px; padding: 16px 18px 10px;
+      border-bottom: 1px solid #eceff1;
     }
-    .modal input:focus { border-color: var(--accent); }
-    .modal-actions { display: flex; gap: 8px; margin-top: 6px; }
-    .modal-actions button {
-      flex: 1; padding: 9px; border-radius: 9px; font-weight: 600; cursor: pointer;
-      border: none; font-size: 13.5px;
+    .g-title { font-size: 16px; font-weight: 600; }
+    .g-sub { font-size: 12px; color: #5f6368; }
+    .g-close {
+      margin-left: auto; background: transparent; border: none; font-size: 18px;
+      color: #5f6368; cursor: pointer; width: 28px; height: 28px; border-radius: 50%;
     }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-secondary { background: var(--bg-soft); color: var(--text); border: 1px solid var(--border); }
+    .g-close:hover { background: #f1f3f4; }
+    .g-accounts { padding: 8px 10px; display: flex; flex-direction: column; gap: 4px; }
+    .g-empty { font-size: 12.5px; color: #5f6368; padding: 10px 8px; text-align: center; }
+    .g-acc-row {
+      display: flex; align-items: center; gap: 11px; padding: 10px 10px;
+      border-radius: 10px; border: none; background: transparent; cursor: pointer;
+      text-align: left; width: 100%; transition: background 0.15s;
+    }
+    .g-acc-row:hover { background: #f1f3f4; }
+    .g-avatar {
+      width: 36px; height: 36px; border-radius: 50%; color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 15px; flex-shrink: 0;
+    }
+    .g-acc-info { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+    .g-acc-name { font-size: 14px; font-weight: 600; color: #202124; }
+    .g-acc-email { font-size: 12px; color: #5f6368; overflow: hidden; text-overflow: ellipsis; }
+    .g-acc-arrow { color: #9aa0a6; font-size: 20px; }
+    .g-divider {
+      text-align: center; font-size: 11px; color: #80868b; padding: 4px 0;
+    }
+    .g-other { padding: 4px 18px 18px; display: flex; flex-direction: column; gap: 8px; }
+    .g-other input {
+      width: 100%; padding: 10px 12px; border: 1px solid #dadce0;
+      border-radius: 9px; font-size: 14px; outline: none;
+    }
+    .g-other input:focus { border-color: #1a73e8; box-shadow: 0 0 0 3px rgba(26,115,232,0.15); }
+    .g-next-btn {
+      background: #1a73e8; color: #fff; border: none; border-radius: 9px;
+      padding: 10px; font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+    .g-next-btn:hover { background: #1557b0; }
+    .g-consent-body { padding: 14px 18px 4px; }
+    .g-app-row { display: flex; align-items: center; gap: 11px; margin-bottom: 12px; }
+    .g-consent-title { font-size: 15px; font-weight: 700; }
+    .g-consent-sub { font-size: 12px; color: #5f6368; }
+    .g-perms {
+      border: 1px solid #eceff1; border-radius: 10px; padding: 10px 12px;
+      display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px;
+    }
+    .g-perm { font-size: 12.5px; color: #3c4043; display: flex; gap: 8px; align-items: center; }
+    .g-consent-actions {
+      display: flex; gap: 8px; padding: 10px 18px 18px; justify-content: flex-end;
+    }
+    .g-cancel {
+      background: transparent; color: #1a73e8; border: none; padding: 9px 14px;
+      font-size: 14px; font-weight: 600; cursor: pointer; border-radius: 8px;
+    }
+    .g-cancel:hover { background: #f1f3f4; }
+    .g-allow {
+      background: #1a73e8; color: #fff; border: none; border-radius: 8px;
+      padding: 9px 16px; font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+    .g-allow:hover { background: #1557b0; }
 
     .img-modal {
       position: fixed; inset: 0; background: rgba(0,0,0,0.92);
@@ -896,40 +620,21 @@
     }
     .img-modal.open { display: flex; animation: fadeIn 0.2s ease; }
     .img-modal img {
-      max-width: 100%; max-height: 100%;
-      border-radius: 8px;
-      animation: zoomIn 0.22s ease;
+      max-width: 100%; max-height: 100%; border-radius: 8px; animation: zoomIn 0.22s ease;
     }
 
     .toast {
-      position: fixed;
-      bottom: 74px;
-      left: 50%;
+      position: fixed; bottom: 74px; left: 50%;
       transform: translateX(-50%) translateY(16px);
-      background: #18181b;
-      color: #fff;
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.22s ease;
-      z-index: 300;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
-      white-space: nowrap;
+      background: #18181b; color: #fff; padding: 8px 16px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 600; opacity: 0; pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease; z-index: 300;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25); white-space: nowrap;
     }
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     @media (max-width: 768px) {
-      .sidebar {
-        position: fixed;
-        top: 0; left: 0; bottom: 0;
-        transform: translateX(-100%);
-      }
+      .sidebar { position: fixed; top: 0; left: 0; bottom: 0; transform: translateX(-100%); }
       .sidebar.open { transform: translateX(0); }
       .menu-btn { display: inline-flex; }
       .avatar { display: none; }
@@ -945,7 +650,7 @@
       <div class="brand">
         <span class="dot"></span>
         Sado AI
-        <small>v6</small>
+        <small>v7</small>
         <button class="close-sidebar" id="closeSidebarBtn" title="Bağla">✕</button>
       </div>
 
@@ -964,7 +669,7 @@
     <main class="main">
       <div class="topbar">
         <button class="menu-btn" id="menuBtn" title="Menyu">☰</button>
-        <h1>Sado AI <span class="badge">v6</span></h1>
+        <h1>Sado AI <span class="badge">v7</span></h1>
         <button class="top-new" id="topNewBtn" title="Yeni söhbət">+ Yeni</button>
         <button class="close-top" id="closeTopBtn" title="Bağla">✕</button>
       </div>
@@ -1007,17 +712,9 @@
     </main>
   </div>
 
+  <!-- Google hesab modalı -->
   <div class="modal-backdrop" id="googleModal">
-    <div class="modal">
-      <h3>Google hesabı ilə giriş</h3>
-      <p>Ad və e-poçtunu yaz. Söhbətlərin hesabına bağlanacaq.</p>
-      <input type="text" id="gName" placeholder="Ad Soyad" />
-      <input type="email" id="gEmail" placeholder="Google e-poçt" />
-      <div class="modal-actions">
-        <button class="btn-secondary" id="gCancel">İmtina</button>
-        <button class="btn-primary" id="gLogin">Daxil ol</button>
-      </div>
-    </div>
+    <div class="google-modal" id="googleModalBox"></div>
   </div>
 
   <div class="img-modal" id="imgModal">
@@ -1025,6 +722,11 @@
   </div>
 
   <div class="toast" id="toast"></div>
+
+  <!-- KaTeX (riyazi düsturlar üçün) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
 
   <script>
     const $ = (id) => document.getElementById(id);
@@ -1052,10 +754,7 @@
     const sidebarList = $("sidebarList");
     const userBox = $("userBox");
     const googleModal = $("googleModal");
-    const gName = $("gName");
-    const gEmail = $("gEmail");
-    const gCancel = $("gCancel");
-    const gLogin = $("gLogin");
+    const googleModalBox = $("googleModalBox");
     const recentSection = $("recentSection");
     const recentGrid = $("recentGrid");
     const imgModal = $("imgModal");
@@ -1063,16 +762,21 @@
     const toastEl = $("toast");
     const composerInner = $("composerInner");
 
+    const ARROW_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>`;
+    const STOP_SVG = `<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>`;
+
     let searchOn = false;
     let thinkOn = false;
     let selectedFiles = [];
     let typingEl = null;
     let isBusy = false;
+    let currentAbort = null;
 
-    const CHATS_KEY = "sado_ai_chats_v6";
-    const ACTIVE_KEY = "sado_ai_active_v6";
-    const USER_KEY = "sado_ai_user_v6";
-    const RECENT_IMG_KEY = "sado_ai_recent_imgs_v6";
+    const CHATS_KEY = "sado_ai_chats_v7";
+    const ACTIVE_KEY = "sado_ai_active_v7";
+    const USER_KEY = "sado_ai_user_v7";
+    const RECENT_IMG_KEY = "sado_ai_recent_imgs_v7";
+    const G_ACCOUNTS_KEY = "sado_google_accounts_v1";
 
     function loadChats() {
       try { return JSON.parse(localStorage.getItem(CHATS_KEY) || "[]"); }
@@ -1118,6 +822,13 @@
         } catch {}
       }
     }
+    function loadGoogleAccounts() {
+      try { return JSON.parse(localStorage.getItem(G_ACCOUNTS_KEY) || "[]"); }
+      catch { return []; }
+    }
+    function saveGoogleAccounts(arr) {
+      try { localStorage.setItem(G_ACCOUNTS_KEY, JSON.stringify(arr)); } catch {}
+    }
 
     let chats = loadChats();
     let activeChatId = localStorage.getItem(ACTIVE_KEY);
@@ -1156,7 +867,10 @@
 
     function setBusy(busy) {
       isBusy = busy;
-      message.disabled = busy;
+
+      // Mesaj yazmaq həmişə açıqdır
+      message.disabled = false;
+
       plusBtn.disabled = busy;
       searchBtn.disabled = busy;
       thinkBtn.disabled = busy;
@@ -1166,16 +880,25 @@
       pickFilesBtn.disabled = busy;
       newChatBtn.disabled = busy;
       topNewBtn.disabled = busy;
-      sendBtn.classList.toggle("loading", busy);
       composerInner.classList.toggle("busy", busy);
 
       if (busy) {
-        message.placeholder = "Cavab gözlənilir...";
-        sendBtn.disabled = true;
+        message.placeholder = "Cavab gözlənilir... (⏹ basanda dayanır)";
+        sendBtn.disabled = false;
+        sendBtn.classList.add("stop");
+        sendBtn.innerHTML = STOP_SVG;
         attachMenu.classList.remove("open");
       } else {
         message.placeholder = "Sado AI-yə mesaj yaz...";
+        sendBtn.classList.remove("stop");
+        sendBtn.innerHTML = ARROW_SVG;
         updateSendBtn();
+      }
+    }
+
+    function stopCurrent() {
+      if (currentAbort) {
+        currentAbort.abort();
       }
     }
 
@@ -1257,10 +980,7 @@
         del.title = "Sil";
         del.onclick = (e) => {
           e.stopPropagation();
-          if (isBusy) {
-            showToast("Cavab gözlənilir...");
-            return;
-          }
+          if (isBusy) { showToast("Cavab gözlənilir..."); return; }
           deleteChat(c.id);
         };
 
@@ -1268,10 +988,7 @@
         item.appendChild(del);
 
         item.onclick = () => {
-          if (isBusy) {
-            showToast("Cavab gözlənilir...");
-            return;
-          }
+          if (isBusy) { showToast("Cavab gözlənilir..."); return; }
           activeChatId = c.id;
           localStorage.setItem(ACTIVE_KEY, activeChatId);
           renderSidebar();
@@ -1297,10 +1014,7 @@
     }
 
     function startNewChat() {
-      if (isBusy) {
-        showToast("Cavab gözlənilir...");
-        return;
-      }
+      if (isBusy) { showToast("Cavab gözlənilir..."); return; }
       const c = createChatObject("Yeni söhbət");
       chats.push(c);
       activeChatId = c.id;
@@ -1315,6 +1029,137 @@
     newChatBtn.addEventListener("click", startNewChat);
     topNewBtn.addEventListener("click", startNewChat);
 
+    /* ---------- Google hesabı ilə giriş (hesab seçimi + icazə) ---------- */
+    function accountColor(str) {
+      const colors = ["#e11d1d", "#1a73e8", "#0f9d58", "#f4b400", "#9334e6", "#ff6d00"];
+      let h = 0;
+      const s = String(str || "g");
+      for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % colors.length;
+      return colors[h];
+    }
+
+    function googleLogoSvg(size = 22) {
+      return `<svg width="${size}" height="${size}" viewBox="0 0 48 48">
+        <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.3-.4-3.5z"/>
+        <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 16.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>
+        <path fill="#4CAF50" d="M24 44c5.2 0 10-2 13.6-5.2l-6.3-5.3C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/>
+        <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4 5.5l6.3 5.3C41.9 35.6 44 30.1 44 24c0-1.3-.1-2.3-.4-3.5z"/>
+      </svg>`;
+    }
+
+    let googlePendingAccount = null;
+
+    function openGoogleModal() {
+      googlePendingAccount = null;
+      renderGoogleChooseStep();
+      googleModal.classList.add("open");
+    }
+    function closeGoogleModal() {
+      googleModal.classList.remove("open");
+    }
+
+    function renderGoogleChooseStep() {
+      const accounts = loadGoogleAccounts();
+      googleModalBox.innerHTML = `
+        <div class="g-head">
+          ${googleLogoSvg(22)}
+          <div>
+            <div class="g-title">Google ilə giriş</div>
+            <div class="g-sub">Sado AI üçün hesab seçin</div>
+          </div>
+          <button class="g-close" id="gClose1">✕</button>
+        </div>
+        <div class="g-accounts" id="gAccountsList"></div>
+        <div class="g-divider">və ya başqa hesab</div>
+        <form class="g-other" id="gOtherForm">
+          <input type="text" id="gOtherName" placeholder="Ad Soyad" autocomplete="off" />
+          <input type="email" id="gOtherEmail" placeholder="Google e-poçt" autocomplete="off" />
+          <button type="submit" class="g-next-btn">Davam et</button>
+        </form>
+      `;
+      $("gClose1").onclick = closeGoogleModal;
+
+      const list = $("gAccountsList");
+      if (!accounts.length) {
+        list.innerHTML = `<div class="g-empty">Yadda saxlanmış Google hesabı yoxdur. Aşağıdan e-poçt yazın.</div>`;
+      } else {
+        accounts.slice(0, 5).forEach(acc => {
+          const row = document.createElement("button");
+          row.type = "button";
+          row.className = "g-acc-row";
+          row.innerHTML = `
+            <span class="g-avatar" style="background:${accountColor(acc.email)}">${escapeHtml((acc.name || "G").trim().charAt(0).toUpperCase())}</span>
+            <span class="g-acc-info">
+              <span class="g-acc-name">${escapeHtml(acc.name)}</span>
+              <span class="g-acc-email">${escapeHtml(acc.email)}</span>
+            </span>
+            <span class="g-acc-arrow">›</span>
+          `;
+          row.onclick = () => {
+            googlePendingAccount = acc;
+            renderGoogleConsentStep();
+          };
+          list.appendChild(row);
+        });
+      }
+
+      $("gOtherForm").onsubmit = (e) => {
+        e.preventDefault();
+        const name = $("gOtherName").value.trim();
+        const email = $("gOtherEmail").value.trim();
+        if (!email) { showToast("Google e-poçt yazın"); return; }
+        googlePendingAccount = { name: name || email.split("@")[0], email };
+        renderGoogleConsentStep();
+      };
+    }
+
+    function renderGoogleConsentStep() {
+      const acc = googlePendingAccount;
+      if (!acc) return;
+
+      googleModalBox.innerHTML = `
+        <div class="g-head">
+          ${googleLogoSvg(22)}
+          <div>
+            <div class="g-title">İcazə sorğusu</div>
+            <div class="g-sub">${escapeHtml(acc.email)}</div>
+          </div>
+          <button class="g-close" id="gClose2">✕</button>
+        </div>
+        <div class="g-consent-body">
+          <div class="g-app-row">
+            <span class="g-avatar" style="background:${accountColor(acc.email)}">${escapeHtml((acc.name || "G").trim().charAt(0).toUpperCase())}</span>
+            <div>
+              <div class="g-consent-title">Sado AI</div>
+              <div class="g-consent-sub">Google hesabınıza daxil olmaq istəyir</div>
+            </div>
+          </div>
+          <div class="g-perms">
+            <div class="g-perm">👤 Adınızı və profil məlumatlarınızı görmək</div>
+            <div class="g-perm">✉️ E-poçt ünvanınızı görmək</div>
+            <div class="g-perm">💬 Söhbətlərinizi hesabınıza bağlamaq</div>
+          </div>
+        </div>
+        <div class="g-consent-actions">
+          <button type="button" class="g-cancel" id="gCancelConsent">Ləğv et</button>
+          <button type="button" class="g-allow" id="gAllowConsent">İcazə ver</button>
+        </div>
+      `;
+      $("gClose2").onclick = closeGoogleModal;
+      $("gCancelConsent").onclick = closeGoogleModal;
+      $("gAllowConsent").onclick = () => completeGoogleLogin(acc);
+    }
+
+    function completeGoogleLogin(acc) {
+      saveUser({ name: acc.name, email: acc.email });
+      const accounts = loadGoogleAccounts().filter(a => a.email !== acc.email);
+      accounts.unshift(acc);
+      saveGoogleAccounts(accounts.slice(0, 5));
+      closeGoogleModal();
+      renderUserBox();
+      showToast("Google ilə daxil oldunuz ✓");
+    }
+
     function renderUserBox() {
       const user = loadUser();
       userBox.innerHTML = "";
@@ -1324,6 +1169,7 @@
 
         const av = document.createElement("div");
         av.className = "user-avatar";
+        av.style.background = accountColor(user.email);
         av.textContent = (user.name || "G").trim().charAt(0).toUpperCase();
 
         const info = document.createElement("div");
@@ -1339,6 +1185,7 @@
         out.onclick = () => {
           saveUser(null);
           renderUserBox();
+          showToast("Hesabdan çıxıldı");
         };
 
         prof.appendChild(av);
@@ -1348,31 +1195,13 @@
       } else {
         const btn = document.createElement("button");
         btn.className = "google-btn";
-        btn.innerHTML = `
-          <svg width="16" height="16" viewBox="0 0 48 48">
-            <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.3-.4-3.5z"/>
-            <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 16.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>
-            <path fill="#4CAF50" d="M24 44c5.2 0 10-2 13.6-5.2l-6.3-5.3C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/>
-            <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4 5.5l6.3 5.3C41.9 35.6 44 30.1 44 24c0-1.3-.1-2.3-.4-3.5z"/>
-          </svg>
-          Google ilə giriş
-        `;
-        btn.onclick = () => googleModal.classList.add("open");
+        btn.innerHTML = `${googleLogoSvg(16)} Google ilə giriş`;
+        btn.onclick = openGoogleModal;
         userBox.appendChild(btn);
       }
     }
 
-    gCancel.addEventListener("click", () => googleModal.classList.remove("open"));
-    gLogin.addEventListener("click", () => {
-      const name = gName.value.trim() || "Google İstifadəçi";
-      const email = gEmail.value.trim() || "istifadeci@gmail.com";
-      saveUser({ name, email });
-      googleModal.classList.remove("open");
-      gName.value = "";
-      gEmail.value = "";
-      renderUserBox();
-    });
-
+    /* ---------- Markdown + Math ---------- */
     function escapeHtml(str) {
       return String(str || "")
         .replaceAll("&", "&amp;")
@@ -1381,14 +1210,152 @@
         .replaceAll('"', "&quot;");
     }
 
-    function formatContent(raw) {
-      let s = escapeHtml(raw || "");
-      s = s.replace(/```([\w+-]*)\r?\n?([\s\S]*?)```/g, (m, lang, code) => {
-        const label = (lang || "kod").trim() || "kod";
-        return `<pre class="code-block"><div class="code-head"><span>${label}</span><button type="button" class="code-copy">📋 Kopyala</button></div><code>${code.replace(/^\n+|\n+$/g, "")}</code></pre>`;
+    function latexToText(tex) {
+      let t = String(tex || "");
+      t = t.replace(/\^\{\\circ\}/g, "°").replace(/\^\\circ/g, "°").replace(/\\circ/g, "°");
+      t = t.replace(/\\implies/g, " ⇒ ").replace(/\\Rightarrow/g, " ⇒ ").replace(/\\rightarrow/g, " → ");
+      t = t.replace(/\\times/g, " × ").replace(/\\cdot/g, " · ").replace(/\\div/g, " ÷ ");
+      t = t.replace(/\\pm/g, " ± ").replace(/\\leq|\\le/g, " ≤ ").replace(/\\geq|\\ge/g, " ≥ ");
+      t = t.replace(/\\neq/g, " ≠ ").replace(/\\approx/g, " ≈ ");
+      t = t.replace(/\\pi/g, "π").replace(/\\alpha/g, "α").replace(/\\beta/g, "β")
+           .replace(/\\gamma/g, "γ").replace(/\\theta/g, "θ").replace(/\\Delta/g, "Δ");
+      t = t.replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, "($1)/($2)");
+      t = t.replace(/\\sqrt\{([^{}]+)\}/g, "√($1)");
+      t = t.replace(/\\left|\\right|\\,|\\;|\\!|\\:/g, "");
+      t = t.replace(/\\text\{([^{}]+)\}/g, "$1");
+      t = t.replace(/[{}]/g, "");
+      t = t.replace(/\\/g, "");
+      return t;
+    }
+
+    function renderMarkdown(raw) {
+      let text = String(raw || "");
+
+      const codeBlocks = [];
+      text = text.replace(/```([\w+-]*)\r?\n?([\s\S]*?)```/g, (m, lang, code) => {
+        const idx = codeBlocks.length;
+        codeBlocks.push({
+          lang: (lang || "kod").trim() || "kod",
+          code: code.replace(/^\n+|\n+$/g, "")
+        });
+        return `@@CODEBLOCK${idx}@@`;
       });
-      s = s.replace(/`([^`\n]+)`/g, `<code class="inline-code">$1</code>`);
-      return s;
+
+      const inlineCodes = [];
+      text = text.replace(/`([^`\n]+)`/g, (m, code) => {
+        const idx = inlineCodes.length;
+        inlineCodes.push(code);
+        return `@@INLINECODE${idx}@@`;
+      });
+
+      const maths = [];
+      text = text.replace(/\$\$([\s\S]*?)\$\$/g, (m, tex) => {
+        const idx = maths.length;
+        maths.push({ display: true, tex });
+        return `@@MATH${idx}@@`;
+      });
+      text = text.replace(/\$([^$\n]+?)\$/g, (m, tex) => {
+        const idx = maths.length;
+        maths.push({ display: false, tex });
+        return `@@MATH${idx}@@`;
+      });
+
+      text = escapeHtml(text);
+
+      const lines = text.split(/\r?\n/);
+      let html = "";
+      let inUl = false, inOl = false;
+
+      const closeLists = () => {
+        if (inUl) { html += "</ul>"; inUl = false; }
+        if (inOl) { html += "</ol>"; inOl = false; }
+      };
+
+      const inlineFormat = (s) => {
+        s = s.replace(/\*\*\*(.+?)\*\*\*/g, "<strong><em>$1</em></strong>");
+        s = s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+        s = s.replace(/__(.+?)__/g, "<strong>$1</strong>");
+        s = s.replace(/(^|[^*])\*([^*\n]+?)\*/g, "$1<em>$2</em>");
+        s = s.replace(/(^|[^_])_([^_\n]+?)_/g, "$1<em>$2</em>");
+        return s;
+      };
+
+      for (const line of lines) {
+        const trimmed = line.trim();
+
+        if (!trimmed) {
+          closeLists();
+          continue;
+        }
+        if (/^---+$/.test(trimmed) || /^\*\*\*+$/.test(trimmed)) {
+          closeLists();
+          html += "<hr>";
+          continue;
+        }
+        const hMatch = trimmed.match(/^(#{1,6})\s+(.+)$/);
+        if (hMatch) {
+          closeLists();
+          const level = Math.min(hMatch[1].length + 1, 6);
+          html += `<h${level} class="md-h">${inlineFormat(hMatch[2])}</h${level}>`;
+          continue;
+        }
+        const ulMatch = trimmed.match(/^[-*•]\s+(.+)$/);
+        if (ulMatch) {
+          if (inOl) { html += "</ol>"; inOl = false; }
+          if (!inUl) { html += "<ul>"; inUl = true; }
+          html += `<li>${inlineFormat(ulMatch[1])}</li>`;
+          continue;
+        }
+        const olMatch = trimmed.match(/^\d+[.)]\s+(.+)$/);
+        if (olMatch) {
+          if (inUl) { html += "</ul>"; inUl = false; }
+          if (!inOl) { html += "<ol>"; inOl = true; }
+          html += `<li>${inlineFormat(olMatch[1])}</li>`;
+          continue;
+        }
+        closeLists();
+        html += `<div class="md-p">${inlineFormat(line)}</div>`;
+      }
+      closeLists();
+
+      html = html.replace(/@@INLINECODE(\d+)@@/g, (m, i) =>
+        `<code class="inline-code">${escapeHtml(inlineCodes[+i])}</code>`
+      );
+
+      html = html.replace(/@@MATH(\d+)@@/g, (m, i) => {
+        const item = maths[+i];
+        const del = item.display ? `$$${item.tex}$$` : `$${item.tex}$`;
+        return `<span class="math-src">${escapeHtml(del)}</span>`;
+      });
+
+      html = html.replace(/@@CODEBLOCK(\d+)@@/g, (m, i) => {
+        const b = codeBlocks[+i];
+        return `<pre class="code-block"><div class="code-head"><span>${escapeHtml(b.lang)}</span><button type="button" class="code-copy">📋 Kopyala</button></div><code>${escapeHtml(b.code)}</code></pre>`;
+      });
+
+      return html;
+    }
+
+    function renderMathIn(el) {
+      if (!el) return;
+      if (window.renderMathInElement) {
+        try {
+          renderMathInElement(el, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false },
+              { left: "\\(", right: "\\)", display: false },
+              { left: "\\[", right: "\\]", display: true }
+            ],
+            throwOnError: false
+          });
+          return;
+        } catch {}
+      }
+      el.querySelectorAll(".math-src").forEach(sp => {
+        const t = sp.textContent.replace(/^\$\$?|\$\$?$/g, "");
+        sp.textContent = latexToText(t);
+      });
     }
 
     function renderActiveChat() {
@@ -1453,10 +1420,7 @@
     });
 
     function startNewChatWithImage(imagesList, textSnippet) {
-      if (isBusy) {
-        showToast("Cavab gözlənilir...");
-        return;
-      }
+      if (isBusy) { showToast("Cavab gözlənilir..."); return; }
       const c = createChatObject("Yeni söhbət");
       chats.push(c);
       activeChatId = c.id;
@@ -1465,9 +1429,7 @@
       renderSidebar();
       renderActiveChat();
 
-      if (imagesList && imagesList.length) {
-        loadPendingImagesIntoComposer(imagesList);
-      }
+      if (imagesList && imagesList.length) loadPendingImagesIntoComposer(imagesList);
       if (textSnippet) {
         message.value = textSnippet;
         message.dispatchEvent(new Event("input"));
@@ -1532,7 +1494,6 @@
           startNewChatWithImage(imagesList, "");
         };
         imgWrap.appendChild(plusOverlay);
-
         bubble.appendChild(imgWrap);
       }
 
@@ -1540,10 +1501,10 @@
         if (imagesList && imagesList.length) {
           const txt = document.createElement("div");
           txt.className = "msg-text";
-          txt.innerHTML = formatContent(content);
+          txt.innerHTML = role === "user" ? escapeHtml(content) : renderMarkdown(content);
           bubble.appendChild(txt);
         } else {
-          bubble.innerHTML = formatContent(content);
+          bubble.innerHTML = role === "user" ? escapeHtml(content) : renderMarkdown(content);
         }
       }
 
@@ -1576,24 +1537,11 @@
           editBtn.innerHTML = "✏️ Redaktə";
           editBtn.onclick = (e) => {
             e.stopPropagation();
-            if (isBusy) {
-              showToast("Cavab gözlənilir...");
-              return;
-            }
+            if (isBusy) { showToast("Cavab gözlənilir..."); return; }
             startInlineEdit(wrap, bubble, msgIndex);
           };
           actions.appendChild(editBtn);
         }
-
-        const newBtn = document.createElement("button");
-        newBtn.className = "act-btn";
-        newBtn.innerHTML = "＋ Yeni söhbət";
-        newBtn.title = "Bu mesajdan yeni söhbət";
-        newBtn.onclick = (e) => {
-          e.stopPropagation();
-          startNewChatWithImage(imagesList || [], content || "");
-        };
-        actions.appendChild(newBtn);
 
         wrap.appendChild(actions);
       }
@@ -1601,6 +1549,9 @@
       row.appendChild(avatar);
       row.appendChild(wrap);
       chatInner.appendChild(row);
+
+      if (role !== "user") renderMathIn(bubble);
+
       chat.scrollTop = chat.scrollHeight;
       return { row, bubble, wrap };
     }
@@ -1643,10 +1594,7 @@
       };
 
       saveBtn.onclick = async () => {
-        if (isBusy) {
-          showToast("Cavab gözlənilir...");
-          return;
-        }
+        if (isBusy) { showToast("Cavab gözlənilir..."); return; }
         const newText = ta.value.trim();
         if (!newText) return;
 
@@ -1672,7 +1620,7 @@
 
     function updateSendBtn() {
       if (isBusy) {
-        sendBtn.disabled = true;
+        sendBtn.disabled = false;
         return;
       }
       sendBtn.disabled = message.value.trim().length === 0 && selectedFiles.length === 0;
@@ -1687,7 +1635,8 @@
     message.addEventListener("keydown", (e) => {
       if (e.key === "Enter" && !e.shiftKey) {
         e.preventDefault();
-        if (!isBusy && !sendBtn.disabled) send();
+        if (isBusy) return;
+        if (!sendBtn.disabled) send();
       }
     });
 
@@ -1833,7 +1782,7 @@
 
       const historyArr = [];
       const before = chatObj.messages.slice(0, userMsgIndex + 1);
-      const prev = before.slice(0, -1).slice(-10);
+      const prev = before.slice(0, -1).slice(-6);
       prev.forEach(m => {
         if (m.role === "user" || m.role === "assistant") {
           historyArr.push({ role: m.role, content: m.content || "" });
@@ -1847,10 +1796,13 @@
       formData.append("history", JSON.stringify(historyArr));
       filesToSend.forEach((f) => formData.append("files", f));
 
+      currentAbort = new AbortController();
+
       try {
         const res = await fetch("/api/chat", {
           method: "POST",
           body: formData,
+          signal: currentAbort.signal
         });
         const data = await res.json();
 
@@ -1861,20 +1813,35 @@
           typingEl.bubble.textContent = replyText;
         } else {
           replyText = data.reply;
-          typingEl.bubble.textContent = replyText;
+          typingEl.bubble.innerHTML = renderMarkdown(replyText);
+          renderMathIn(typingEl.bubble);
         }
 
         chatObj.messages.push({ role: "assistant", content: replyText });
         saveChats(chats);
-        renderActiveChat();
       } catch (err) {
-        const errText = "Şəbəkə xətası: " + err.message;
-        typingEl.row.classList.add("error");
-        typingEl.bubble.textContent = errText;
-        chatObj.messages.push({ role: "assistant", content: errText });
-        saveChats(chats);
+        if (err.name === "AbortError") {
+          const stopText = "⏹ Cavab dayandırıldı.";
+          if (typingEl) {
+            typingEl.row.classList.add("error");
+            typingEl.bubble.textContent = stopText;
+          }
+          chatObj.messages.push({ role: "assistant", content: stopText });
+          saveChats(chats);
+          showToast("Dayandırıldı");
+        } else {
+          const errText = "Şəbəkə xətası: " + err.message;
+          if (typingEl) {
+            typingEl.row.classList.add("error");
+            typingEl.bubble.textContent = errText;
+          }
+          chatObj.messages.push({ role: "assistant", content: errText });
+          saveChats(chats);
+        }
       } finally {
+        currentAbort = null;
         setBusy(false);
+        renderActiveChat();
         chat.scrollTop = chat.scrollHeight;
         typingEl = null;
       }
@@ -1924,7 +1891,10 @@
       await requestAssistantReply(c, displayText, filesToSend, userMsgIndex);
     }
 
-    sendBtn.addEventListener("click", send);
+    sendBtn.addEventListener("click", () => {
+      if (isBusy) stopCurrent();
+      else send();
+    });
 
     /* ---------- Init ---------- */
     renderSidebar();
