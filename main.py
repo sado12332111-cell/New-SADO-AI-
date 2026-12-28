@@ -6,7 +6,7 @@ from typing import List
 
 import httpx
 from fastapi import FastAPI, UploadFile, File, Form
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse
 from fastapi.middleware.cors import CORSMiddleware
 from duckduckgo_search import DDGS
 from pypdf import PdfReader
@@ -35,6 +35,16 @@ Azərbaycan dilində qısa, dəqiq, sürətli və tam cavab ver.
 Cavabları Markdown formatında yaz (başlıq, siyahı, qalın mətn, kod blokları).
 Riyazi düsturları LaTeX ilə aydın yaz ($...$ və ya $$...$$).
 Cavabı yarımçıq buraxma, artıq boş izahlar yazma.
+
+Əgər istifadəçi fayl yaratmağı, kod yazmağı, sənəd hazırlamağı xahiş edərsə:
+- Tam, işlək fayl məzmununu \x60\x60\x60lang ... \x60\x60\x60 kod bloku daxilində ver.
+- Kod blokunun İLK SƏTRİNDƏ fayl adını qeyd et:
+  Python/Shell üçün: # filename: ad.py
+  JS/C/C++/Java üçün: // filename: ad.js
+  HTML üçün: <!-- filename: index.html -->
+  CSS üçün: /* filename: style.css */
+- Faylın adı qısa, nöqtəli və düzgün genişlənməli olsun (məs. hesab.py, index.html, data.json, melumat.txt).
+
 Fayl və ya kod göndərilirsə, diqqətlə oxu və tam təhlil et.
 Şəkil göndərilirsə, üzərindəki bütün yazıları hərf-hərf oxu və dəqiq tərcümə et.
 "Bulanıqdır" deyə rədd etmə; əlindən gələn ən yüksək dəqiqliklə oxu.
@@ -162,6 +172,7 @@ async def chat(
     search: bool = Form(False),
     think: bool = Form(False),
     history: str = Form("[]"),
+    stream: bool = Form(False),
     files: List[UploadFile] = File(default=[])
 ):
     is_free = not bool(API_KEY)
@@ -240,8 +251,93 @@ async def chat(
         headers["Authorization"] = f"Bearer {API_KEY}"
 
     max_out = 4096 if think else 2048
-    full_reply = ""
 
+    # ---------------- STREAMING ----------------
+    if stream:
+        async def event_gen():
+            full_reply = ""
+            current_messages = base_messages[:]
+            try:
+                async with httpx.AsyncClient(timeout=180) as client:
+                    for _attempt in range(2):
+                        payload = {
+                            "model": model,
+                            "messages": current_messages,
+                            "temperature": 0.25 if think else 0.6,
+                            "max_tokens": max_out,
+                            "stream": True,
+                        }
+                        part_acc = ""
+                        finish_reason = None
+
+                        async with client.stream("POST", url, headers=headers, json=payload) as resp:
+                            if resp.status_code >= 400:
+                                body = await resp.aread()
+                                text = body.decode("utf-8", errors="ignore")[:600]
+                                yield "data: " + json.dumps(
+                                    {"error": f"API xətası ({resp.status_code}): {text}"},
+                                    ensure_ascii=False
+                                ) + "\n\n"
+                                return
+
+                            async for line in resp.aiter_lines():
+                                if not line:
+                                    continue
+                                if not line.startswith("data:"):
+                                    continue
+                                data_str = line[5:].strip()
+                                if not data_str or data_str == "[DONE]":
+                                    continue
+                                try:
+                                    chunk = json.loads(data_str)
+                                except Exception:
+                                    continue
+                                choices = chunk.get("choices") or []
+                                if not choices:
+                                    continue
+                                c0 = choices[0]
+                                delta = c0.get("delta") or {}
+                                piece = delta.get("content") or ""
+                                if piece:
+                                    part_acc += piece
+                                    full_reply += piece
+                                    yield "data: " + json.dumps(
+                                        {"delta": piece}, ensure_ascii=False
+                                    ) + "\n\n"
+                                fr = c0.get("finish_reason")
+                                if fr:
+                                    finish_reason = fr
+
+                        if finish_reason == "length" and part_acc.strip():
+                            current_messages.append({"role": "assistant", "content": part_acc})
+                            current_messages.append({
+                                "role": "user",
+                                "content": "Cavabın yarımçıq qaldı. Qaldığın yerdən davam et və tam yekunlaşdır."
+                            })
+                            continue
+                        break
+
+                yield "data: " + json.dumps(
+                    {"done": True, "reply": full_reply.strip()},
+                    ensure_ascii=False
+                ) + "\n\n"
+            except Exception as e:
+                yield "data: " + json.dumps(
+                    {"error": f"Server xətası: {e}"}, ensure_ascii=False
+                ) + "\n\n"
+
+        return StreamingResponse(
+            event_gen(),
+            media_type="text/event-stream",
+            headers={
+                "Cache-Control": "no-cache",
+                "Connection": "keep-alive",
+                "X-Accel-Buffering": "no",
+            },
+        )
+
+    # ---------------- NON-STREAM ----------------
+    full_reply = ""
     try:
         async with httpx.AsyncClient(timeout=120) as client:
             current_messages = base_messages[:]
