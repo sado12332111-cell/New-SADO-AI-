@@ -2,6 +2,7 @@ import os
 import io
 import json
 import base64
+import asyncio
 from typing import List
 
 import httpx
@@ -37,13 +38,19 @@ Riyazi düsturları LaTeX ilə aydın yaz ($...$ və ya $$...$$).
 Cavabı yarımçıq buraxma, artıq boş izahlar yazma.
 
 Əgər istifadəçi fayl yaratmağı, kod yazmağı, sənəd hazırlamağı xahiş edərsə:
-- Tam, işlək fayl məzmununu \x60\x60\x60lang ... \x60\x60\x60 kod bloku daxilində ver.
+- Tam, işlək fayl məzmununu ```lang ... ``` kod bloku daxilində ver.
 - Kod blokunun İLK SƏTRİNDƏ fayl adını qeyd et:
   Python/Shell üçün: # filename: ad.py
   JS/C/C++/Java üçün: // filename: ad.js
   HTML üçün: <!-- filename: index.html -->
   CSS üçün: /* filename: style.css */
 - Faylın adı qısa, nöqtəli və düzgün genişlənməli olsun (məs. hesab.py, index.html, data.json, melumat.txt).
+
+Əgər istifadəçi şəkil yaratmağı, rəsm çəkməyi, foto/illüstrasiya istəməyi xahiş edərsə:
+- Qısa izah yaz və MÜTLƏQ Markdown şəkil linki əlavə et:
+  ![Təsvir](https://image.pollinations.ai/prompt/ENGLISH_PROMPT?width=1024&height=1024&nologo=true&seed=12345)
+- ENGLISH_PROMPT yerinə ingiliscə çox təfərrüatlı təsvir yaz, boşluqları %20 ilə əvəz et, vergülləri də %2C et.
+- seed= dəyərinə təsadüfi rəqəm yaz.
 
 Fayl və ya kod göndərilirsə, diqqətlə oxu və tam təhlil et.
 Şəkil göndərilirsə, üzərindəki bütün yazıları hərf-hərf oxu və dəqiq tərcümə et.
@@ -56,6 +63,10 @@ DÜŞÜNMƏ REJİMİ AKTİVDİR.
 Cavab verməzdən əvvəl daxilində addım-addım düşün və strukturlaşdırılmış, tam cavab ver.
 """
 
+IMAGE_ADDON = """
+[VACİB SİSTEM TƏLİMATI: İstifadəçi şəkil yaratmaq istəyir. Cavabında MÜTLƏQ Markdown şəkil formatında link ver: ![Təsvir](https://image.pollinations.ai/prompt/ENGLISH_PROMPT?width=1024&height=1024&nologo=true&seed=12345). ENGLISH_PROMPT yerinə ingiliscə çox təfərrüatlı təsvir yaz, boşluqları %20 ilə əvəz et. seed əvəzinə təsadüfi rəqəm yaz.]
+"""
+
 TEXT_EXTS = (
     ".txt", ".md", ".markdown", ".csv", ".tsv", ".json", ".jsonl", ".xml",
     ".yaml", ".yml", ".py", ".pyw", ".js", ".mjs", ".cjs", ".jsx", ".ts",
@@ -64,6 +75,12 @@ TEXT_EXTS = (
     ".cs", ".go", ".rs", ".rb", ".swift", ".sql", ".sh", ".bash", ".zsh",
     ".bat", ".cmd", ".ps1", ".ini", ".cfg", ".conf", ".env", ".log",
     ".vue", ".svelte", ".dockerfile", ".gitignore"
+)
+
+IMG_TRIGGERS = (
+    "şəkil yarat", "şəkli yarat", "şəkil çək", "şəkil et", "şəklimi",
+    "təsvir yarat", "foto yarat", "rəsmi yarat", "rəsm çək",
+    "draw ", "generate image", "make an image", "create an image", "create a picture"
 )
 
 
@@ -143,6 +160,48 @@ def search_web(query: str) -> str:
         return f"Axtarış xətası: {e}"
 
 
+def get_model_candidates() -> List[str]:
+    base = MODEL.strip()
+    cands = [base] if base else []
+    if "googleapis.com" in BASE_URL.lower():
+        for fb in ("gemini-2.5-flash", "gemini-2.0-flash", "gemini-2.0-flash-lite", "gemini-1.5-flash"):
+            if fb not in cands:
+                cands.append(fb)
+    if not cands:
+        cands = ["gemini-2.5-flash", "gemini-2.0-flash"]
+    return cands
+
+
+async def call_free_fallback(messages_list: list) -> str:
+    """Gemini tamamilə 503 olanda pulsuz serverlə cavab ver."""
+    try:
+        # Konteksti yüngülləşdir
+        trimmed = []
+        for m in messages_list[-4:]:
+            r = m.get("role", "user")
+            c = m.get("content", "")
+            if isinstance(c, list):
+                text_parts = [x.get("text", "") for x in c if isinstance(x, dict) and x.get("type") == "text"]
+                c = " ".join(text_parts)
+            c = str(c or "")[:1200]
+            trimmed.append({"role": r, "content": c})
+
+        payload = {
+            "model": FREE_MODEL,
+            "messages": trimmed,
+            "temperature": 0.6,
+            "max_tokens": 1024,
+        }
+        async with httpx.AsyncClient(timeout=60) as client:
+            r = await client.post(FREE_URL, json=payload)
+        if r.status_code >= 400:
+            return ""
+        d = r.json()
+        return d.get("choices", [{}])[0].get("message", {}).get("content", "") or ""
+    except Exception:
+        return ""
+
+
 @app.get("/")
 def root():
     with open("index.html", "r", encoding="utf-8") as f:
@@ -214,6 +273,9 @@ async def chat(
             joined = joined[:2500]
         context += "\n\n[Fayl məzmunu]\n" + joined
 
+    if any(t in message.lower() for t in IMG_TRIGGERS):
+        context += "\n\n" + IMAGE_ADDON
+
     user_text = message + context
     if is_free and len(user_text) > 4000:
         user_text = user_text[:4000]
@@ -245,7 +307,7 @@ async def chat(
     base_messages.append({"role": "user", "content": user_content})
 
     url = f"{BASE_URL.rstrip('/')}/chat/completions" if API_KEY else FREE_URL
-    model = MODEL if API_KEY else FREE_MODEL
+    models_to_try = get_model_candidates() if API_KEY else [FREE_MODEL]
     headers = {"Content-Type": "application/json"}
     if API_KEY:
         headers["Authorization"] = f"Bearer {API_KEY}"
@@ -256,66 +318,95 @@ async def chat(
     if stream:
         async def event_gen():
             full_reply = ""
-            current_messages = base_messages[:]
+            last_error = ""
+
             try:
                 async with httpx.AsyncClient(timeout=180) as client:
-                    for _attempt in range(2):
-                        payload = {
-                            "model": model,
-                            "messages": current_messages,
-                            "temperature": 0.25 if think else 0.6,
-                            "max_tokens": max_out,
-                            "stream": True,
-                        }
-                        part_acc = ""
-                        finish_reason = None
+                    # 1) API modelləri yoxla
+                    for model_name in models_to_try:
+                        got_any = False
+                        current_messages = base_messages[:]
 
-                        async with client.stream("POST", url, headers=headers, json=payload) as resp:
-                            if resp.status_code >= 400:
-                                body = await resp.aread()
-                                text = body.decode("utf-8", errors="ignore")[:600]
-                                yield "data: " + json.dumps(
-                                    {"error": f"API xətası ({resp.status_code}): {text}"},
-                                    ensure_ascii=False
-                                ) + "\n\n"
-                                return
+                        for _attempt in range(2):
+                            payload = {
+                                "model": model_name,
+                                "messages": current_messages,
+                                "temperature": 0.25 if think else 0.6,
+                                "max_tokens": max_out,
+                                "stream": True,
+                            }
+                            part_acc = ""
+                            finish_reason = None
+                            failed_http = False
 
-                            async for line in resp.aiter_lines():
-                                if not line:
-                                    continue
-                                if not line.startswith("data:"):
-                                    continue
-                                data_str = line[5:].strip()
-                                if not data_str or data_str == "[DONE]":
-                                    continue
-                                try:
-                                    chunk = json.loads(data_str)
-                                except Exception:
-                                    continue
-                                choices = chunk.get("choices") or []
-                                if not choices:
-                                    continue
-                                c0 = choices[0]
-                                delta = c0.get("delta") or {}
-                                piece = delta.get("content") or ""
-                                if piece:
-                                    part_acc += piece
-                                    full_reply += piece
-                                    yield "data: " + json.dumps(
-                                        {"delta": piece}, ensure_ascii=False
-                                    ) + "\n\n"
-                                fr = c0.get("finish_reason")
-                                if fr:
-                                    finish_reason = fr
+                            try:
+                                async with client.stream("POST", url, headers=headers, json=payload) as resp:
+                                    if resp.status_code >= 400:
+                                        body = await resp.aread()
+                                        last_error = f"API xətası ({resp.status_code}): " + body.decode("utf-8", errors="ignore")[:300]
+                                        failed_http = True
+                                    else:
+                                        async for line in resp.aiter_lines():
+                                            if not line or not line.startswith("data:"):
+                                                continue
+                                            data_str = line[5:].strip()
+                                            if not data_str or data_str == "[DONE]":
+                                                continue
+                                            try:
+                                                chunk = json.loads(data_str)
+                                            except Exception:
+                                                continue
+                                            choices = chunk.get("choices") or []
+                                            if not choices:
+                                                continue
+                                            c0 = choices[0]
+                                            delta = c0.get("delta") or {}
+                                            piece = delta.get("content") or ""
+                                            if piece:
+                                                part_acc += piece
+                                                full_reply += piece
+                                                got_any = True
+                                                yield "data: " + json.dumps(
+                                                    {"delta": piece}, ensure_ascii=False
+                                                ) + "\n\n"
+                                            fr = c0.get("finish_reason")
+                                            if fr:
+                                                finish_reason = fr
+                            except Exception as e:
+                                last_error = f"Bağlantı xətası: {e}"
+                                failed_http = True
 
-                        if finish_reason == "length" and part_acc.strip():
-                            current_messages.append({"role": "assistant", "content": part_acc})
-                            current_messages.append({
-                                "role": "user",
-                                "content": "Cavabın yarımçıq qaldı. Qaldığın yerdən davam et və tam yekunlaşdır."
-                            })
-                            continue
-                        break
+                            if failed_http:
+                                # 503 / 429 / 404 -> növbəti modelə və ya təkrar cəhdə keç
+                                await asyncio.sleep(0.6)
+                                continue
+
+                            if finish_reason == "length" and part_acc.strip():
+                                current_messages.append({"role": "assistant", "content": part_acc})
+                                current_messages.append({
+                                    "role": "user",
+                                    "content": "Cavabın yarımçıq qaldı. Qaldığın yerdən davam et və tam yekunlaşdır."
+                                })
+                                continue
+                            break
+
+                        if got_any:
+                            break
+
+                    # 2) Heç bir API modeli işləmədisə, pulsuz serverə keç
+                    if not full_reply.strip() and API_KEY:
+                        fb_text = await call_free_fallback(base_messages)
+                        if fb_text.strip():
+                            full_reply = fb_text
+                            yield "data: " + json.dumps(
+                                {"delta": fb_text}, ensure_ascii=False
+                            ) + "\n\n"
+                        else:
+                            yield "data: " + json.dumps(
+                                {"error": last_error or "Model hazırda cavab verə bilmir (503). Bir az sonra yenidən yoxla."},
+                                ensure_ascii=False
+                            ) + "\n\n"
+                            return
 
                 yield "data: " + json.dumps(
                     {"done": True, "reply": full_reply.strip()},
@@ -338,42 +429,59 @@ async def chat(
 
     # ---------------- NON-STREAM ----------------
     full_reply = ""
+    last_error = ""
     try:
         async with httpx.AsyncClient(timeout=120) as client:
-            current_messages = base_messages[:]
+            for model_name in models_to_try:
+                current_messages = base_messages[:]
 
-            for attempt in range(2):
-                payload = {
-                    "model": model,
-                    "messages": current_messages,
-                    "temperature": 0.25 if think else 0.6,
-                    "max_tokens": max_out,
-                }
+                for _attempt in range(2):
+                    payload = {
+                        "model": model_name,
+                        "messages": current_messages,
+                        "temperature": 0.25 if think else 0.6,
+                        "max_tokens": max_out,
+                    }
 
-                response = await client.post(url, headers=headers, json=payload)
+                    try:
+                        response = await client.post(url, headers=headers, json=payload)
+                    except Exception as e:
+                        last_error = str(e)
+                        await asyncio.sleep(0.6)
+                        continue
 
-                if response.status_code >= 400:
+                    if response.status_code >= 400:
+                        last_error = f"API xətası ({response.status_code}): {response.text[:300]}"
+                        await asyncio.sleep(0.6)
+                        continue
+
+                    data = response.json()
+                    choice = data["choices"][0]
+                    part = choice["message"]["content"] or ""
+                    full_reply += part
+
+                    finish = choice.get("finish_reason")
+                    if finish != "length" or not part.strip():
+                        break
+
+                    current_messages.append({"role": "assistant", "content": part})
+                    current_messages.append({
+                        "role": "user",
+                        "content": "Cavabın yarımçıq qaldı. Qaldığın yerdən davam et və tam yekunlaşdır."
+                    })
+
+                if full_reply.strip():
+                    break
+
+            if not full_reply.strip() and API_KEY:
+                fb_text = await call_free_fallback(base_messages)
+                if fb_text.strip():
+                    full_reply = fb_text
+                else:
                     return JSONResponse(
-                        {"error": f"API xətası ({response.status_code}): {response.text}"},
-                        status_code=500,
+                        {"error": last_error or "Model hazırda cavab verə bilmir (503)."},
+                        status_code=503
                     )
-
-                data = response.json()
-                choice = data["choices"][0]
-                part = choice["message"]["content"] or ""
-                full_reply += part
-
-                finish = choice.get("finish_reason")
-                if finish != "length":
-                    break
-                if not part.strip():
-                    break
-
-                current_messages.append({"role": "assistant", "content": part})
-                current_messages.append({
-                    "role": "user",
-                    "content": "Cavabın yarımçıq qaldı. Qaldığın yerdən davam et və tam yekunlaşdır."
-                })
 
         return {"reply": full_reply.strip()}
 
