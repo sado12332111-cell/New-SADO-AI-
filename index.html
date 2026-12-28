@@ -61,9 +61,7 @@
     }
 
     .brand .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
+      width: 10px; height: 10px; border-radius: 50%;
       background: var(--accent);
       box-shadow: 0 0 0 4px rgba(225, 29, 29, 0.25);
       animation: pulseDot 2s infinite ease-in-out;
@@ -126,6 +124,7 @@
       border-radius: 9px; padding: 8px 10px; font-size: 13px; font-weight: 600;
       cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px;
     }
+    .google-gsi-wrap { display: flex; justify-content: center; padding: 2px 0; }
 
     .user-profile {
       display: flex; align-items: center; gap: 8px; padding: 4px;
@@ -135,8 +134,9 @@
     .user-avatar {
       width: 30px; height: 30px; border-radius: 50%; background: var(--accent);
       color: #fff; display: flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 13px; flex-shrink: 0;
+      font-weight: 700; font-size: 13px; flex-shrink: 0; overflow: hidden;
     }
+    .user-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
 
     .user-info { flex: 1; min-width: 0; }
     .user-info .u-name {
@@ -163,7 +163,7 @@
     }
 
     .topbar {
-      display: flex; align-items: center; gap: 7px; padding: 5px 10px;
+      display: flex; align-items: center; gap: 6px; padding: 5px 10px;
       height: 40px; border-bottom: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px); flex-shrink: 0;
     }
@@ -185,13 +185,30 @@
 
     .topbar .top-new {
       margin-left: auto; background: var(--accent); color: #fff; border: none;
-      border-radius: 8px; height: 28px; padding: 0 10px; font-size: 12px;
+      border-radius: 8px; height: 28px; padding: 0 9px; font-size: 12px;
       font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
       transition: transform 0.1s, background 0.15s;
     }
     .topbar .top-new:hover { background: #ff2a2a; }
     .topbar .top-new:active { transform: scale(0.95); }
     .topbar .top-new:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .topbar .sound-top {
+      background: var(--bg-soft); border: 1px solid var(--border);
+      border-radius: 8px; width: 28px; height: 28px; font-size: 15px;
+      cursor: pointer; color: var(--text-soft);
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: all 0.15s;
+    }
+    .topbar .sound-top:hover { border-color: var(--accent); color: var(--accent); }
+    .topbar .sound-top.active {
+      background: var(--accent-soft); border-color: var(--accent); color: var(--accent);
+      animation: softPulse 1.6s infinite ease-in-out;
+    }
+    @keyframes softPulse {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(225,29,29,0.12); }
+      50% { box-shadow: 0 0 0 5px rgba(225,29,29,0.20); }
+    }
 
     .topbar .close-top {
       background: var(--bg-soft); border: 1px solid var(--border);
@@ -271,23 +288,48 @@
       background: #fef2f2; border: 1px solid #fecaca; color: #991b1b;
     }
 
-    /* Markdown görünüşü (ChatGPT/DeepSeek kimi) */
     .bubble .md-p { margin: 4px 0; white-space: pre-wrap; }
-    .bubble .md-h {
-      margin: 8px 0 4px; font-weight: 700; color: var(--text);
-      line-height: 1.3;
-    }
+    .bubble .md-h { margin: 8px 0 4px; font-weight: 700; color: var(--text); line-height: 1.3; }
     .bubble h2.md-h { font-size: 16px; }
     .bubble h3.md-h { font-size: 15px; }
     .bubble h4.md-h { font-size: 14px; }
-    .bubble ul, .bubble ol {
-      margin: 4px 0 6px 18px; padding: 0;
-    }
+    .bubble ul, .bubble ol { margin: 4px 0 6px 18px; padding: 0; }
     .bubble li { margin: 2px 0; }
-    .bubble hr {
-      border: none; border-top: 1px solid var(--border); margin: 8px 0;
-    }
+    .bubble hr { border: none; border-top: 1px solid var(--border); margin: 8px 0; }
     .bubble strong { font-weight: 700; color: #111; }
+
+    .artifact-card {
+      display: flex; align-items: center; gap: 10px;
+      background: #fff; border: 1px solid #f3c4c4; border-left: 4px solid var(--accent);
+      border-radius: 12px; padding: 8px 10px; margin: 6px 0 8px;
+      box-shadow: 0 2px 10px rgba(225,29,29,0.08);
+      max-width: 100%;
+    }
+    .artifact-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--accent-soft); color: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0;
+    }
+    .artifact-info { flex: 1; min-width: 0; }
+    .artifact-name {
+      font-size: 13.5px; font-weight: 700; color: var(--text);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .artifact-meta { font-size: 11px; color: var(--text-soft); }
+    .artifact-btns { display: flex; gap: 5px; flex-shrink: 0; }
+    .artifact-dl {
+      background: var(--accent); color: #fff; border: none; border-radius: 8px;
+      padding: 6px 9px; font-size: 12px; font-weight: 600; cursor: pointer;
+      transition: transform 0.1s, background 0.15s;
+    }
+    .artifact-dl:hover { background: #ff2a2a; }
+    .artifact-dl:active { transform: scale(0.94); }
+    .artifact-attach {
+      background: var(--bg-soft); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 8px; font-size: 12px; cursor: pointer;
+    }
+    .artifact-attach:hover { border-color: var(--accent); color: var(--accent); }
 
     .code-block {
       background: #0f172a; color: #e2e8f0; border-radius: 10px; margin: 8px 0;
@@ -461,6 +503,24 @@
     .plus-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); transform: rotate(90deg); }
     .plus-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
+    .mic-btn {
+      margin-left: auto;
+      width: 30px; height: 30px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--bg-soft); font-size: 15px; cursor: pointer; color: var(--text);
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: all 0.18s;
+    }
+    .mic-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .mic-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .mic-btn.recording {
+      background: var(--accent); color: #fff; border-color: var(--accent);
+      animation: micPulse 1s infinite ease-in-out;
+    }
+    @keyframes micPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(225,29,29,0.35); }
+      50% { box-shadow: 0 0 0 6px rgba(225,29,29,0.15); }
+    }
+
     .attach-menu {
       position: absolute; bottom: 56px; left: 8px; background: #fff;
       border: 1px solid var(--border); border-radius: 12px;
@@ -513,7 +573,7 @@
     }
 
     .send-btn {
-      margin-left: auto; background: var(--accent); color: #fff; border: none;
+      background: var(--accent); color: #fff; border: none;
       border-radius: 6px; width: 30px; height: 30px;
       display: flex; align-items: center; justify-content: center;
       cursor: pointer; transition: background 0.15s, transform 0.1s;
@@ -542,7 +602,6 @@
     .modal-backdrop.open { display: flex; animation: fadeIn 0.2s ease; }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
-    /* Google modal */
     .google-modal {
       background: #fff; border-radius: 18px; width: 100%; max-width: 370px;
       box-shadow: 0 16px 50px rgba(0,0,0,0.3); overflow: hidden;
@@ -577,9 +636,7 @@
     .g-acc-name { font-size: 14px; font-weight: 600; color: #202124; }
     .g-acc-email { font-size: 12px; color: #5f6368; overflow: hidden; text-overflow: ellipsis; }
     .g-acc-arrow { color: #9aa0a6; font-size: 20px; }
-    .g-divider {
-      text-align: center; font-size: 11px; color: #80868b; padding: 4px 0;
-    }
+    .g-divider { text-align: center; font-size: 11px; color: #80868b; padding: 4px 0; }
     .g-other { padding: 4px 18px 18px; display: flex; flex-direction: column; gap: 8px; }
     .g-other input {
       width: 100%; padding: 10px 12px; border: 1px solid #dadce0;
@@ -600,9 +657,7 @@
       display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px;
     }
     .g-perm { font-size: 12.5px; color: #3c4043; display: flex; gap: 8px; align-items: center; }
-    .g-consent-actions {
-      display: flex; gap: 8px; padding: 10px 18px 18px; justify-content: flex-end;
-    }
+    .g-consent-actions { display: flex; gap: 8px; padding: 10px 18px 18px; justify-content: flex-end; }
     .g-cancel {
       background: transparent; color: #1a73e8; border: none; padding: 9px 14px;
       font-size: 14px; font-weight: 600; cursor: pointer; border-radius: 8px;
@@ -640,6 +695,8 @@
       .menu-btn { display: inline-flex; }
       .avatar { display: none; }
       .bubble-wrap { max-width: 100%; }
+      .artifact-card { flex-wrap: wrap; }
+      .artifact-btns { width: 100%; justify-content: flex-end; }
     }
   </style>
 </head>
@@ -651,7 +708,7 @@
       <div class="brand">
         <span class="dot"></span>
         Sado AI
-        <small>v7</small>
+        <small>v9</small>
         <button class="close-sidebar" id="closeSidebarBtn" title="Bağla">✕</button>
       </div>
 
@@ -670,8 +727,9 @@
     <main class="main">
       <div class="topbar">
         <button class="menu-btn" id="menuBtn" title="Menyu">☰</button>
-        <h1>Sado AI <span class="badge">v7</span></h1>
+        <h1>Sado AI <span class="badge">v9</span></h1>
         <button class="top-new" id="topNewBtn" title="Yeni söhbət">+ Yeni</button>
+        <button class="sound-top" id="soundBtn" title="Səsli oxu / danış">🔊</button>
         <button class="close-top" id="closeTopBtn" title="Bağla">✕</button>
       </div>
 
@@ -702,6 +760,8 @@
 
             <div id="chips" style="display:flex; gap:5px; flex-wrap:wrap;"></div>
 
+            <button type="button" class="mic-btn" id="micBtn" title="Səslə danış (mikrofon)">🎤</button>
+
             <button type="button" class="send-btn" id="sendBtn" disabled>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <path d="M5 12h14M13 5l7 7-7 7"/>
@@ -713,7 +773,6 @@
     </main>
   </div>
 
-  <!-- Google hesab modalı -->
   <div class="modal-backdrop" id="googleModal">
     <div class="google-modal" id="googleModalBox"></div>
   </div>
@@ -724,7 +783,6 @@
 
   <div class="toast" id="toast"></div>
 
-  <!-- KaTeX (riyazi düsturlar üçün) -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
@@ -744,6 +802,8 @@
     const searchBtn = $("searchBtn");
     const thinkBtn = $("thinkBtn");
     const sendBtn = $("sendBtn");
+    const micBtn = $("micBtn");
+    const soundBtn = $("soundBtn");
     const chips = $("chips");
     const sidebar = $("sidebar");
     const backdrop = $("backdrop");
@@ -766,18 +826,30 @@
     const ARROW_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>`;
     const STOP_SVG = `<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>`;
 
+    const BT = "\x60";
+    const CODE_BLOCK_RE = new RegExp(BT + BT + BT + "([\\w+-]*)\\r?\\n?([\\s\\S]*?)" + BT + BT + BT, "g");
+    const INLINE_CODE_RE = new RegExp(BT + "([^" + BT + "\\n]+)" + BT, "g");
+    const SPEECH_CODE_RE = new RegExp(BT + BT + BT + "[\\s\\S]*?" + BT + BT + BT, "g");
+
     let searchOn = false;
     let thinkOn = false;
     let selectedFiles = [];
     let typingEl = null;
     let isBusy = false;
     let currentAbort = null;
+    let autoSpeak = false;
+    let isListening = false;
+    let recognition = null;
+    let googleClientId = "";
 
-    const CHATS_KEY = "sado_ai_chats_v7";
-    const ACTIVE_KEY = "sado_ai_active_v7";
-    const USER_KEY = "sado_ai_user_v7";
-    const RECENT_IMG_KEY = "sado_ai_recent_imgs_v7";
-    const G_ACCOUNTS_KEY = "sado_google_accounts_v1";
+    const CHATS_KEY = "sado_ai_chats_v9";
+    const ACTIVE_KEY = "sado_ai_active_v9";
+    const USER_KEY = "sado_ai_user_v9";
+    const RECENT_IMG_KEY = "sado_ai_recent_imgs_v9";
+    const G_ACCOUNTS_KEY = "sado_google_accounts_v9";
+
+    const _artifacts = {};
+    let _artifactSeq = 1;
 
     function loadChats() {
       try { return JSON.parse(localStorage.getItem(CHATS_KEY) || "[]"); }
@@ -868,8 +940,6 @@
 
     function setBusy(busy) {
       isBusy = busy;
-
-      // Mesaj yazmaq həmişə açıqdır
       message.disabled = false;
 
       plusBtn.disabled = busy;
@@ -881,6 +951,7 @@
       pickFilesBtn.disabled = busy;
       newChatBtn.disabled = busy;
       topNewBtn.disabled = busy;
+      micBtn.disabled = busy;
       composerInner.classList.toggle("busy", busy);
 
       if (busy) {
@@ -898,9 +969,7 @@
     }
 
     function stopCurrent() {
-      if (currentAbort) {
-        currentAbort.abort();
-      }
+      if (currentAbort) currentAbort.abort();
     }
 
     function openImageModal(src) {
@@ -1030,9 +1099,7 @@
     newChatBtn.addEventListener("click", startNewChat);
     topNewBtn.addEventListener("click", startNewChat);
 
-    /* ---------- Google hesabı ilə giriş (Real GIS + Backend doğrulama) ---------- */
-    const GOOGLE_CLIENT_ID_KEY = "sado_google_client_id_v1";
-
+    /* ---------- Google ---------- */
     function accountColor(str) {
       const colors = ["#e11d1d", "#1a73e8", "#0f9d58", "#f4b400", "#9334e6", "#ff6d00"];
       let h = 0;
@@ -1050,77 +1117,169 @@
       </svg>`;
     }
 
-    async function getGoogleClientId() {
-      const cached = localStorage.getItem(GOOGLE_CLIENT_ID_KEY);
-      if (cached) return cached;
-      try {
-        const res = await fetch("/api/health");
-        const data = await res.json();
-        if (data.google_client_id) {
-          localStorage.setItem(GOOGLE_CLIENT_ID_KEY, data.google_client_id);
-          return data.google_client_id;
-        }
-      } catch {}
-      return "";
-    }
-
-    async function handleGoogleCredential(response) {
-      try {
-        const res = await fetch("/api/auth/google", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ credential: response.credential })
-        });
-        const data = await res.json();
-        if (!res.ok || !data.user) {
-          showToast(data.error || "Google girişi alınmadı");
+    function onGoogleCredential(resp) {
+      const credential = resp && resp.credential;
+      if (!credential) return;
+      fetch("/api/auth/google", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ credential })
+      }).then(async r => {
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok || !d.user) {
+          showToast("Google giriş alınmadı: " + (d.error || r.status));
           return;
         }
-        saveUser(data.user);
+        saveUser(d.user);
         renderUserBox();
         showToast("Google ilə daxil oldunuz ✓");
-      } catch {
-        showToast("Şəbəkə xətası");
-      }
+      }).catch(e => showToast("Google xətası: " + e.message));
     }
 
-    async function renderGoogleButtonInto(container, attempt = 0) {
-      const clientId = await getGoogleClientId();
-      if (!clientId) {
-        const btn = document.createElement("button");
-        btn.className = "google-btn";
-        btn.innerHTML = `${googleLogoSvg(16)} Google ilə giriş`;
-        btn.onclick = () => showToast("Render-də GOOGLE_CLIENT_ID təyin edin");
-        container.appendChild(btn);
-        return;
-      }
-
-      if (!window.google?.accounts?.id) {
-        if (attempt < 15) {
-          setTimeout(() => renderGoogleButtonInto(container, attempt + 1), 300);
-          return;
+    function tryRenderGSI(container, attempt = 0) {
+      if (!googleClientId) return false;
+      if (window.google && window.google.accounts && window.google.accounts.id) {
+        if (!window.__sadoGsiInit) {
+          window.google.accounts.id.initialize({
+            client_id: googleClientId,
+            callback: onGoogleCredential,
+            auto_select: false,
+            cancel_on_tap_outside: true,
+            ux_mode: "popup"
+          });
+          window.__sadoGsiInit = true;
         }
-        const btn = document.createElement("button");
-        btn.className = "google-btn";
-        btn.innerHTML = `${googleLogoSvg(16)} Google ilə giriş`;
-        btn.onclick = () => showToast("Google script yüklənmədi");
-        container.appendChild(btn);
-        return;
+        container.innerHTML = "";
+        window.google.accounts.id.renderButton(container, {
+          type: "standard",
+          theme: "outline",
+          size: "large",
+          text: "signin_with",
+          shape: "rectangular",
+          logo_alignment: "left",
+          width: 225
+        });
+        return true;
+      }
+      if (attempt < 24) {
+        setTimeout(() => {
+          if (document.body.contains(container)) tryRenderGSI(container, attempt + 1);
+        }, 250);
+      }
+      return false;
+    }
+
+    let googlePendingAccount = null;
+
+    function openGoogleModal() {
+      googlePendingAccount = null;
+      renderGoogleChooseStep();
+      googleModal.classList.add("open");
+    }
+    function closeGoogleModal() {
+      googleModal.classList.remove("open");
+    }
+
+    function renderGoogleChooseStep() {
+      const accounts = loadGoogleAccounts();
+      googleModalBox.innerHTML = `
+        <div class="g-head">
+          ${googleLogoSvg(22)}
+          <div>
+            <div class="g-title">Google ilə giriş</div>
+            <div class="g-sub">Sado AI üçün hesab seçin</div>
+          </div>
+          <button class="g-close" id="gClose1">✕</button>
+        </div>
+        <div class="g-accounts" id="gAccountsList"></div>
+        <div class="g-divider">və ya başqa hesab</div>
+        <form class="g-other" id="gOtherForm">
+          <input type="text" id="gOtherName" placeholder="Ad Soyad" autocomplete="off" />
+          <input type="email" id="gOtherEmail" placeholder="Google e-poçt" autocomplete="off" />
+          <button type="submit" class="g-next-btn">Davam et</button>
+        </form>
+      `;
+      $("gClose1").onclick = closeGoogleModal;
+
+      const list = $("gAccountsList");
+      if (!accounts.length) {
+        list.innerHTML = `<div class="g-empty">Yadda saxlanmış Google hesabı yoxdur. Aşağıdan e-poçt yazın.</div>`;
+      } else {
+        accounts.slice(0, 5).forEach(acc => {
+          const row = document.createElement("button");
+          row.type = "button";
+          row.className = "g-acc-row";
+          row.innerHTML = `
+            <span class="g-avatar" style="background:${accountColor(acc.email)}">${escapeHtml((acc.name || "G").trim().charAt(0).toUpperCase())}</span>
+            <span class="g-acc-info">
+              <span class="g-acc-name">${escapeHtml(acc.name)}</span>
+              <span class="g-acc-email">${escapeHtml(acc.email)}</span>
+            </span>
+            <span class="g-acc-arrow">›</span>
+          `;
+          row.onclick = () => {
+            googlePendingAccount = acc;
+            renderGoogleConsentStep();
+          };
+          list.appendChild(row);
+        });
       }
 
-      window.google.accounts.id.initialize({
-        client_id: clientId,
-        callback: handleGoogleCredential
-      });
+      $("gOtherForm").onsubmit = (e) => {
+        e.preventDefault();
+        const name = $("gOtherName").value.trim();
+        const email = $("gOtherEmail").value.trim();
+        if (!email) { showToast("Google e-poçt yazın"); return; }
+        googlePendingAccount = { name: name || email.split("@")[0], email };
+        renderGoogleConsentStep();
+      };
+    }
 
-      const mount = document.createElement("div");
-      container.appendChild(mount);
-      window.google.accounts.id.renderButton(mount, {
-        theme: "outline",
-        size: "large",
-        text: "signin_with",
-        width: 230
-      });
+    function renderGoogleConsentStep() {
+      const acc = googlePendingAccount;
+      if (!acc) return;
+
+      googleModalBox.innerHTML = `
+        <div class="g-head">
+          ${googleLogoSvg(22)}
+          <div>
+            <div class="g-title">İcazə sorğusu</div>
+            <div class="g-sub">${escapeHtml(acc.email)}</div>
+          </div>
+          <button class="g-close" id="gClose2">✕</button>
+        </div>
+        <div class="g-consent-body">
+          <div class="g-app-row">
+            <span class="g-avatar" style="background:${accountColor(acc.email)}">${escapeHtml((acc.name || "G").trim().charAt(0).toUpperCase())}</span>
+            <div>
+              <div class="g-consent-title">Sado AI</div>
+              <div class="g-consent-sub">Google hesabınıza daxil olmaq istəyir</div>
+            </div>
+          </div>
+          <div class="g-perms">
+            <div class="g-perm">👤 Adınızı və profil məlumatlarınızı görmək</div>
+            <div class="g-perm">✉️ E-poçt ünvanınızı görmək</div>
+            <div class="g-perm">💬 Söhbətlərinizi hesabınıza bağlamaq</div>
+          </div>
+        </div>
+        <div class="g-consent-actions">
+          <button type="button" class="g-cancel" id="gCancelConsent">Ləğv et</button>
+          <button type="button" class="g-allow" id="gAllowConsent">İcazə ver</button>
+        </div>
+      `;
+      $("gClose2").onclick = closeGoogleModal;
+      $("gCancelConsent").onclick = closeGoogleModal;
+      $("gAllowConsent").onclick = () => completeGoogleLogin(acc);
+    }
+
+    function completeGoogleLogin(acc) {
+      saveUser({ name: acc.name, email: acc.email });
+      const accounts = loadGoogleAccounts().filter(a => a.email !== acc.email);
+      accounts.unshift(acc);
+      saveGoogleAccounts(accounts.slice(0, 5));
+      closeGoogleModal();
+      renderUserBox();
+      showToast("Google ilə daxil oldunuz ✓");
     }
 
     function renderUserBox() {
@@ -1132,10 +1291,10 @@
 
         const av = document.createElement("div");
         av.className = "user-avatar";
-        av.style.background = accountColor(user.email);
         if (user.picture) {
-          av.innerHTML = `<img src="${escapeHtml(user.picture)}" alt="avatar" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">`;
+          av.innerHTML = `<img src="${escapeHtml(user.picture)}" alt="" referrerpolicy="no-referrer" />`;
         } else {
+          av.style.background = accountColor(user.email);
           av.textContent = (user.name || "G").trim().charAt(0).toUpperCase();
         }
 
@@ -1151,7 +1310,6 @@
         out.textContent = "Çıxış";
         out.onclick = () => {
           saveUser(null);
-          window.google?.accounts?.id?.disableAutoSelect?.();
           renderUserBox();
           showToast("Hesabdan çıxıldı");
         };
@@ -1161,17 +1319,266 @@
         prof.appendChild(out);
         userBox.appendChild(prof);
       } else {
-        renderGoogleButtonInto(userBox);
+        const wrap = document.createElement("div");
+        wrap.className = "google-gsi-wrap";
+        userBox.appendChild(wrap);
+
+        if (googleClientId) {
+          if (!tryRenderGSI(wrap)) {
+            wrap.innerHTML = `<button class="google-btn" id="googleFallbackBtn">${googleLogoSvg(16)} Google ilə giriş</button>`;
+            $("googleFallbackBtn").onclick = openGoogleModal;
+
+            let tries = 0;
+            const iv = setInterval(() => {
+              tries++;
+              if (!document.body.contains(wrap)) { clearInterval(iv); return; }
+              if (window.google && window.google.accounts && window.google.accounts.id) {
+                clearInterval(iv);
+                tryRenderGSI(wrap);
+              } else if (tries > 24) {
+                clearInterval(iv);
+              }
+            }, 250);
+          }
+        } else {
+          const btn = document.createElement("button");
+          btn.className = "google-btn";
+          btn.innerHTML = `${googleLogoSvg(16)} Google ilə giriş`;
+          btn.onclick = openGoogleModal;
+          wrap.appendChild(btn);
+        }
       }
     }
 
-    /* ---------- Markdown + Math ---------- */
+    async function initGoogleAuth() {
+      try {
+        const r = await fetch("/api/health");
+        const h = await r.json();
+        googleClientId = String(h.google_client_id || "").trim();
+      } catch { googleClientId = ""; }
+      renderUserBox();
+    }
+
+    /* ---------- Voice ---------- */
+    function cleanTextForSpeech(raw) {
+      let t = String(raw || "");
+      t = t.replace(SPEECH_CODE_RE, " Kod bloku. ");
+      t = t.replace(INLINE_CODE_RE, "$1");
+      t = t.replace(/\$\$([\s\S]*?)\$\$/g, (m, tex) =>
+        tex.replace(/\\circ/g, " dərəcə ").replace(/\\implies/g, " çıxır ki ").replace(/[\\{}]/g, " ")
+      );
+      t = t.replace(/\$([^$\n]+?)\$/g, (m, tex) =>
+        tex.replace(/\\circ/g, " dərəcə ").replace(/\\implies/g, " çıxır ki ").replace(/[\\{}]/g, " ")
+      );
+      t = t.replace(/^#{1,6}\s+/gm, "");
+      t = t.replace(/\*\*(.+?)\*\*/g, "$1");
+      t = t.replace(/\*(.+?)\*/g, "$1");
+      t = t.replace(/__(.+?)__/g, "$1");
+      t = t.replace(/[_`~>#]/g, " ");
+      t = t.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+      t = t.replace(/https?:\/\/\S+/g, " link ");
+      t = t.replace(/---+$/gm, " ");
+      t = t.replace(/\s+/g, " ").trim();
+      return t;
+    }
+
+    function stopSpeaking() {
+      try {
+        if (window.speechSynthesis) window.speechSynthesis.cancel();
+      } catch {}
+      soundBtn.classList.remove("active");
+    }
+
+    function speakText(rawText, isAuto = false) {
+      if (!window.speechSynthesis) {
+        showToast("Brauzer səsi dəstəkləmir");
+        return;
+      }
+      const text = cleanTextForSpeech(rawText);
+      if (!text) {
+        showToast("Oxunacaq mətn yoxdur");
+        return;
+      }
+
+      if (window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+        if (!isAuto) {
+          soundBtn.classList.remove("active");
+          return;
+        }
+      }
+
+      const utter = new SpeechSynthesisUtterance(text);
+      const voices = window.speechSynthesis.getVoices() || [];
+      const azVoice = voices.find(v => (v.lang || "").toLowerCase().startsWith("az"));
+      const trVoice = voices.find(v => (v.lang || "").toLowerCase().startsWith("tr"));
+      if (azVoice) utter.lang = azVoice.lang;
+      else if (trVoice) utter.lang = trVoice.lang;
+      else utter.lang = "az-AZ";
+
+      utter.rate = 1.0;
+      utter.pitch = 1.0;
+
+      utter.onstart = () => soundBtn.classList.add("active");
+      utter.onend = () => {
+        if (!autoSpeak) soundBtn.classList.remove("active");
+      };
+      utter.onerror = () => soundBtn.classList.remove("active");
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    soundBtn.addEventListener("click", () => {
+      const speaking = window.speechSynthesis && window.speechSynthesis.speaking;
+      if (speaking) {
+        stopSpeaking();
+        autoSpeak = false;
+        soundBtn.classList.remove("active");
+        showToast("Səs dayandırıldı");
+        return;
+      }
+      autoSpeak = !autoSpeak;
+      soundBtn.classList.toggle("active", autoSpeak);
+
+      if (autoSpeak) {
+        const typed = message.value.trim();
+        if (typed) {
+          speakText(typed, true);
+          return;
+        }
+        const c = getActiveChat();
+        const msgs = c.messages || [];
+        for (let i = msgs.length - 1; i >= 0; i--) {
+          if (msgs[i].role === "assistant" && msgs[i].content) {
+            speakText(msgs[i].content, true);
+            return;
+          }
+        }
+        showToast("Səsli oxu aktivdir 🔊");
+      } else {
+        showToast("Səsli oxu söndürüldü");
+      }
+    });
+
+    function initMic() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        micBtn.onclick = () => showToast("Bu brauzer səs tanımanı dəstəkləmir");
+        return;
+      }
+
+      recognition = new SR();
+      recognition.lang = "az-AZ";
+      recognition.interimResults = true;
+      recognition.continuous = false;
+
+      let baseText = "";
+
+      recognition.onstart = () => {
+        isListening = true;
+        micBtn.classList.add("recording");
+        micBtn.textContent = "⏹";
+        baseText = message.value ? message.value + " " : "";
+        showToast("Danışın... 🎤");
+      };
+
+      recognition.onresult = (e) => {
+        let transcript = "";
+        for (let i = e.resultIndex; i < e.results.length; i++) {
+          transcript += e.results[i][0].transcript;
+        }
+        message.value = (baseText + transcript).trim();
+        message.dispatchEvent(new Event("input"));
+      };
+
+      recognition.onerror = (e) => {
+        if (e.error === "language-not-supported" && recognition.lang !== "tr-TR") {
+          recognition.lang = "tr-TR";
+          try { recognition.start(); return; } catch {}
+        }
+        if (e.error !== "aborted") {
+          showToast("Mikrofon xətası: " + e.error);
+        }
+      };
+
+      recognition.onend = () => {
+        isListening = false;
+        micBtn.classList.remove("recording");
+        micBtn.textContent = "🎤";
+      };
+
+      micBtn.onclick = () => {
+        if (isBusy) return;
+        if (isListening) {
+          try { recognition.stop(); } catch {}
+        } else {
+          try { recognition.start(); } catch {}
+        }
+      };
+    }
+
+    /* ---------- Markdown / Math / Artifacts ---------- */
     function escapeHtml(str) {
       return String(str || "")
         .replaceAll("&", "&amp;")
         .replaceAll("<", "&lt;")
         .replaceAll(">", "&gt;")
         .replaceAll('"', "&quot;");
+    }
+
+    function guessExt(lang, code) {
+      const l = (lang || "").toLowerCase();
+      const map = {
+        python: "py", py: "py", javascript: "js", js: "js", typescript: "ts", ts: "ts",
+        html: "html", htm: "html", css: "css", json: "json", csv: "csv", xml: "xml",
+        yaml: "yml", yml: "yml", markdown: "md", md: "md", bash: "sh", sh: "sh",
+        sql: "sql", java: "java", c: "c", cpp: "cpp", "c++": "cpp", cs: "cs", csharp: "cs",
+        php: "php", go: "go", rust: "rs", rs: "rs", swift: "swift", kotlin: "kt", kt: "kt",
+        txt: "txt", text: "txt", plaintext: "txt"
+      };
+      if (map[l]) return map[l];
+      if (/<!DOCTYPE|<html/i.test(code)) return "html";
+      if (/^\s*[\{\[]/.test(code)) return "json";
+      if (/^\s*(def |import |from |class )/m.test(code)) return "py";
+      return "txt";
+    }
+
+    function mimeByExt(name) {
+      const ext = (name.split(".").pop() || "").toLowerCase();
+      const map = {
+        py: "text/x-python", js: "text/javascript", ts: "text/typescript",
+        html: "text/html", css: "text/css", json: "application/json",
+        csv: "text/csv", md: "text/markdown", txt: "text/plain",
+        xml: "application/xml", yml: "text/yaml", yaml: "text/yaml",
+        sh: "text/x-shellscript", sql: "application/sql", c: "text/x-c",
+        cpp: "text/x-c++", java: "text/x-java", php: "text/x-php"
+      };
+      return map[ext] || "text/plain";
+    }
+
+    function extractArtifact(lang, rawCode) {
+      let code = rawCode.replace(/^\n+|\n+$/g, "");
+      const firstLine = (code.split(/\r?\n/)[0] || "").trim();
+
+      let name = "";
+      const mHash = firstLine.match(/^#\s*(?:filename|file|fayl|ad)\s*[:=]\s*["']?([A-Za-z0-9_\-\.]+)["']?/i);
+      const mSlash = firstLine.match(/^\/\/\s*(?:filename|file|fayl|ad)\s*[:=]\s*["']?([A-Za-z0-9_\-\.]+)["']?/i);
+      const mHtml = firstLine.match(/^<!--\s*(?:filename|file|fayl|ad)\s*[:=]\s*([A-Za-z0-9_\-\.]+)\s*-->/i);
+      const mCss = firstLine.match(/^\/\*\s*(?:filename|file|fayl|ad)\s*[:=]\s*([A-Za-z0-9_\-\.]+)\s*\*\//i);
+
+      if (mHash) name = mHash[1];
+      else if (mSlash) name = mSlash[1];
+      else if (mHtml) name = mHtml[1];
+      else if (mCss) name = mCss[1];
+
+      if (name) {
+        code = code.split(/\r?\n/).slice(1).join("\n").replace(/^\n+/, "");
+      }
+
+      const ext = guessExt(lang, code);
+      if (!name) name = "sado_fayl_" + (_artifactSeq++) + "." + ext;
+
+      return { name, code, lang: (lang || ext).trim(), mime: mimeByExt(name) };
     }
 
     function latexToText(tex) {
@@ -1181,8 +1588,7 @@
       t = t.replace(/\\times/g, " × ").replace(/\\cdot/g, " · ").replace(/\\div/g, " ÷ ");
       t = t.replace(/\\pm/g, " ± ").replace(/\\leq|\\le/g, " ≤ ").replace(/\\geq|\\ge/g, " ≥ ");
       t = t.replace(/\\neq/g, " ≠ ").replace(/\\approx/g, " ≈ ");
-      t = t.replace(/\\pi/g, "π").replace(/\\alpha/g, "α").replace(/\\beta/g, "β")
-           .replace(/\\gamma/g, "γ").replace(/\\theta/g, "θ").replace(/\\Delta/g, "Δ");
+      t = t.replace(/\\pi/g, "π").replace(/\\alpha/g, "α").replace(/\\beta/g, "β");
       t = t.replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, "($1)/($2)");
       t = t.replace(/\\sqrt\{([^{}]+)\}/g, "√($1)");
       t = t.replace(/\\left|\\right|\\,|\\;|\\!|\\:/g, "");
@@ -1196,32 +1602,37 @@
       let text = String(raw || "");
 
       const codeBlocks = [];
-      text = text.replace(/```([\w+-]*)\r?\n?([\s\S]*?)```/g, (m, lang, code) => {
+      text = text.replace(CODE_BLOCK_RE, (m, lang, code) => {
         const idx = codeBlocks.length;
+        const art = extractArtifact(lang, code);
+        const artId = "a_" + (_artifactSeq++) + "_" + Math.random().toString(36).slice(2, 5);
+        _artifacts[artId] = art;
         codeBlocks.push({
-          lang: (lang || "kod").trim() || "kod",
-          code: code.replace(/^\n+|\n+$/g, "")
+          lang: art.lang || "kod",
+          code: art.code,
+          artId,
+          name: art.name
         });
-        return `@@CODEBLOCK${idx}@@`;
+        return "@@CODEBLOCK" + idx + "@@";
       });
 
       const inlineCodes = [];
-      text = text.replace(/`([^`\n]+)`/g, (m, code) => {
+      text = text.replace(INLINE_CODE_RE, (m, code) => {
         const idx = inlineCodes.length;
         inlineCodes.push(code);
-        return `@@INLINECODE${idx}@@`;
+        return "@@INLINECODE" + idx + "@@";
       });
 
       const maths = [];
       text = text.replace(/\$\$([\s\S]*?)\$\$/g, (m, tex) => {
         const idx = maths.length;
         maths.push({ display: true, tex });
-        return `@@MATH${idx}@@`;
+        return "@@MATH" + idx + "@@";
       });
       text = text.replace(/\$([^$\n]+?)\$/g, (m, tex) => {
         const idx = maths.length;
         maths.push({ display: false, tex });
-        return `@@MATH${idx}@@`;
+        return "@@MATH" + idx + "@@";
       });
 
       text = escapeHtml(text);
@@ -1246,55 +1657,62 @@
 
       for (const line of lines) {
         const trimmed = line.trim();
-
-        if (!trimmed) {
-          closeLists();
-          continue;
-        }
+        if (!trimmed) { closeLists(); continue; }
         if (/^---+$/.test(trimmed) || /^\*\*\*+$/.test(trimmed)) {
-          closeLists();
-          html += "<hr>";
-          continue;
+          closeLists(); html += "<hr>"; continue;
         }
         const hMatch = trimmed.match(/^(#{1,6})\s+(.+)$/);
         if (hMatch) {
           closeLists();
           const level = Math.min(hMatch[1].length + 1, 6);
-          html += `<h${level} class="md-h">${inlineFormat(hMatch[2])}</h${level}>`;
+          html += "<h" + level + ' class="md-h">' + inlineFormat(hMatch[2]) + "</h" + level + ">";
           continue;
         }
         const ulMatch = trimmed.match(/^[-*•]\s+(.+)$/);
         if (ulMatch) {
           if (inOl) { html += "</ol>"; inOl = false; }
           if (!inUl) { html += "<ul>"; inUl = true; }
-          html += `<li>${inlineFormat(ulMatch[1])}</li>`;
+          html += "<li>" + inlineFormat(ulMatch[1]) + "</li>";
           continue;
         }
         const olMatch = trimmed.match(/^\d+[.)]\s+(.+)$/);
         if (olMatch) {
           if (inUl) { html += "</ul>"; inUl = false; }
           if (!inOl) { html += "<ol>"; inOl = true; }
-          html += `<li>${inlineFormat(olMatch[1])}</li>`;
+          html += "<li>" + inlineFormat(olMatch[1]) + "</li>";
           continue;
         }
         closeLists();
-        html += `<div class="md-p">${inlineFormat(line)}</div>`;
+        html += '<div class="md-p">' + inlineFormat(line) + "</div>";
       }
       closeLists();
 
       html = html.replace(/@@INLINECODE(\d+)@@/g, (m, i) =>
-        `<code class="inline-code">${escapeHtml(inlineCodes[+i])}</code>`
+        '<code class="inline-code">' + escapeHtml(inlineCodes[+i]) + "</code>"
       );
 
       html = html.replace(/@@MATH(\d+)@@/g, (m, i) => {
         const item = maths[+i];
-        const del = item.display ? `$$${item.tex}$$` : `$${item.tex}$`;
-        return `<span class="math-src">${escapeHtml(del)}</span>`;
+        const del = item.display ? "$$" + item.tex + "$$" : "$" + item.tex + "$";
+        return '<span class="math-src">' + escapeHtml(del) + "</span>";
       });
 
       html = html.replace(/@@CODEBLOCK(\d+)@@/g, (m, i) => {
         const b = codeBlocks[+i];
-        return `<pre class="code-block"><div class="code-head"><span>${escapeHtml(b.lang)}</span><button type="button" class="code-copy">📋 Kopyala</button></div><code>${escapeHtml(b.code)}</code></pre>`;
+        return `
+          <div class="artifact-card">
+            <div class="artifact-icon">📄</div>
+            <div class="artifact-info">
+              <div class="artifact-name">${escapeHtml(b.name)}</div>
+              <div class="artifact-meta">AI tərəfindən yaradıldı • ${escapeHtml(b.lang)}</div>
+            </div>
+            <div class="artifact-btns">
+              <button type="button" class="artifact-dl" data-art="${b.artId}">⬇️ Yüklə</button>
+              <button type="button" class="artifact-attach" data-art="${b.artId}">📎 Göndər</button>
+            </div>
+          </div>
+          <pre class="code-block"><div class="code-head"><span>${escapeHtml(b.name)}</span><button type="button" class="code-copy">📋 Kopyala</button></div><code>${escapeHtml(b.code)}</code></pre>
+        `;
       });
 
       return html;
@@ -1322,6 +1740,40 @@
       });
     }
 
+    function downloadArtifact(artId) {
+      const art = _artifacts[artId];
+      if (!art) { showToast("Fayl tapılmadı"); return; }
+      const blob = new Blob([art.code], { type: art.mime || "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = art.name || "sado_fayl.txt";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      showToast("⬇️ " + a.download + " yükləndi");
+    }
+
+    async function attachArtifact(artId) {
+      const art = _artifacts[artId];
+      if (!art) { showToast("Fayl tapılmadı"); return; }
+      if (isBusy) { showToast("Cavab gözlənilir..."); return; }
+      const blob = new Blob([art.code], { type: art.mime || "text/plain;charset=utf-8" });
+      const file = new File([blob], art.name || "sado_fayl.txt", { type: art.mime || "text/plain" });
+      selectedFiles.push({
+        file,
+        name: file.name,
+        type: file.type,
+        isImage: false,
+        previewUrl: ""
+      });
+      renderChips();
+      updateSendBtn();
+      showToast("📎 " + file.name + " əlavə olundu");
+    }
+
+    /* ---------- Chat render ---------- */
     function renderActiveChat() {
       const c = getActiveChat();
       chatInner.innerHTML = "";
@@ -1335,8 +1787,8 @@
           <div class="suggestions">
             <div class="suggestion">Bu gün hava necədir?</div>
             <div class="suggestion">Şəkildəki mətni tərcümə et</div>
-            <div class="suggestion">Məsələni addım-addım həll et</div>
-            <div class="suggestion">Python kodu yaz</div>
+            <div class="suggestion">Mənə Python faylı yarat</div>
+            <div class="suggestion">Qısa şeir yaz</div>
           </div>
         `;
         chatInner.appendChild(empty);
@@ -1375,11 +1827,23 @@
     }
 
     chatInner.addEventListener("click", (e) => {
-      const btn = e.target.closest(".code-copy");
-      if (btn) {
+      const codeCopy = e.target.closest(".code-copy");
+      if (codeCopy) {
         e.stopPropagation();
-        const codeEl = btn.closest(".code-block")?.querySelector("code");
-        if (codeEl) copyMessageText(codeEl.innerText, btn);
+        const codeEl = codeCopy.closest(".code-block") ? codeCopy.closest(".code-block").querySelector("code") : null;
+        if (codeEl) copyMessageText(codeEl.innerText, codeCopy);
+        return;
+      }
+      const dlBtn = e.target.closest(".artifact-dl");
+      if (dlBtn) {
+        e.stopPropagation();
+        downloadArtifact(dlBtn.dataset.art);
+        return;
+      }
+      const attachBtn = e.target.closest(".artifact-attach");
+      if (attachBtn) {
+        e.stopPropagation();
+        attachArtifact(attachBtn.dataset.art);
       }
     });
 
@@ -1406,7 +1870,7 @@
       selectedFiles = selectedFiles.filter(x => !x.isImage);
       for (let i = 0; i < imagesList.length; i++) {
         try {
-          const file = await dataUrlToFile(imagesList[i], `sekil_${i + 1}.jpg`);
+          const file = await dataUrlToFile(imagesList[i], "sekil_" + (i + 1) + ".jpg");
           selectedFiles.push({
             file,
             name: file.name,
@@ -1494,6 +1958,15 @@
           copyMessageText(content || "", copyBtn);
         };
         actions.appendChild(copyBtn);
+
+        const speakMsgBtn = document.createElement("button");
+        speakMsgBtn.className = "act-btn";
+        speakMsgBtn.innerHTML = "🔊 Oxu";
+        speakMsgBtn.onclick = (e) => {
+          e.stopPropagation();
+          speakText(content || "", false);
+        };
+        actions.appendChild(speakMsgBtn);
 
         if (role === "user") {
           const editBtn = document.createElement("button");
@@ -1583,10 +2056,7 @@
     }
 
     function updateSendBtn() {
-      if (isBusy) {
-        sendBtn.disabled = false;
-        return;
-      }
+      if (isBusy) { sendBtn.disabled = false; return; }
       sendBtn.disabled = message.value.trim().length === 0 && selectedFiles.length === 0;
     }
 
@@ -1693,7 +2163,7 @@
         } else {
           const chip = document.createElement("span");
           chip.className = "file-chip";
-          chip.innerHTML = `📄 ${escapeHtml(item.name)} <button data-idx="${idx}">×</button>`;
+          chip.innerHTML = "📄 " + escapeHtml(item.name) + ' <button data-idx="' + idx + '">×</button>';
           chip.querySelector("button").onclick = () => {
             if (isBusy) return;
             selectedFiles.splice(idx, 1);
@@ -1733,10 +2203,54 @@
     function showTyping() {
       const { row, bubble, wrap } = renderMessageRow("assistant", "", [], [], -1);
       const label = thinkOn
-        ? `<span class="thinking-label">🧠 Dərindən düşünür</span>`
-        : `Yazır`;
-      bubble.innerHTML = `${label} <span class="typing"><span></span><span></span><span></span></span>`;
+        ? '<span class="thinking-label">🧠 Dərindən düşünür</span>'
+        : "Yazır";
+      bubble.innerHTML = label + ' <span class="typing"><span></span><span></span><span></span></span>';
       typingEl = { row, bubble, wrap };
+    }
+
+    async function consumeSSE(res, onDelta) {
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let buf = "";
+      let full = "";
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buf += decoder.decode(value, { stream: true });
+
+        let idx;
+        while ((idx = buf.indexOf("\n\n")) !== -1) {
+          const chunk = buf.slice(0, idx);
+          buf = buf.slice(idx + 2);
+
+          const lines = chunk.split(/\r?\n/);
+          for (const line of lines) {
+            if (!line.startsWith("data:")) continue;
+            const payload = line.slice(5).trim();
+            if (!payload) continue;
+            let obj;
+            try { obj = JSON.parse(payload); } catch { continue; }
+
+            if (obj.error) {
+              const err = new Error(obj.error);
+              err.isServerError = true;
+              try { reader.cancel(); } catch {}
+              throw err;
+            }
+            if (typeof obj.delta === "string" && obj.delta) {
+              full += obj.delta;
+              onDelta(full);
+            }
+            if (obj.done && typeof obj.reply === "string") {
+              full = obj.reply;
+            }
+          }
+        }
+      }
+
+      return full;
     }
 
     async function requestAssistantReply(chatObj, displayText, filesToSend, userMsgIndex) {
@@ -1759,8 +2273,27 @@
       formData.append("think", thinkOn);
       formData.append("history", JSON.stringify(historyArr));
       filesToSend.forEach((f) => formData.append("files", f));
+      formData.append("stream", "true");
 
       currentAbort = new AbortController();
+
+      let replyText = "";
+      let latestText = "";
+      let receivedAnyDelta = false;
+      let renderTimer = null;
+
+      const updateBubble = (text) => {
+        if (!typingEl) return;
+        typingEl.bubble.innerHTML = renderMarkdown(text);
+      };
+      const scheduleRender = () => {
+        if (renderTimer) return;
+        renderTimer = setTimeout(() => {
+          renderTimer = null;
+          updateBubble(latestText);
+          chat.scrollTop = chat.scrollHeight;
+        }, 80);
+      };
 
       try {
         const res = await fetch("/api/chat", {
@@ -1768,46 +2301,132 @@
           body: formData,
           signal: currentAbort.signal
         });
-        const data = await res.json();
 
-        let replyText;
         if (!res.ok) {
-          typingEl.row.classList.add("error");
-          replyText = "Xəta: " + (data.error || "naməlum");
-          typingEl.bubble.textContent = replyText;
-        } else {
-          replyText = data.reply;
-          typingEl.bubble.innerHTML = renderMarkdown(replyText);
-          renderMathIn(typingEl.bubble);
+          let errMsg = "Server xətası (" + res.status + ")";
+          try {
+            const d = await res.json();
+            if (d && d.error) errMsg = d.error;
+          } catch {}
+          throw new Error(errMsg);
         }
 
-        chatObj.messages.push({ role: "assistant", content: replyText });
-        saveChats(chats);
-      } catch (err) {
-        if (err.name === "AbortError") {
-          const stopText = "⏹ Cavab dayandırıldı.";
+        const ct = (res.headers.get("content-type") || "").toLowerCase();
+        if (ct.includes("text/event-stream") && res.body) {
+          const finalReply = await consumeSSE(res, (full) => {
+            receivedAnyDelta = true;
+            latestText = full;
+            scheduleRender();
+          });
+
+          if (renderTimer) { clearTimeout(renderTimer); renderTimer = null; }
+
+          replyText = finalReply || latestText || "";
           if (typingEl) {
-            typingEl.row.classList.add("error");
-            typingEl.bubble.textContent = stopText;
+            typingEl.bubble.innerHTML = renderMarkdown(replyText);
+            renderMathIn(typingEl.bubble);
+            chat.scrollTop = chat.scrollHeight;
           }
-          chatObj.messages.push({ role: "assistant", content: stopText });
-          saveChats(chats);
-          showToast("Dayandırıldı");
         } else {
-          const errText = "Şəbəkə xətası: " + err.message;
+          const data = await res.json();
+          replyText = data.reply || "";
           if (typingEl) {
-            typingEl.row.classList.add("error");
-            typingEl.bubble.textContent = errText;
+            typingEl.bubble.innerHTML = renderMarkdown(replyText);
+            renderMathIn(typingEl.bubble);
           }
-          chatObj.messages.push({ role: "assistant", content: errText });
-          saveChats(chats);
+        }
+      } catch (err) {
+        if (renderTimer) { clearTimeout(renderTimer); renderTimer = null; }
+
+        if (err.name === "AbortError") {
+          const partial = (latestText || "").trim();
+          if (partial) {
+            replyText = partial;
+            if (typingEl) {
+              typingEl.bubble.innerHTML = renderMarkdown(replyText);
+              renderMathIn(typingEl.bubble);
+            }
+          } else {
+            replyText = "⏹ Cavab dayandırıldı.";
+            if (typingEl) {
+              typingEl.row.classList.add("error");
+              typingEl.bubble.textContent = replyText;
+            }
+          }
+          showToast("Dayandırıldı");
+        } else if (!receivedAnyDelta) {
+          try {
+            const fd2 = new FormData();
+            fd2.append("message", displayText);
+            fd2.append("search", searchOn);
+            fd2.append("think", thinkOn);
+            fd2.append("history", JSON.stringify(historyArr));
+            filesToSend.forEach((f) => fd2.append("files", f));
+
+            const res2 = await fetch("/api/chat", {
+              method: "POST",
+              body: fd2,
+              signal: currentAbort ? currentAbort.signal : undefined
+            });
+            const data2 = await res2.json().catch(() => ({}));
+            if (!res2.ok) throw new Error(data2.error || ("HTTP " + res2.status));
+            replyText = data2.reply || "";
+            if (typingEl) {
+              typingEl.bubble.innerHTML = renderMarkdown(replyText);
+              renderMathIn(typingEl.bubble);
+            }
+          } catch (err2) {
+            if (err2.name === "AbortError") {
+              const partial = (latestText || "").trim();
+              replyText = partial || "⏹ Cavab dayandırıldı.";
+              if (typingEl) {
+                if (partial) {
+                  typingEl.bubble.innerHTML = renderMarkdown(partial);
+                  renderMathIn(typingEl.bubble);
+                } else {
+                  typingEl.row.classList.add("error");
+                  typingEl.bubble.textContent = replyText;
+                }
+              }
+              showToast("Dayandırıldı");
+            } else {
+              replyText = "Xəta: " + (err2.message || err.message);
+              if (typingEl) {
+                typingEl.row.classList.add("error");
+                typingEl.bubble.textContent = replyText;
+              }
+            }
+          }
+        } else {
+          const partial = (latestText || "").trim();
+          if (partial) {
+            replyText = partial;
+            if (typingEl) {
+              typingEl.bubble.innerHTML = renderMarkdown(partial);
+              renderMathIn(typingEl.bubble);
+            }
+            showToast("Bağlantı kəsildi, qismən cavab göstərildi");
+          } else {
+            replyText = "Xəta: " + err.message;
+            if (typingEl) {
+              typingEl.row.classList.add("error");
+              typingEl.bubble.textContent = replyText;
+            }
+          }
         }
       } finally {
+        if (!replyText) replyText = "(boş cavab)";
         currentAbort = null;
+        chatObj.messages.push({ role: "assistant", content: replyText });
+        saveChats(chats);
         setBusy(false);
         renderActiveChat();
         chat.scrollTop = chat.scrollHeight;
         typingEl = null;
+
+        if (autoSpeak && replyText && !replyText.startsWith("Xəta") && !replyText.startsWith("⏹")) {
+          speakText(replyText, true);
+        }
       }
     }
 
@@ -1815,6 +2434,10 @@
       if (isBusy) return;
       const text = message.value.trim();
       if (!text && !selectedFiles.length) return;
+
+      if (isListening && recognition) {
+        try { recognition.stop(); } catch {}
+      }
 
       const c = getActiveChat();
 
@@ -1863,9 +2486,13 @@
     /* ---------- Init ---------- */
     renderSidebar();
     renderActiveChat();
-    renderUserBox();
     bindSuggestions();
     updateSendBtn();
+    initMic();
+    initGoogleAuth();
+    if (window.speechSynthesis) {
+      window.speechSynthesis.onvoiceschanged = () => {};
+    }
   </script>
 </body>
 </html>
