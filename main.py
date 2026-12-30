@@ -3,12 +3,14 @@ import io
 import json
 import base64
 import asyncio
+import urllib.parse
 from typing import List
 
 import httpx
 from fastapi import FastAPI, UploadFile, File, Form
 from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse
 from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
 from duckduckgo_search import DDGS
 from pypdf import PdfReader
 from PIL import Image
@@ -26,6 +28,10 @@ API_KEY = os.getenv("OPENAI_API_KEY", "").strip()
 BASE_URL = os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1").strip()
 MODEL = os.getenv("MODEL", "gpt-4o-mini").strip()
 GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID", "").strip()
+
+VIDEO_API_URL = os.getenv("VIDEO_API_URL", "").strip()
+VIDEO_API_KEY = os.getenv("VIDEO_API_KEY", "").strip()
+VIDEO_MODEL = os.getenv("VIDEO_MODEL", "").strip()
 
 FREE_URL = "https://text.pollinations.ai/openai"
 FREE_MODEL = "openai"
@@ -82,6 +88,10 @@ IMG_TRIGGERS = (
     "təsvir yarat", "foto yarat", "rəsmi yarat", "rəsm çək",
     "draw ", "generate image", "make an image", "create an image", "create a picture"
 )
+
+
+class VideoRequest(BaseModel):
+    prompt: str
 
 
 def extract_text(filename: str, data: bytes) -> str:
@@ -173,9 +183,7 @@ def get_model_candidates() -> List[str]:
 
 
 async def call_free_fallback(messages_list: list) -> str:
-    """Gemini tamamilə 503 olanda pulsuz serverlə cavab ver."""
     try:
-        # Konteksti yüngülləşdir
         trimmed = []
         for m in messages_list[-4:]:
             r = m.get("role", "user")
@@ -218,10 +226,53 @@ def health():
     return {
         "ok": True,
         "api_key_set": bool(API_KEY),
+        "video_api_set": bool(VIDEO_API_URL and VIDEO_API_KEY),
         "mode": "api" if API_KEY else "free",
         "base_url": BASE_URL if API_KEY else FREE_URL,
         "model": MODEL if API_KEY else FREE_MODEL,
         "google_client_id": GOOGLE_CLIENT_ID,
+    }
+
+
+@app.post("/api/video")
+async def create_video(req: VideoRequest):
+    prompt = (req.prompt or "").strip()
+    if not prompt:
+        return JSONResponse({"error": "Prompt boşdur"}, status_code=400)
+
+    if VIDEO_API_URL and VIDEO_API_KEY:
+        payload = {"prompt": prompt}
+        if VIDEO_MODEL:
+            payload["model"] = VIDEO_MODEL
+        try:
+            async with httpx.AsyncClient(timeout=120) as client:
+                r = await client.post(
+                    VIDEO_API_URL,
+                    headers={
+                        "Authorization": f"Bearer {VIDEO_API_KEY}",
+                        "Content-Type": "application/json",
+                    },
+                    json=payload,
+                )
+            if r.status_code < 400:
+                data = r.json()
+                video_url = (
+                    data.get("video_url")
+                    or data.get("url")
+                    or (data.get("output")[0] if isinstance(data.get("output"), list) and data.get("output") else "")
+                )
+                if video_url:
+                    return {"video_url": video_url, "provider": "api"}
+        except Exception:
+            pass
+
+    encoded = urllib.parse.quote(f"{prompt}, cinematic scene, high detail")
+    fallback_image = f"https://image.pollinations.ai/prompt/{encoded}?width=1280&height=720&nologo=true"
+    return {
+        "video_url": "",
+        "fallback_image_url": fallback_image,
+        "provider": "image_fallback",
+        "notice": "VIDEO_API_URL / VIDEO_API_KEY təyin edilməyib; real video üçün xarici video API lazımdır.",
     }
 
 
@@ -314,7 +365,6 @@ async def chat(
 
     max_out = 4096 if think else 2048
 
-    # ---------------- STREAMING ----------------
     if stream:
         async def event_gen():
             full_reply = ""
@@ -322,7 +372,6 @@ async def chat(
 
             try:
                 async with httpx.AsyncClient(timeout=180) as client:
-                    # 1) API modelləri yoxla
                     for model_name in models_to_try:
                         got_any = False
                         current_messages = base_messages[:]
@@ -377,7 +426,6 @@ async def chat(
                                 failed_http = True
 
                             if failed_http:
-                                # 503 / 429 / 404 -> növbəti modelə və ya təkrar cəhdə keç
                                 await asyncio.sleep(0.6)
                                 continue
 
@@ -393,7 +441,6 @@ async def chat(
                         if got_any:
                             break
 
-                    # 2) Heç bir API modeli işləmədisə, pulsuz serverə keç
                     if not full_reply.strip() and API_KEY:
                         fb_text = await call_free_fallback(base_messages)
                         if fb_text.strip():
@@ -427,7 +474,6 @@ async def chat(
             },
         )
 
-    # ---------------- NON-STREAM ----------------
     full_reply = ""
     last_error = ""
     try:
