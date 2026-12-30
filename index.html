@@ -524,16 +524,17 @@
     .plus-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); transform: rotate(90deg); }
     .plus-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    .mic-btn {
+    .talk-btn {
       margin-left: auto;
-      width: 30px; height: 30px; border-radius: 6px; border: 1px solid var(--border);
-      background: var(--bg-soft); font-size: 15px; cursor: pointer; color: var(--text);
-      display: inline-flex; align-items: center; justify-content: center;
+      height: 30px; padding: 0 10px; border-radius: 999px;
+      border: 1px solid var(--accent); background: var(--accent-soft);
+      font-size: 12px; font-weight: 700; cursor: pointer; color: var(--accent);
+      display: inline-flex; align-items: center; gap: 5px;
       transition: all 0.18s;
     }
-    .mic-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
-    .mic-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .mic-btn.recording {
+    .talk-btn:hover:not(:disabled) { background: var(--accent); color: #fff; }
+    .talk-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .talk-btn.recording {
       background: var(--accent); color: #fff; border-color: var(--accent);
       animation: micPulse 1s infinite ease-in-out;
     }
@@ -796,7 +797,7 @@
 
       <div class="sidebar-list" id="sidebarList"></div>
       <div class="user-box" id="userBox"></div>
-      <div class="sidebar-footer">🧠 Düşün • 🌐 Axtarış • 🎨 Şəkil • 📺 Canlı • 📎 Fayl</div>
+      <div class="sidebar-footer">🧠 Düşün • 🌐 Axtarış • 🎨 Şəkil • 🎙️ Danış • 📎 Fayl</div>
     </aside>
 
     <main class="main">
@@ -837,7 +838,7 @@
 
             <div id="chips" style="display:flex; gap:5px; flex-wrap:wrap;"></div>
 
-            <button type="button" class="mic-btn" id="micBtn" title="Səslə danış (mikrofon)">🎤</button>
+            <button type="button" class="talk-btn" id="talkBtn" title="AI ilə canlı danış">🎙️ Danış</button>
 
             <button type="button" class="send-btn" id="sendBtn" disabled>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -911,7 +912,7 @@
     const thinkBtn = $("thinkBtn");
     const imageGenBtn = $("imageGenBtn");
     const sendBtn = $("sendBtn");
-    const micBtn = $("micBtn");
+    const talkBtn = $("talkBtn");
     const liveBtn = $("liveBtn");
     const soundBtn = $("soundBtn");
     const chips = $("chips");
@@ -968,6 +969,7 @@
 
     let screenStream = null;
     let liveModeOpen = false;
+    let liveTalkMode = false;
     let liveMicActive = false;
     let liveAutoSendTimer = null;
 
@@ -1081,7 +1083,7 @@
       pickFilesBtn.disabled = busy;
       newChatBtn.disabled = busy;
       topNewBtn.disabled = busy;
-      micBtn.disabled = busy;
+      talkBtn.disabled = busy && !liveTalkMode;
       composerInner.classList.toggle("busy", busy);
 
       if (busy) {
@@ -1574,6 +1576,13 @@
       utter.onstart = () => soundBtn.classList.add("active");
       utter.onend = () => {
         if (!autoSpeak) soundBtn.classList.remove("active");
+        if ((liveModeOpen || liveTalkMode) && liveMicActive && !isListening && !isBusy && recognition) {
+          setTimeout(() => {
+            if ((liveModeOpen || liveTalkMode) && liveMicActive && !isListening && !isBusy) {
+              try { recognition.start(); } catch {}
+            }
+          }, 400);
+        }
       };
       utter.onerror = () => soundBtn.classList.remove("active");
 
@@ -1612,10 +1621,49 @@
       }
     });
 
+    function setTalkUi(active) {
+      liveTalkMode = active;
+      talkBtn.classList.toggle("recording", active);
+      talkBtn.textContent = active ? "⏹ Bitir" : "🎙️ Danış";
+      liveMicBtn.classList.toggle("on", active);
+      liveMicBtn.textContent = active ? "⏹ Dayan" : "🎤 Danış";
+      liveStatusPill.textContent = active ? "DANIŞIR" : (screenStream ? "EKRAN CANLI" : "HAZIR");
+    }
+
+    function startVoiceConversation() {
+      if (!recognition) {
+        showToast("Bu brauzer səs tanımanı dəstəkləmir");
+        return;
+      }
+      stopSpeaking();
+      autoSpeak = true;
+      soundBtn.classList.add("active");
+      liveMicActive = true;
+      setTalkUi(true);
+      try { recognition.start(); } catch {}
+    }
+
+    function stopVoiceConversation() {
+      liveMicActive = false;
+      clearTimeout(liveAutoSendTimer);
+      setTalkUi(false);
+      if (isListening && recognition) {
+        try { recognition.stop(); } catch {}
+      }
+      stopSpeaking();
+    }
+
+    talkBtn.addEventListener("click", () => {
+      if (liveTalkMode || isListening) {
+        stopVoiceConversation();
+      } else {
+        startVoiceConversation();
+      }
+    });
+
     function initMic() {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) {
-        micBtn.onclick = () => showToast("Bu brauzer səs tanımanı dəstəkləmir");
         liveMicBtn.onclick = () => showToast("Bu brauzer səs tanımanı dəstəkləmir");
         return;
       }
@@ -1629,8 +1677,8 @@
 
       recognition.onstart = () => {
         isListening = true;
-        micBtn.classList.add("recording");
-        micBtn.textContent = "⏹";
+        talkBtn.classList.add("recording");
+        talkBtn.textContent = "⏹ Bitir";
         liveMicBtn.classList.add("on");
         liveMicBtn.textContent = "⏹ Dayan";
         liveStatusPill.textContent = "DANIŞIR";
@@ -1649,7 +1697,7 @@
         if (liveModeOpen) {
           liveTranscriptText.textContent = transcript || fullSpoken;
         }
-        if (liveModeOpen && liveAutoSend.checked && e.results[e.results.length - 1].isFinal) {
+        if ((liveModeOpen || liveTalkMode) && liveAutoSend.checked && e.results[e.results.length - 1].isFinal) {
           clearTimeout(liveAutoSendTimer);
           liveAutoSendTimer = setTimeout(() => {
             if (!isBusy && message.value.trim()) {
@@ -1671,28 +1719,22 @@
 
       recognition.onend = () => {
         isListening = false;
-        micBtn.classList.remove("recording");
-        micBtn.textContent = "🎤";
-        liveMicBtn.classList.remove("on");
-        liveMicBtn.textContent = "🎤 Danış";
+        if (!liveTalkMode) {
+          talkBtn.classList.remove("recording");
+          talkBtn.textContent = "🎙️ Danış";
+          liveMicBtn.classList.remove("on");
+          liveMicBtn.textContent = "🎤 Danış";
+        }
         if (liveModeOpen && !liveMicActive) {
           liveStatusPill.textContent = screenStream ? "EKRAN CANLI" : "HAZIR";
         }
-        if (liveModeOpen && liveMicActive && !isBusy) {
+        if ((liveModeOpen || liveTalkMode) && liveMicActive && !isBusy) {
           setTimeout(() => {
-            if (liveModeOpen && liveMicActive && !isListening && !isBusy) {
+            const speaking = window.speechSynthesis && window.speechSynthesis.speaking;
+            if ((liveModeOpen || liveTalkMode) && liveMicActive && !isListening && !isBusy && !speaking) {
               try { recognition.start(); } catch {}
             }
-          }, 700);
-        }
-      };
-
-      micBtn.onclick = () => {
-        if (isBusy) return;
-        if (isListening) {
-          try { recognition.stop(); } catch {}
-        } else {
-          try { recognition.start(); } catch {}
+          }, 750);
         }
       };
     }
@@ -1791,16 +1833,16 @@
       updateSendBtn();
 
       const prevAutoSpeak = autoSpeak;
-      if (liveAutoVoice.checked) autoSpeak = true;
+      if (liveAutoVoice.checked || liveTalkMode) autoSpeak = true;
       liveStatusPill.textContent = "DÜŞÜNÜR";
       await requestAssistantReply(c, displayText, filesToSend, userMsgIndex);
-      autoSpeak = prevAutoSpeak;
+      if (!liveTalkMode) autoSpeak = prevAutoSpeak;
 
       const lastBot = [...c.messages].reverse().find(m => m.role === "assistant");
       if (lastBot && lastBot.content) {
         liveTranscriptText.textContent = cleanTextForSpeech(lastBot.content).slice(0, 240);
       }
-      liveStatusPill.textContent = screenStream ? "EKRAN CANLI" : "HAZIR";
+      liveStatusPill.textContent = liveTalkMode ? "DANIŞIR" : (screenStream ? "EKRAN CANLI" : "HAZIR");
     }
 
     liveBtn.addEventListener("click", () => {
@@ -1811,10 +1853,12 @@
 
     liveCloseBtn.addEventListener("click", () => {
       liveModeOpen = false;
-      liveMicActive = false;
-      clearTimeout(liveAutoSendTimer);
-      if (isListening && recognition) {
-        try { recognition.stop(); } catch {}
+      if (!liveTalkMode) {
+        liveMicActive = false;
+        clearTimeout(liveAutoSendTimer);
+        if (isListening && recognition) {
+          try { recognition.stop(); } catch {}
+        }
       }
       liveModal.classList.remove("open");
       liveBtn.classList.toggle("active", Boolean(screenStream));
@@ -1823,17 +1867,10 @@
     liveShareBtn.addEventListener("click", toggleScreenShare);
 
     liveMicBtn.addEventListener("click", () => {
-      if (!recognition) {
-        showToast("Bu brauzer səs tanımanı dəstəkləmir");
-        return;
-      }
-      if (liveMicActive || isListening) {
-        liveMicActive = false;
-        clearTimeout(liveAutoSendTimer);
-        try { recognition.stop(); } catch {}
+      if (liveTalkMode || isListening) {
+        stopVoiceConversation();
       } else {
-        liveMicActive = true;
-        try { recognition.start(); } catch {}
+        startVoiceConversation();
       }
     });
 
@@ -2129,7 +2166,7 @@
         empty.className = "empty";
         empty.innerHTML = `
           <h2>Salam, mən Sado AI</h2>
-          <p>Sual ver, şəkil/albom, fayl/kod yüklə, 🎨 şəkil yarat, 📺 canlı danış və ekran paylaş.</p>
+          <p>Sual ver, şəkil/albom, fayl/kod yüklə, 🎨 şəkil yarat, 🎙️ canlı danış və ekran paylaş.</p>
           <div class="suggestions">
             <div class="suggestion">Bu gün hava necədir?</div>
             <div class="suggestion">Şəkildəki mətni tərcümə et</div>
