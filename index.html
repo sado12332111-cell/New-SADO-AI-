@@ -294,12 +294,12 @@
     .bubble hr { border: none; border-top: 1px solid var(--border); margin: 8px 0; }
     .bubble strong { font-weight: 700; color: #111; }
 
-    .gen-image-card {
+    .gen-image-card, .gen-video-card {
       margin: 8px 0; border-radius: 14px; overflow: hidden;
       border: 1px solid #f3c4c4; background: #fff;
-      box-shadow: 0 4px 16px rgba(225,29,29,0.10); max-width: 340px;
+      box-shadow: 0 4px 16px rgba(225,29,29,0.10); max-width: 360px;
     }
-    .gen-image-head {
+    .gen-image-head, .gen-video-head {
       padding: 6px 10px; font-size: 11.5px; font-weight: 700;
       color: var(--accent); background: var(--accent-soft);
       display: flex; align-items: center; gap: 6px;
@@ -310,12 +310,16 @@
       transition: transform 0.2s ease;
     }
     .gen-image-img:hover { transform: scale(1.015); }
-    .gen-image-actions {
-      padding: 8px; display: flex; justify-content: flex-end; background: #fff;
+    .gen-video-player {
+      display: block; width: 100%; max-height: 260px; background: #0b0c10;
+    }
+    .gen-image-actions, .gen-video-actions {
+      padding: 8px; display: flex; justify-content: flex-end; gap: 6px; background: #fff;
     }
     .gen-dl-btn {
       background: var(--accent); color: #fff; border: none; border-radius: 8px;
       padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center;
       transition: transform 0.1s, background 0.15s;
     }
     .gen-dl-btn:hover { background: #ff2a2a; }
@@ -955,7 +959,7 @@
       <div class="brand">
         <span class="dot"></span>
         Sado AI
-        <small>v10</small>
+        <small>v11</small>
         <button class="close-sidebar" id="closeSidebarBtn" title="Bağla">✕</button>
       </div>
 
@@ -968,13 +972,13 @@
 
       <div class="sidebar-list" id="sidebarList"></div>
       <div class="user-box" id="userBox"></div>
-      <div class="sidebar-footer">🧠 Düşün • 🌐 Axtarış • 🎨 Şəkil • 📎 Fayl</div>
+      <div class="sidebar-footer">🧠 Düşün • 🌐 Axtarış • 🎨 Şəkil • 🎬 Video • 📎 Fayl</div>
     </aside>
 
     <main class="main">
       <div class="topbar">
         <button class="menu-btn" id="menuBtn" title="Menyu">☰</button>
-        <h1>Sado AI <span class="badge">v10</span></h1>
+        <h1>Sado AI <span class="badge">v11</span></h1>
         <button class="top-new" id="topNewBtn" title="Yeni söhbət">+ Yeni</button>
         <button class="live-top" id="liveBtn" title="Canlı səs və ekran paylaşımı">📺 Canlı</button>
         <button class="sound-top" id="soundBtn" title="Səsli oxu">🔊</button>
@@ -1007,6 +1011,7 @@
               <button type="button" class="tool-btn" id="searchBtn">🌐 Axtarış</button>
               <button type="button" class="tool-btn" id="thinkBtn">🧠 Düşün</button>
               <button type="button" class="tool-btn" id="imageGenBtn" title="Şəkil yarat">🎨 Şəkil</button>
+              <button type="button" class="tool-btn" id="videoGenBtn" title="Mövzuya uyğun video yarat">🎬 Video</button>
 
               <div id="chips" style="display:flex; gap:5px; flex-wrap:wrap;"></div>
             </div>
@@ -1033,6 +1038,7 @@
     <div class="orb-top">
       <button type="button" class="orb-icon-btn" id="orbMenuBtn" title="Söhbətlər">☰</button>
       <div class="orb-top-pills">
+        <button type="button" class="orb-pill-btn" id="orbVideoBtn" title="Dediyinə uyğun video yarat">🎬 Video</button>
         <button type="button" class="orb-pill-btn" id="orbScreenBtn" title="Ekranı paylaş">🖥️ Ekran</button>
         <button type="button" class="orb-pill-btn" id="orbSnapBtn" title="Ekranı AI-yə soruş">📸 Soruş</button>
       </div>
@@ -1055,7 +1061,7 @@
       </button>
       <div class="orb-input-wrap">
         <button type="button" class="plus-btn" id="orbPlusBtn" title="Şəkil/Fayl əlavə et">+</button>
-        <input type="text" id="orbInput" placeholder="Sado AI ilə danış..." autocomplete="off" />
+        <input type="text" id="orbInput" placeholder="Sado AI ilə danış və ya video istə..." autocomplete="off" />
         <button type="button" class="send-btn" id="orbSendBtn" title="Göndər">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
             <path d="M5 12h14M13 5l7 7-7 7"/>
@@ -1126,6 +1132,7 @@
     const searchBtn = $("searchBtn");
     const thinkBtn = $("thinkBtn");
     const imageGenBtn = $("imageGenBtn");
+    const videoGenBtn = $("videoGenBtn");
     const sendBtn = $("sendBtn");
     const talkBtn = $("talkBtn");
     const liveBtn = $("liveBtn");
@@ -1151,6 +1158,7 @@
 
     const orbScreen = $("orbScreen");
     const orbMenuBtn = $("orbMenuBtn");
+    const orbVideoBtn = $("orbVideoBtn");
     const orbScreenBtn = $("orbScreenBtn");
     const orbSnapBtn = $("orbSnapBtn");
     const orbVideo = $("orbVideo");
@@ -1188,6 +1196,7 @@
     let searchOn = false;
     let thinkOn = false;
     let imageModeOn = false;
+    let videoModeOn = false;
     let selectedFiles = [];
     let typingEl = null;
     let isBusy = false;
@@ -1205,11 +1214,11 @@
     let speechQueue = [];
     let speechEpoch = 0;
 
-    const CHATS_KEY = "sado_ai_chats_v10";
-    const ACTIVE_KEY = "sado_ai_active_v10";
-    const USER_KEY = "sado_ai_user_v10";
-    const RECENT_IMG_KEY = "sado_ai_recent_imgs_v10";
-    const G_ACCOUNTS_KEY = "sado_google_accounts_v10";
+    const CHATS_KEY = "sado_ai_chats_v11";
+    const ACTIVE_KEY = "sado_ai_active_v11";
+    const USER_KEY = "sado_ai_user_v11";
+    const RECENT_IMG_KEY = "sado_ai_recent_imgs_v11";
+    const G_ACCOUNTS_KEY = "sado_google_accounts_v11";
 
     const _artifacts = {};
     let _artifactSeq = 1;
@@ -1298,7 +1307,7 @@
       toastEl.textContent = msg;
       toastEl.classList.add("show");
       clearTimeout(toastEl._t);
-      toastEl._t = setTimeout(() => toastEl.classList.remove("show"), 1800);
+      toastEl._t = setTimeout(() => toastEl.classList.remove("show"), 1900);
     }
 
     function setOrbState(state, statusText) {
@@ -1323,6 +1332,7 @@
       searchBtn.disabled = busy;
       thinkBtn.disabled = busy;
       imageGenBtn.disabled = busy;
+      videoGenBtn.disabled = busy;
       imageInput.disabled = busy;
       fileInput.disabled = busy;
       pickImagesBtn.disabled = busy;
@@ -1340,7 +1350,9 @@
         attachMenu.classList.remove("open");
         if (liveTalkMode) setOrbState("thinking", "Düşünür...");
       } else {
-        message.placeholder = "Sado AI-yə mesaj yaz...";
+        message.placeholder = videoModeOn
+          ? "Video mövzusu yaz (məs. kosmosda raket, yağışlı Bakı)..."
+          : (imageModeOn ? "Şəkil təsviri yaz..." : "Sado AI-yə mesaj yaz...");
         sendBtn.classList.remove("stop");
         sendBtn.innerHTML = ARROW_SVG;
         updateSendBtn();
@@ -1425,6 +1437,158 @@
       const res = await fetch(dataUrl);
       const blob = await res.blob();
       return new File([blob], filename || "sekil.jpg", { type: blob.type || "image/jpeg" });
+    }
+
+    /* ---------- Topic-Aware Video Generator ---------- */
+    function pickVideoPalette(prompt) {
+      const p = String(prompt || "").toLowerCase();
+      if (/kosmos|ulduz|planet|raket|space|galaktika/.test(p)) {
+        return ["#06091a", "#1e1b4b", "#38bdf8", "#f472b6"];
+      }
+      if (/alov|od|qırmızı|maşın|yarış|fire|red/.test(p)) {
+        return ["#180608", "#7f1d1d", "#ef4444", "#fb923c"];
+      }
+      if (/dəniz|su|okean|yağış|mavi|sea|water/.test(p)) {
+        return ["#041c2c", "#0c4a6e", "#22d3ee", "#93c5fd"];
+      }
+      if (/meşə|təbiət|yaşıl|dağ|nature|forest/.test(p)) {
+        return ["#061a12", "#14532d", "#34d399", "#bef264"];
+      }
+      return ["#0f172a", "#312e81", "#e11d1d", "#60a5fa"];
+    }
+
+    async function generateTopicVideo(prompt, onProgress) {
+      // Try backend video API first if available
+      try {
+        const res = await fetch("/api/video", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ prompt })
+        });
+        if (res.ok) {
+          const data = await res.json().catch(() => ({}));
+          if (data && data.video_url) {
+            return { url: data.video_url, title: prompt, isLocal: false };
+          }
+        }
+      } catch {}
+
+      // Local Canvas + MediaRecorder animated video generator
+      const canvas = document.createElement("canvas");
+      canvas.width = 640;
+      canvas.height = 360;
+      const ctx = canvas.getContext("2d");
+
+      const mimeCandidates = [
+        "video/webm;codecs=vp9",
+        "video/webm;codecs=vp8",
+        "video/webm"
+      ];
+      const mimeType = mimeCandidates.find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || "";
+      if (!canvas.captureStream || !mimeType) {
+        throw new Error("Brauzer video yazmanı dəstəkləmir");
+      }
+
+      const stream = canvas.captureStream(24);
+      const recorder = new MediaRecorder(stream, { mimeType });
+      const chunks = [];
+      recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+
+      const [c0, c1, c2, c3] = pickVideoPalette(prompt);
+      const words = String(prompt || "Sado AI Video").trim().split(/\s+/).slice(0, 7).join(" ");
+      const particles = Array.from({ length: 42 }, (_, i) => ({
+        x: (i * 97) % canvas.width,
+        y: (i * 61) % canvas.height,
+        r: 1.8 + (i % 4) * 1.3,
+        vx: ((i % 5) - 2) * 0.7,
+        vy: -0.6 - (i % 3) * 0.55
+      }));
+
+      const durationMs = 4500;
+      const startTime = performance.now();
+
+      const donePromise = new Promise((resolve) => {
+        recorder.onstop = () => {
+          const blob = new Blob(chunks, { type: mimeType });
+          const url = URL.createObjectURL(blob);
+          resolve({ url, title: words, isLocal: true });
+        };
+      });
+
+      recorder.start();
+
+      await new Promise((resolve) => {
+        const frame = (now) => {
+          const elapsed = now - startTime;
+          const t = Math.min(1, elapsed / durationMs);
+          if (onProgress) onProgress(Math.round(t * 100));
+
+          const grad = ctx.createLinearGradient(
+            canvas.width * (0.2 + 0.5 * Math.sin(t * Math.PI * 2)),
+            0,
+            canvas.width * (0.8 - 0.5 * Math.cos(t * Math.PI * 2)),
+            canvas.height
+          );
+          grad.addColorStop(0, c0);
+          grad.addColorStop(0.55, c1);
+          grad.addColorStop(1, c0);
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          // Animated orb in center
+          const pulse = 1 + 0.14 * Math.sin(t * Math.PI * 5);
+          const orbR = 68 * pulse;
+          const orbX = canvas.width / 2 + Math.sin(t * Math.PI * 2) * 28;
+          const orbY = canvas.height / 2 - 22 + Math.cos(t * Math.PI * 2) * 12;
+
+          const orbGrad = ctx.createRadialGradient(orbX - 18, orbY - 18, 8, orbX, orbY, orbR);
+          orbGrad.addColorStop(0, "#ffffff");
+          orbGrad.addColorStop(0.4, c2);
+          orbGrad.addColorStop(1, c3);
+          ctx.beginPath();
+          ctx.arc(orbX, orbY, orbR, 0, Math.PI * 2);
+          ctx.fillStyle = orbGrad;
+          ctx.fill();
+
+          // Moving particles
+          particles.forEach((pt) => {
+            pt.x = (pt.x + pt.vx + canvas.width) % canvas.width;
+            pt.y = (pt.y + pt.vy + canvas.height) % canvas.height;
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(255,255,255,0.68)";
+            ctx.fill();
+          });
+
+          // Captions & scene progress
+          ctx.fillStyle = "rgba(0,0,0,0.42)";
+          ctx.fillRect(0, canvas.height - 96, canvas.width, 96);
+
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "700 24px -apple-system, BlinkMacSystemFont, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(words, canvas.width / 2, canvas.height - 52);
+
+          ctx.fillStyle = "rgba(255,255,255,0.75)";
+          ctx.font = "500 13px -apple-system, BlinkMacSystemFont, sans-serif";
+          const sceneNum = Math.min(3, Math.floor(t * 3) + 1);
+          ctx.fillText(`Sado AI Video • Səhnə ${sceneNum}/3`, canvas.width / 2, canvas.height - 24);
+
+          // Progress bar
+          ctx.fillStyle = "rgba(255,255,255,0.22)";
+          ctx.fillRect(0, canvas.height - 5, canvas.width, 5);
+          ctx.fillStyle = c2;
+          ctx.fillRect(0, canvas.height - 5, canvas.width * t, 5);
+
+          if (elapsed < durationMs) requestAnimationFrame(frame);
+          else resolve();
+        };
+        requestAnimationFrame(frame);
+      });
+
+      recorder.stop();
+      stream.getTracks().forEach(tr => tr.stop());
+      return donePromise;
     }
 
     function openSidebar() {
@@ -1967,7 +2131,7 @@
     }
 
     talkBtn.addEventListener("click", () => {
-      if (liveTalkMode || isListening) {
+      if (liveTalkMode) {
         stopVoiceConversation();
       } else {
         startVoiceConversation();
@@ -2004,10 +2168,67 @@
       imageInput.click();
     });
 
+    async function createVideoInChat(topic) {
+      const cleanTopic = String(topic || "").trim() || "Sado AI animasiya";
+      const c = getActiveChat();
+      if (c.messages.length === 0) {
+        c.title = "🎬 " + cleanTopic.slice(0, 22);
+      }
+      c.messages.push({ role: "user", content: "🎬 Video yarat: " + cleanTopic });
+      const userMsgIndex = c.messages.length - 1;
+      saveChats(chats);
+      renderSidebar();
+      renderActiveChat();
+
+      setBusy(true);
+      showTyping();
+      if (liveTalkMode) {
+        orbCaption.textContent = `"${cleanTopic}" üçün video hazırlanır...`;
+      }
+
+      try {
+        const vid = await generateTopicVideo(cleanTopic, (pct) => {
+          if (typingEl) {
+            typingEl.bubble.innerHTML = `🎬 Video hazırlanır... <b>${pct}%</b>`;
+          }
+          if (liveTalkMode) setOrbState("thinking", `Video: ${pct}%`);
+        });
+
+        const reply = `🎬 **Video hazırdır:** ${cleanTopic}\n\n@@VIDEO:${vid.url}@@`;
+        c.messages.push({ role: "assistant", content: reply });
+        saveChats(chats);
+        renderActiveChat();
+
+        if (liveTalkMode) {
+          orbCaption.textContent = `"${cleanTopic}" videosu hazırlandı və söhbətə əlavə olundu.`;
+          speakText(`${cleanTopic} mövzusunda video hazırlandı.`, true);
+        }
+      } catch (err) {
+        c.messages.push({ role: "assistant", content: "Video yaradıla bilmədi: " + err.message });
+        saveChats(chats);
+        renderActiveChat();
+      } finally {
+        typingEl = null;
+        setBusy(false);
+      }
+    }
+
+    orbVideoBtn.addEventListener("click", async () => {
+      const topic = orbInput.value.trim() || message.value.trim() || orbCaption.textContent.trim();
+      orbInput.value = "";
+      stopVoiceConversation();
+      await createVideoInChat(topic);
+    });
+
     orbSendBtn.addEventListener("click", async () => {
       const txt = orbInput.value.trim();
       if (!txt && !screenStream) return;
       orbInput.value = "";
+      if (videoModeOn || /video\s*(yarat|çək|hazırla|et)/i.test(txt)) {
+        stopVoiceConversation();
+        await createVideoInChat(txt.replace(/video\s*(yarat|çək|hazırla|et)/i, "").trim() || txt);
+        return;
+      }
       await sendLiveTurn(txt || "Ekranımda nə var? Qısa izah et.");
     });
 
@@ -2081,7 +2302,14 @@
           clearTimeout(liveAutoSendTimer);
           liveAutoSendTimer = setTimeout(() => {
             if (!isBusy && message.value.trim()) {
-              sendLiveTurn(message.value.trim());
+              const q = message.value.trim();
+              if (/video\s*(yarat|çək|hazırla|et)/i.test(q)) {
+                message.value = "";
+                stopVoiceConversation();
+                createVideoInChat(q.replace(/video\s*(yarat|çək|hazırla|et)/i, "").trim() || q);
+              } else {
+                sendLiveTurn(q);
+              }
             }
           }, 260);
         }
@@ -2270,7 +2498,7 @@
       await sendLiveTurn(message.value.trim() || "Ekranımda nə var? Qısa izah et.");
     });
 
-    /* ---------- Markdown / Math / Images / Artifacts ---------- */
+    /* ---------- Markdown / Math / Images / Videos / Artifacts ---------- */
     function escapeHtml(str) {
       return String(str || "")
         .replaceAll("&", "&amp;")
@@ -2353,6 +2581,13 @@
 
     function renderMarkdown(raw) {
       let text = String(raw || "");
+
+      const videos = [];
+      text = text.replace(/@@VIDEO:([^\s@]+)@@/g, (m, url) => {
+        const idx = videos.length;
+        videos.push(url);
+        return "@@VIDEOCARD" + idx + "@@";
+      });
 
       const codeBlocks = [];
       text = text.replace(CODE_BLOCK_RE, (m, lang, code) => {
@@ -2457,6 +2692,19 @@
         return '<span class="math-src">' + escapeHtml(del) + "</span>";
       });
 
+      html = html.replace(/@@VIDEOCARD(\d+)@@/g, (m, i) => {
+        const url = escapeHtml(videos[+i]);
+        return `
+          <div class="gen-video-card">
+            <div class="gen-video-head">🎬 Yaradılmış video</div>
+            <video class="gen-video-player" src="${url}" controls autoplay loop playsinline></video>
+            <div class="gen-video-actions">
+              <a class="gen-dl-btn" href="${url}" download="sado_video_${Date.now()}.webm">⬇️ Videonu yüklə</a>
+            </div>
+          </div>
+        `;
+      });
+
       html = html.replace(/@@GENIMAGE(\d+)@@/g, (m, i) => {
         const g = genImages[+i];
         const safeUrl = escapeHtml(g.url);
@@ -2554,10 +2802,10 @@
         empty.className = "empty";
         empty.innerHTML = `
           <h2>Salam, mən Sado AI</h2>
-          <p>Sual ver, şəkil/albom, fayl/kod yüklə, 🎨 şəkil yarat, orb ilə danış və ekran paylaş.</p>
+          <p>Sual ver, şəkil, 🎬 video yarat, orb ilə danış və ekran paylaş.</p>
           <div class="suggestions">
             <div class="suggestion">Bu gün hava necədir?</div>
-            <div class="suggestion">Şəkildəki mətni tərcümə et</div>
+            <div class="suggestion">Kosmosda raket videosu yarat</div>
             <div class="suggestion">Mənə pişik şəkli yarat</div>
             <div class="suggestion">Mənə Python faylı yarat</div>
           </div>
@@ -2611,7 +2859,7 @@
         openImageModal(genImg.src);
         return;
       }
-      const genDl = e.target.closest(".gen-dl-btn");
+      const genDl = e.target.closest(".gen-dl-btn[data-url]");
       if (genDl) {
         e.stopPropagation();
         downloadImageFromUrl(genDl.dataset.url, genDl.dataset.name);
@@ -2868,12 +3116,27 @@
     imageGenBtn.addEventListener("click", () => {
       if (isBusy) return;
       imageModeOn = !imageModeOn;
+      if (imageModeOn) videoModeOn = false;
       imageGenBtn.classList.toggle("active", imageModeOn);
+      videoGenBtn.classList.toggle("active", videoModeOn);
       if (imageModeOn) {
-        showToast("🎨 Şəkil rejimi aktiv: təsvir yaz, AI şəkil yaradacaq");
-        if (!message.value.trim()) {
-          message.placeholder = "Şəkil təsviri yaz (məs. qırmızı maşın, dağlar, pişik)...";
-        }
+        showToast("🎨 Şəkil rejimi aktiv");
+        message.placeholder = "Şəkil təsviri yaz...";
+        message.focus();
+      } else {
+        message.placeholder = "Sado AI-yə mesaj yaz...";
+      }
+    });
+
+    videoGenBtn.addEventListener("click", () => {
+      if (isBusy) return;
+      videoModeOn = !videoModeOn;
+      if (videoModeOn) imageModeOn = false;
+      videoGenBtn.classList.toggle("active", videoModeOn);
+      imageGenBtn.classList.toggle("active", imageModeOn);
+      if (videoModeOn) {
+        showToast("🎬 Video rejimi aktiv: mövzu yaz, video yaradılacaq");
+        message.placeholder = "Video mövzusu yaz (məs. kosmosda raket, yağışlı Bakı)...";
         message.focus();
       } else {
         message.placeholder = "Sado AI-yə mesaj yaz...";
@@ -3131,19 +3394,7 @@
 
         if (err.name === "AbortError") {
           const partial = (latestText || "").trim();
-          if (partial) {
-            replyText = partial;
-            if (typingEl) {
-              typingEl.bubble.innerHTML = renderMarkdown(replyText);
-              renderMathIn(typingEl.bubble);
-            }
-          } else {
-            replyText = "⏹ Cavab dayandırıldı.";
-            if (typingEl) {
-              typingEl.row.classList.add("error");
-              typingEl.bubble.textContent = replyText;
-            }
-          }
+          replyText = partial || "⏹ Cavab dayandırıldı.";
           showToast("Dayandırıldı");
         } else if (!receivedAnyDelta) {
           try {
@@ -3163,48 +3414,13 @@
             const data2 = await res2.json().catch(() => ({}));
             if (!res2.ok) throw new Error(data2.error || ("HTTP " + res2.status));
             replyText = data2.reply || "";
-            if (typingEl) {
-              typingEl.bubble.innerHTML = renderMarkdown(replyText);
-              renderMathIn(typingEl.bubble);
-            }
           } catch (err2) {
-            if (err2.name === "AbortError") {
-              const partial = (latestText || "").trim();
-              replyText = partial || "⏹ Cavab dayandırıldı.";
-              if (typingEl) {
-                if (partial) {
-                  typingEl.bubble.innerHTML = renderMarkdown(partial);
-                  renderMathIn(typingEl.bubble);
-                } else {
-                  typingEl.row.classList.add("error");
-                  typingEl.bubble.textContent = replyText;
-                }
-              }
-              showToast("Dayandırıldı");
-            } else {
-              replyText = "Xəta: " + (err2.message || err.message);
-              if (typingEl) {
-                typingEl.row.classList.add("error");
-                typingEl.bubble.textContent = replyText;
-              }
-            }
+            replyText = err2.name === "AbortError"
+              ? ((latestText || "").trim() || "⏹ Cavab dayandırıldı.")
+              : ("Xəta: " + (err2.message || err.message));
           }
         } else {
-          const partial = (latestText || "").trim();
-          if (partial) {
-            replyText = partial;
-            if (typingEl) {
-              typingEl.bubble.innerHTML = renderMarkdown(partial);
-              renderMathIn(typingEl.bubble);
-            }
-            showToast("Bağlantı kəsildi, qismən cavab göstərildi");
-          } else {
-            replyText = "Xəta: " + err.message;
-            if (typingEl) {
-              typingEl.row.classList.add("error");
-              typingEl.bubble.textContent = replyText;
-            }
-          }
+          replyText = (latestText || "").trim() || ("Xəta: " + err.message);
         }
       } finally {
         if (!replyText) replyText = "(boş cavab)";
@@ -3229,6 +3445,15 @@
 
       if (isListening && recognition) {
         try { recognition.stop(); } catch {}
+      }
+
+      if (videoModeOn || (text && !selectedFiles.length && /\bvideo\s*(yarat|çək|hazırla|et)\b/i.test(text))) {
+        message.value = "";
+        message.style.height = "auto";
+        updateSendBtn();
+        const topic = text.replace(/\bvideo\s*(yarat|çək|hazırla|et)\b/i, "").trim() || text;
+        await createVideoInChat(topic);
+        return;
       }
 
       const c = getActiveChat();
