@@ -615,6 +615,128 @@
 
     .hidden { display: none !important; }
 
+    /* ChatGPT-like Fullscreen Voice Orb */
+    .orb-screen {
+      position: fixed; inset: 0; background: #ffffff; color: #18181b;
+      display: none; flex-direction: column; justify-content: space-between;
+      z-index: 220; padding: 14px 16px 18px;
+    }
+    .orb-screen.open { display: flex; animation: fadeIn 0.22s ease; }
+
+    .orb-top {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .orb-icon-btn {
+      width: 44px; height: 44px; border-radius: 999px;
+      background: #f3f4f6; border: none; color: #18181b;
+      font-size: 18px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .orb-icon-btn:hover { background: #e5e7eb; }
+    .orb-top-pills {
+      display: flex; background: #f3f4f6; border-radius: 999px; padding: 4px; gap: 4px;
+    }
+    .orb-pill-btn {
+      height: 36px; padding: 0 12px; border-radius: 999px; border: none;
+      background: transparent; color: #18181b; font-size: 13px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .orb-pill-btn.active { background: #fee2e2; color: #e11d1d; }
+
+    .orb-center {
+      flex: 1; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; gap: 18px; position: relative;
+    }
+    .orb-video {
+      width: min(92vw, 420px); max-height: 220px; border-radius: 16px;
+      object-fit: contain; background: #0b0c10; display: none;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.16);
+    }
+    .orb-video.active { display: block; }
+
+    .sado-orb {
+      width: 215px; height: 215px; border-radius: 50%; position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at 35% 28%, #dbeafe 0%, #60a5fa 45%, #2563eb 85%, #1d4ed8 100%);
+      box-shadow: 0 18px 50px rgba(37, 99, 235, 0.25);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .sado-orb::before {
+      content: ""; position: absolute; inset: -18%;
+      background:
+        radial-gradient(circle at 25% 65%, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0) 45%),
+        radial-gradient(circle at 75% 30%, rgba(147,197,253,0.75) 0%, rgba(37,99,235,0) 55%);
+      animation: orbSwirl 7s ease-in-out infinite alternate;
+    }
+    .sado-orb::after {
+      content: ""; position: absolute; inset: 0;
+      background-image:
+        radial-gradient(rgba(255,255,255,0.95) 1.6px, transparent 1.6px),
+        radial-gradient(rgba(255,255,255,0.75) 1.2px, transparent 1.2px);
+      background-size: 36px 36px, 54px 54px;
+      background-position: 0 0, 18px 24px;
+      animation: orbSnow 8s linear infinite;
+    }
+    @keyframes orbSwirl {
+      0% { transform: rotate(0deg) scale(1); }
+      100% { transform: rotate(28deg) scale(1.08); }
+    }
+    @keyframes orbSnow {
+      0% { transform: translateY(-20px); }
+      100% { transform: translateY(36px); }
+    }
+
+    .sado-orb.listening {
+      transform: scale(1.08);
+      box-shadow: 0 0 0 14px rgba(37, 99, 235, 0.14), 0 18px 55px rgba(37, 99, 235, 0.35);
+    }
+    .sado-orb.thinking {
+      background: radial-gradient(circle at 35% 28%, #fee2e2 0%, #f87171 48%, #dc2626 88%, #991b1b 100%);
+      box-shadow: 0 0 0 12px rgba(225, 29, 29, 0.15), 0 18px 55px rgba(225, 29, 29, 0.35);
+      animation: orbPulse 1.1s ease-in-out infinite;
+    }
+    .sado-orb.speaking {
+      transform: scale(1.13);
+      box-shadow: 0 0 0 18px rgba(37, 99, 235, 0.2), 0 22px 65px rgba(37, 99, 235, 0.45);
+      animation: orbPulse 0.65s ease-in-out infinite;
+    }
+    @keyframes orbPulse {
+      0%, 100% { transform: scale(1.04); }
+      50% { transform: scale(1.15); }
+    }
+
+    .orb-status {
+      font-size: 14px; font-weight: 600; color: #374151;
+    }
+    .orb-caption {
+      max-width: 520px; text-align: center; font-size: 13.5px; color: #6b7280;
+      padding: 0 12px; max-height: 82px; overflow-y: auto;
+    }
+
+    .orb-bottom {
+      display: flex; align-items: center; gap: 10px; max-width: 680px; width: 100%; margin: 0 auto;
+    }
+    .orb-input-wrap {
+      flex: 1; display: flex; align-items: center; gap: 8px;
+      background: #fff; border: 1px solid #e5e7eb; border-radius: 999px;
+      padding: 6px 10px 6px 14px; box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+    }
+    .orb-input-wrap input {
+      flex: 1; border: none; outline: none; font-size: 14.5px; background: transparent; color: #18181b;
+    }
+    .orb-circle-btn {
+      width: 48px; height: 48px; border-radius: 999px; border: 1px solid #e5e7eb;
+      background: #fff; color: #18181b; font-size: 19px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06); flex-shrink: 0;
+    }
+    .orb-circle-btn.muted { background: #f3f4f6; color: #6b7280; }
+    .orb-exit-btn {
+      width: 48px; height: 48px; border-radius: 999px; border: none;
+      background: #111827; color: #fff; font-size: 19px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
     /* Live Voice + Screen Share Modal */
     .live-backdrop {
       position: fixed; inset: 0; background: rgba(10, 10, 14, 0.86);
@@ -748,7 +870,7 @@
     .img-modal {
       position: fixed; inset: 0; background: rgba(0,0,0,0.92);
       display: none; align-items: center; justify-content: center;
-      z-index: 200; padding: 12px;
+      z-index: 260; padding: 12px;
     }
     .img-modal.open { display: flex; animation: fadeIn 0.2s ease; }
     .img-modal img {
@@ -760,7 +882,7 @@
       transform: translateX(-50%) translateY(16px);
       background: #18181b; color: #fff; padding: 8px 16px; border-radius: 999px;
       font-size: 12.5px; font-weight: 600; opacity: 0; pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.22s ease; z-index: 300;
+      transition: opacity 0.22s ease, transform 0.22s ease; z-index: 320;
       box-shadow: 0 6px 20px rgba(0,0,0,0.25); white-space: nowrap;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -838,7 +960,7 @@
 
             <div id="chips" style="display:flex; gap:5px; flex-wrap:wrap;"></div>
 
-            <button type="button" class="talk-btn" id="talkBtn" title="AI ilə canlı danış">🎙️ Danış</button>
+            <button type="button" class="talk-btn" id="talkBtn" title="Sado AI ilə canlı danış">🎙️ Danış</button>
 
             <button type="button" class="send-btn" id="sendBtn" disabled>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -849,6 +971,38 @@
         </div>
       </div>
     </main>
+  </div>
+
+  <!-- ChatGPT-like Fullscreen Voice Orb -->
+  <div class="orb-screen" id="orbScreen">
+    <div class="orb-top">
+      <button type="button" class="orb-icon-btn" id="orbMenuBtn" title="Söhbətlər">☰</button>
+      <div class="orb-top-pills">
+        <button type="button" class="orb-pill-btn" id="orbScreenBtn" title="Ekranı paylaş">🖥️ Ekran</button>
+        <button type="button" class="orb-pill-btn" id="orbSnapBtn" title="Ekranı AI-yə soruş">📸 Soruş</button>
+      </div>
+    </div>
+
+    <div class="orb-center">
+      <video class="orb-video" id="orbVideo" autoplay playsinline muted></video>
+      <div class="sado-orb" id="sadoOrb"></div>
+      <div class="orb-status" id="orbStatus">Dinləyir...</div>
+      <div class="orb-caption" id="orbCaption">Sado AI ilə danışmaq üçün sözünü de.</div>
+    </div>
+
+    <div class="orb-bottom">
+      <div class="orb-input-wrap">
+        <button type="button" class="plus-btn" id="orbPlusBtn" title="Şəkil/Fayl əlavə et">+</button>
+        <input type="text" id="orbInput" placeholder="Sado AI ilə danış..." autocomplete="off" />
+        <button type="button" class="send-btn" id="orbSendBtn" title="Göndər">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M5 12h14M13 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+      <button type="button" class="orb-circle-btn" id="orbMuteBtn" title="Mikrofonu aç/bağla">🎤</button>
+      <button type="button" class="orb-exit-btn" id="orbCloseBtn" title="Danışıqdan çıx">✕</button>
+    </div>
   </div>
 
   <!-- Live Voice + Screen Share Modal -->
@@ -933,6 +1087,20 @@
     const imgModalSrc = $("imgModalSrc");
     const toastEl = $("toast");
     const composerInner = $("composerInner");
+
+    const orbScreen = $("orbScreen");
+    const orbMenuBtn = $("orbMenuBtn");
+    const orbScreenBtn = $("orbScreenBtn");
+    const orbSnapBtn = $("orbSnapBtn");
+    const orbVideo = $("orbVideo");
+    const sadoOrb = $("sadoOrb");
+    const orbStatus = $("orbStatus");
+    const orbCaption = $("orbCaption");
+    const orbPlusBtn = $("orbPlusBtn");
+    const orbInput = $("orbInput");
+    const orbSendBtn = $("orbSendBtn");
+    const orbMuteBtn = $("orbMuteBtn");
+    const orbCloseBtn = $("orbCloseBtn");
 
     const liveModal = $("liveModal");
     const liveCloseBtn = $("liveCloseBtn");
@@ -1069,6 +1237,12 @@
       toastEl._t = setTimeout(() => toastEl.classList.remove("show"), 1800);
     }
 
+    function setOrbState(state, statusText) {
+      sadoOrb.classList.remove("listening", "thinking", "speaking");
+      if (state) sadoOrb.classList.add(state);
+      if (statusText) orbStatus.textContent = statusText;
+    }
+
     function setBusy(busy) {
       isBusy = busy;
       message.disabled = false;
@@ -1092,11 +1266,16 @@
         sendBtn.classList.add("stop");
         sendBtn.innerHTML = STOP_SVG;
         attachMenu.classList.remove("open");
+        if (liveTalkMode) setOrbState("thinking", "Düşünür...");
       } else {
         message.placeholder = "Sado AI-yə mesaj yaz...";
         sendBtn.classList.remove("stop");
         sendBtn.innerHTML = ARROW_SVG;
         updateSendBtn();
+        if (liveTalkMode) {
+          const speaking = window.speechSynthesis && window.speechSynthesis.speaking;
+          if (!speaking) setOrbState(liveMicActive ? "listening" : "", liveMicActive ? "Dinləyir..." : "Mikrofon söndürülüb");
+        }
       }
     }
 
@@ -1573,18 +1752,27 @@
       utter.rate = 1.0;
       utter.pitch = 1.0;
 
-      utter.onstart = () => soundBtn.classList.add("active");
+      utter.onstart = () => {
+        soundBtn.classList.add("active");
+        if (liveTalkMode) setOrbState("speaking", "Sado AI danışır...");
+      };
       utter.onend = () => {
         if (!autoSpeak) soundBtn.classList.remove("active");
         if ((liveModeOpen || liveTalkMode) && liveMicActive && !isListening && !isBusy && recognition) {
+          setOrbState("listening", "Dinləyir...");
           setTimeout(() => {
             if ((liveModeOpen || liveTalkMode) && liveMicActive && !isListening && !isBusy) {
               try { recognition.start(); } catch {}
             }
-          }, 400);
+          }, 350);
+        } else if (liveTalkMode) {
+          setOrbState("", "Hazırdır");
         }
       };
-      utter.onerror = () => soundBtn.classList.remove("active");
+      utter.onerror = () => {
+        soundBtn.classList.remove("active");
+        if (liveTalkMode) setOrbState("", "Hazırdır");
+      };
 
       window.speechSynthesis.speak(utter);
     }
@@ -1628,18 +1816,27 @@
       liveMicBtn.classList.toggle("on", active);
       liveMicBtn.textContent = active ? "⏹ Dayan" : "🎤 Danış";
       liveStatusPill.textContent = active ? "DANIŞIR" : (screenStream ? "EKRAN CANLI" : "HAZIR");
+      orbScreen.classList.toggle("open", active);
+      orbMuteBtn.classList.toggle("muted", !liveMicActive);
+      orbMuteBtn.textContent = liveMicActive ? "🎤" : "🔇";
     }
 
     function startVoiceConversation() {
-      if (!recognition) {
-        showToast("Bu brauzer səs tanımanı dəstəkləmir");
-        return;
-      }
       stopSpeaking();
       autoSpeak = true;
       soundBtn.classList.add("active");
       liveMicActive = true;
       setTalkUi(true);
+      if (screenStream) {
+        orbVideo.srcObject = screenStream;
+        orbVideo.classList.add("active");
+        orbScreenBtn.classList.add("active");
+      }
+      setOrbState("listening", "Dinləyir...");
+      if (!recognition) {
+        showToast("Bu brauzer səs tanımanı dəstəkləmir; mətnlə yaza bilərsən");
+        return;
+      }
       try { recognition.start(); } catch {}
     }
 
@@ -1647,6 +1844,7 @@
       liveMicActive = false;
       clearTimeout(liveAutoSendTimer);
       setTalkUi(false);
+      setOrbState("", "Hazırdır");
       if (isListening && recognition) {
         try { recognition.stop(); } catch {}
       }
@@ -1659,6 +1857,73 @@
       } else {
         startVoiceConversation();
       }
+    });
+
+    orbCloseBtn.addEventListener("click", stopVoiceConversation);
+
+    orbMenuBtn.addEventListener("click", () => {
+      stopVoiceConversation();
+      openSidebar();
+    });
+
+    orbMuteBtn.addEventListener("click", () => {
+      if (liveMicActive) {
+        liveMicActive = false;
+        clearTimeout(liveAutoSendTimer);
+        if (isListening && recognition) {
+          try { recognition.stop(); } catch {}
+        }
+        orbMuteBtn.classList.add("muted");
+        orbMuteBtn.textContent = "🔇";
+        setOrbState("", "Mikrofon söndürülüb");
+      } else {
+        liveMicActive = true;
+        orbMuteBtn.classList.remove("muted");
+        orbMuteBtn.textContent = "🎤";
+        setOrbState("listening", "Dinləyir...");
+        if (recognition) {
+          try { recognition.start(); } catch {}
+        }
+      }
+    });
+
+    orbPlusBtn.addEventListener("click", () => {
+      imageInput.click();
+    });
+
+    orbSendBtn.addEventListener("click", async () => {
+      const txt = orbInput.value.trim();
+      if (!txt && !screenStream) return;
+      orbInput.value = "";
+      await sendLiveTurn(txt || "Ekranımda nə var? Qısa izah et.");
+    });
+
+    orbInput.addEventListener("keydown", async (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        orbSendBtn.click();
+      }
+    });
+
+    orbScreenBtn.addEventListener("click", async () => {
+      await toggleScreenShare();
+      if (screenStream) {
+        orbVideo.srcObject = screenStream;
+        orbVideo.classList.add("active");
+        orbScreenBtn.classList.add("active");
+      } else {
+        orbVideo.srcObject = null;
+        orbVideo.classList.remove("active");
+        orbScreenBtn.classList.remove("active");
+      }
+    });
+
+    orbSnapBtn.addEventListener("click", async () => {
+      if (!screenStream) {
+        showToast("Əvvəl ekranı paylaş");
+        return;
+      }
+      await sendLiveTurn(orbInput.value.trim() || "Ekranımda nə görürsən? Qısa izah et.");
     });
 
     function initMic() {
@@ -1682,6 +1947,7 @@
         liveMicBtn.classList.add("on");
         liveMicBtn.textContent = "⏹ Dayan";
         liveStatusPill.textContent = "DANIŞIR";
+        if (liveTalkMode) setOrbState("listening", "Dinləyir...");
         baseText = message.value ? message.value + " " : "";
         showToast("Danışın... 🎤");
       };
@@ -1696,6 +1962,9 @@
         message.dispatchEvent(new Event("input"));
         if (liveModeOpen) {
           liveTranscriptText.textContent = transcript || fullSpoken;
+        }
+        if (liveTalkMode) {
+          orbCaption.textContent = transcript || fullSpoken;
         }
         if ((liveModeOpen || liveTalkMode) && liveAutoSend.checked && e.results[e.results.length - 1].isFinal) {
           clearTimeout(liveAutoSendTimer);
@@ -1760,6 +2029,9 @@
         screenStream = null;
         liveVideo.srcObject = null;
         liveVideo.classList.remove("active");
+        orbVideo.srcObject = null;
+        orbVideo.classList.remove("active");
+        orbScreenBtn.classList.remove("active");
         livePlaceholder.style.display = "block";
         liveShareBtn.textContent = "🖥️ Ekranı paylaş";
         liveShareBtn.classList.remove("on");
@@ -1780,6 +2052,9 @@
         });
         liveVideo.srcObject = screenStream;
         liveVideo.classList.add("active");
+        orbVideo.srcObject = screenStream;
+        orbVideo.classList.add("active");
+        orbScreenBtn.classList.add("active");
         livePlaceholder.style.display = "none";
         liveShareBtn.textContent = "⏹ Ekranı dayandır";
         liveShareBtn.classList.add("on");
@@ -1835,12 +2110,15 @@
       const prevAutoSpeak = autoSpeak;
       if (liveAutoVoice.checked || liveTalkMode) autoSpeak = true;
       liveStatusPill.textContent = "DÜŞÜNÜR";
+      if (liveTalkMode) setOrbState("thinking", "Düşünür...");
       await requestAssistantReply(c, displayText, filesToSend, userMsgIndex);
       if (!liveTalkMode) autoSpeak = prevAutoSpeak;
 
       const lastBot = [...c.messages].reverse().find(m => m.role === "assistant");
       if (lastBot && lastBot.content) {
-        liveTranscriptText.textContent = cleanTextForSpeech(lastBot.content).slice(0, 240);
+        const clean = cleanTextForSpeech(lastBot.content);
+        liveTranscriptText.textContent = clean.slice(0, 240);
+        if (liveTalkMode) orbCaption.textContent = clean.slice(0, 260);
       }
       liveStatusPill.textContent = liveTalkMode ? "DANIŞIR" : (screenStream ? "EKRAN CANLI" : "HAZIR");
     }
