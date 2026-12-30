@@ -178,6 +178,17 @@
     .topbar .top-new:active { transform: scale(0.95); }
     .topbar .top-new:disabled { opacity: 0.5; cursor: not-allowed; }
 
+    .topbar .live-top {
+      background: var(--bg-soft); border: 1px solid var(--border);
+      border-radius: 8px; height: 28px; padding: 0 8px; font-size: 11.5px;
+      font-weight: 600; cursor: pointer; color: var(--text);
+      display: inline-flex; align-items: center; gap: 4px; transition: all 0.15s;
+    }
+    .topbar .live-top:hover { border-color: var(--accent); color: var(--accent); }
+    .topbar .live-top.active {
+      background: var(--accent-soft); border-color: var(--accent); color: var(--accent);
+    }
+
     .topbar .sound-top {
       background: var(--bg-soft); border: 1px solid var(--border);
       border-radius: 8px; width: 28px; height: 28px; font-size: 15px;
@@ -283,52 +294,28 @@
     .bubble hr { border: none; border-top: 1px solid var(--border); margin: 8px 0; }
     .bubble strong { font-weight: 700; color: #111; }
 
-    /* AI yaradılan şəkil kartı */
     .gen-image-card {
-      margin: 8px 0;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid #f3c4c4;
-      background: #fff;
-      box-shadow: 0 4px 16px rgba(225,29,29,0.10);
-      max-width: 340px;
+      margin: 8px 0; border-radius: 14px; overflow: hidden;
+      border: 1px solid #f3c4c4; background: #fff;
+      box-shadow: 0 4px 16px rgba(225,29,29,0.10); max-width: 340px;
     }
     .gen-image-head {
-      padding: 6px 10px;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-soft);
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      padding: 6px 10px; font-size: 11.5px; font-weight: 700;
+      color: var(--accent); background: var(--accent-soft);
+      display: flex; align-items: center; gap: 6px;
     }
     .gen-image-img {
-      display: block;
-      width: 100%;
-      height: auto;
-      max-height: 340px;
-      object-fit: cover;
-      cursor: pointer;
-      background: #f3f4f6;
+      display: block; width: 100%; height: auto; max-height: 340px;
+      object-fit: cover; cursor: pointer; background: #f3f4f6;
       transition: transform 0.2s ease;
     }
     .gen-image-img:hover { transform: scale(1.015); }
     .gen-image-actions {
-      padding: 8px;
-      display: flex;
-      justify-content: flex-end;
-      background: #fff;
+      padding: 8px; display: flex; justify-content: flex-end; background: #fff;
     }
     .gen-dl-btn {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 6px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
+      background: var(--accent); color: #fff; border: none; border-radius: 8px;
+      padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
       transition: transform 0.1s, background 0.15s;
     }
     .gen-dl-btn:hover { background: #ff2a2a; }
@@ -338,8 +325,7 @@
       display: flex; align-items: center; gap: 10px;
       background: #fff; border: 1px solid #f3c4c4; border-left: 4px solid var(--accent);
       border-radius: 12px; padding: 8px 10px; margin: 6px 0 8px;
-      box-shadow: 0 2px 10px rgba(225,29,29,0.08);
-      max-width: 100%;
+      box-shadow: 0 2px 10px rgba(225,29,29,0.08); max-width: 100%;
     }
     .artifact-icon {
       width: 36px; height: 36px; border-radius: 10px;
@@ -426,7 +412,6 @@
     }
 
     .msg-text { white-space: pre-wrap; }
-
     .msg-files { margin-top: 5px; font-size: 11px; opacity: 0.85; }
 
     .msg-actions {
@@ -619,8 +604,7 @@
     .send-btn:disabled { opacity: 0.4; cursor: not-allowed; }
     .send-btn svg { width: 16px; height: 16px; }
     .send-btn.stop {
-      background: #18181b;
-      border-radius: 6px;
+      background: #18181b; border-radius: 6px;
       animation: stopPulse 1.2s infinite ease-in-out;
     }
     @keyframes stopPulse {
@@ -629,6 +613,61 @@
     }
 
     .hidden { display: none !important; }
+
+    /* Live Voice + Screen Share Modal */
+    .live-backdrop {
+      position: fixed; inset: 0; background: rgba(10, 10, 14, 0.86);
+      display: none; align-items: center; justify-content: center;
+      z-index: 180; padding: 14px; backdrop-filter: blur(8px);
+    }
+    .live-backdrop.open { display: flex; animation: fadeIn 0.2s ease; }
+    .live-modal {
+      width: 100%; max-width: 520px; background: #14151a; color: #fff;
+      border: 1px solid #2b2d38; border-radius: 18px; overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.55); display: flex; flex-direction: column;
+    }
+    .live-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px; border-bottom: 1px solid #262833;
+    }
+    .live-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .live-pill {
+      font-size: 10px; padding: 2px 8px; border-radius: 999px;
+      background: rgba(225,29,29,0.22); color: #ff6b6b; font-weight: 700;
+    }
+    .live-close {
+      background: #232530; color: #fff; border: none; border-radius: 8px;
+      width: 30px; height: 30px; cursor: pointer; font-size: 15px;
+    }
+    .live-stage {
+      position: relative; background: #0b0c10; min-height: 210px; max-height: 290px;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .live-stage video { width: 100%; max-height: 290px; object-fit: contain; display: none; }
+    .live-stage video.active { display: block; }
+    .live-placeholder {
+      text-align: center; padding: 24px; color: #9ca3af; font-size: 13px;
+    }
+    .live-transcript {
+      padding: 10px 16px; background: #1b1d26; border-top: 1px solid #262833;
+      font-size: 13px; color: #e5e7eb; min-height: 54px; max-height: 110px; overflow-y: auto;
+    }
+    .live-transcript small { color: #9ca3af; display: block; margin-bottom: 3px; font-size: 11px; }
+    .live-controls {
+      padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    }
+    .live-btn {
+      background: #232530; color: #fff; border: 1px solid #353848; border-radius: 10px;
+      padding: 8px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    .live-btn:hover { border-color: var(--accent); }
+    .live-btn.primary { background: var(--accent); border-color: var(--accent); }
+    .live-btn.on { background: rgba(225,29,29,0.22); border-color: var(--accent); color: #ff8a8a; }
+    .live-toggles {
+      padding: 0 16px 14px; display: flex; flex-wrap: wrap; gap: 12px;
+      font-size: 12px; color: #cbd5e1;
+    }
+    .live-toggles label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
 
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(0,0,0,0.55);
@@ -757,7 +796,7 @@
 
       <div class="sidebar-list" id="sidebarList"></div>
       <div class="user-box" id="userBox"></div>
-      <div class="sidebar-footer">🧠 Düşün • 🌐 Axtarış • 🎨 Şəkil • 📎 Fayl</div>
+      <div class="sidebar-footer">🧠 Düşün • 🌐 Axtarış • 🎨 Şəkil • 📺 Canlı • 📎 Fayl</div>
     </aside>
 
     <main class="main">
@@ -765,6 +804,7 @@
         <button class="menu-btn" id="menuBtn" title="Menyu">☰</button>
         <h1>Sado AI <span class="badge">v10</span></h1>
         <button class="top-new" id="topNewBtn" title="Yeni söhbət">+ Yeni</button>
+        <button class="live-top" id="liveBtn" title="Canlı səs və ekran paylaşımı">📺 Canlı</button>
         <button class="sound-top" id="soundBtn" title="Səsli oxu / danış">🔊</button>
         <button class="close-top" id="closeTopBtn" title="Bağla">✕</button>
       </div>
@@ -810,6 +850,37 @@
     </main>
   </div>
 
+  <!-- Live Voice + Screen Share Modal -->
+  <div class="live-backdrop" id="liveModal">
+    <div class="live-modal">
+      <div class="live-head">
+        <div class="live-title">📺 Sado AI Canlı <span class="live-pill" id="liveStatusPill">HAZIR</span></div>
+        <button type="button" class="live-close" id="liveCloseBtn">✕</button>
+      </div>
+      <div class="live-stage">
+        <video id="liveVideo" autoplay playsinline muted></video>
+        <div class="live-placeholder" id="livePlaceholder">
+          Ekran paylaşımı aktiv deyil.<br />
+          "Ekranı paylaş" bas və AI ilə canlı danış.
+        </div>
+      </div>
+      <div class="live-transcript" id="liveTranscript">
+        <small>Canlı transkript</small>
+        <span id="liveTranscriptText">Mikrofonu aç və ya kadr göndər.</span>
+      </div>
+      <div class="live-controls">
+        <button type="button" class="live-btn primary" id="liveShareBtn">🖥️ Ekranı paylaş</button>
+        <button type="button" class="live-btn" id="liveMicBtn">🎤 Danış</button>
+        <button type="button" class="live-btn" id="liveSnapBtn">📸 Ekranı AI-yə soruş</button>
+      </div>
+      <div class="live-toggles">
+        <label><input type="checkbox" id="liveAutoSend" checked /> Danışanda avtomatik göndər</label>
+        <label><input type="checkbox" id="liveAutoVoice" checked /> AI səsli cavab versin</label>
+        <label><input type="checkbox" id="liveAttachFrame" checked /> Sualda ekran kadrı olsun</label>
+      </div>
+    </div>
+  </div>
+
   <div class="modal-backdrop" id="googleModal">
     <div class="google-modal" id="googleModalBox"></div>
   </div>
@@ -841,6 +912,7 @@
     const imageGenBtn = $("imageGenBtn");
     const sendBtn = $("sendBtn");
     const micBtn = $("micBtn");
+    const liveBtn = $("liveBtn");
     const soundBtn = $("soundBtn");
     const chips = $("chips");
     const sidebar = $("sidebar");
@@ -861,6 +933,19 @@
     const toastEl = $("toast");
     const composerInner = $("composerInner");
 
+    const liveModal = $("liveModal");
+    const liveCloseBtn = $("liveCloseBtn");
+    const liveShareBtn = $("liveShareBtn");
+    const liveMicBtn = $("liveMicBtn");
+    const liveSnapBtn = $("liveSnapBtn");
+    const liveVideo = $("liveVideo");
+    const livePlaceholder = $("livePlaceholder");
+    const liveStatusPill = $("liveStatusPill");
+    const liveTranscriptText = $("liveTranscriptText");
+    const liveAutoSend = $("liveAutoSend");
+    const liveAutoVoice = $("liveAutoVoice");
+    const liveAttachFrame = $("liveAttachFrame");
+
     const ARROW_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>`;
     const STOP_SVG = `<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>`;
 
@@ -880,6 +965,11 @@
     let isListening = false;
     let recognition = null;
     let googleClientId = "";
+
+    let screenStream = null;
+    let liveModeOpen = false;
+    let liveMicActive = false;
+    let liveAutoSendTimer = null;
 
     const CHATS_KEY = "sado_ai_chats_v10";
     const ACTIVE_KEY = "sado_ai_active_v10";
@@ -1218,13 +1308,8 @@
         }
         container.innerHTML = "";
         window.google.accounts.id.renderButton(container, {
-          type: "standard",
-          theme: "outline",
-          size: "large",
-          text: "signin_with",
-          shape: "rectangular",
-          logo_alignment: "left",
-          width: 225
+          type: "standard", theme: "outline", size: "large",
+          text: "signin_with", shape: "rectangular", logo_alignment: "left", width: 225
         });
         return true;
       }
@@ -1531,6 +1616,7 @@
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) {
         micBtn.onclick = () => showToast("Bu brauzer səs tanımanı dəstəkləmir");
+        liveMicBtn.onclick = () => showToast("Bu brauzer səs tanımanı dəstəkləmir");
         return;
       }
 
@@ -1545,6 +1631,9 @@
         isListening = true;
         micBtn.classList.add("recording");
         micBtn.textContent = "⏹";
+        liveMicBtn.classList.add("on");
+        liveMicBtn.textContent = "⏹ Dayan";
+        liveStatusPill.textContent = "DANIŞIR";
         baseText = message.value ? message.value + " " : "";
         showToast("Danışın... 🎤");
       };
@@ -1554,8 +1643,20 @@
         for (let i = e.resultIndex; i < e.results.length; i++) {
           transcript += e.results[i][0].transcript;
         }
-        message.value = (baseText + transcript).trim();
+        const fullSpoken = (baseText + transcript).trim();
+        message.value = fullSpoken;
         message.dispatchEvent(new Event("input"));
+        if (liveModeOpen) {
+          liveTranscriptText.textContent = transcript || fullSpoken;
+        }
+        if (liveModeOpen && liveAutoSend.checked && e.results[e.results.length - 1].isFinal) {
+          clearTimeout(liveAutoSendTimer);
+          liveAutoSendTimer = setTimeout(() => {
+            if (!isBusy && message.value.trim()) {
+              sendLiveTurn(message.value.trim());
+            }
+          }, 450);
+        }
       };
 
       recognition.onerror = (e) => {
@@ -1572,6 +1673,18 @@
         isListening = false;
         micBtn.classList.remove("recording");
         micBtn.textContent = "🎤";
+        liveMicBtn.classList.remove("on");
+        liveMicBtn.textContent = "🎤 Danış";
+        if (liveModeOpen && !liveMicActive) {
+          liveStatusPill.textContent = screenStream ? "EKRAN CANLI" : "HAZIR";
+        }
+        if (liveModeOpen && liveMicActive && !isBusy) {
+          setTimeout(() => {
+            if (liveModeOpen && liveMicActive && !isListening && !isBusy) {
+              try { recognition.start(); } catch {}
+            }
+          }, 700);
+        }
       };
 
       micBtn.onclick = () => {
@@ -1583,6 +1696,154 @@
         }
       };
     }
+
+    /* ---------- Live Voice + Screen Share ---------- */
+    async function captureScreenFrame() {
+      if (!screenStream || !liveVideo.videoWidth || !liveVideo.videoHeight) return null;
+      const canvas = document.createElement("canvas");
+      const maxW = 1280;
+      const scale = Math.min(1, maxW / liveVideo.videoWidth);
+      canvas.width = Math.round(liveVideo.videoWidth * scale);
+      canvas.height = Math.round(liveVideo.videoHeight * scale);
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(liveVideo, 0, 0, canvas.width, canvas.height);
+      const dataUrl = canvas.toDataURL("image/jpeg", 0.78);
+      const file = await dataUrlToFile(dataUrl, "ekran_kadri.jpg");
+      return { file, dataUrl };
+    }
+
+    async function toggleScreenShare() {
+      if (screenStream) {
+        screenStream.getTracks().forEach(t => t.stop());
+        screenStream = null;
+        liveVideo.srcObject = null;
+        liveVideo.classList.remove("active");
+        livePlaceholder.style.display = "block";
+        liveShareBtn.textContent = "🖥️ Ekranı paylaş";
+        liveShareBtn.classList.remove("on");
+        liveStatusPill.textContent = "HAZIR";
+        showToast("Ekran paylaşımı dayandırıldı");
+        return;
+      }
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+        showToast("Bu cihaz/brauzer ekran paylaşımını dəstəkləmir");
+        return;
+      }
+
+      try {
+        screenStream = await navigator.mediaDevices.getDisplayMedia({
+          video: { frameRate: 15 },
+          audio: false
+        });
+        liveVideo.srcObject = screenStream;
+        liveVideo.classList.add("active");
+        livePlaceholder.style.display = "none";
+        liveShareBtn.textContent = "⏹ Ekranı dayandır";
+        liveShareBtn.classList.add("on");
+        liveStatusPill.textContent = "EKRAN CANLI";
+        showToast("Ekran paylaşımı başladı ✓");
+
+        const track = screenStream.getVideoTracks()[0];
+        if (track) {
+          track.onended = () => {
+            if (screenStream) toggleScreenShare();
+          };
+        }
+      } catch (err) {
+        showToast("Ekran paylaşımı ləğv edildi və ya bloklandı");
+      }
+    }
+
+    async function sendLiveTurn(spokenText) {
+      if (isBusy) return;
+      const cleanQ = (spokenText || "").trim();
+      if (!cleanQ && !screenStream) return;
+
+      let frame = null;
+      if (screenStream && liveAttachFrame.checked) {
+        frame = await captureScreenFrame();
+      }
+
+      const c = getActiveChat();
+      const filesToSend = frame ? [frame.file] : [];
+      const fileNames = frame ? [frame.file.name] : [];
+      const imagesPreview = frame ? [frame.dataUrl] : [];
+      const displayText = cleanQ || "Ekranımda nə görürsən? Qısa və aydın izah et.";
+
+      if (c.messages.length === 0) {
+        c.title = displayText.slice(0, 26) + (displayText.length > 26 ? "..." : "");
+      }
+
+      c.messages.push({
+        role: "user",
+        content: displayText,
+        files: fileNames,
+        images: imagesPreview
+      });
+      const userMsgIndex = c.messages.length - 1;
+      saveChats(chats);
+      renderSidebar();
+      renderActiveChat();
+
+      message.value = "";
+      message.style.height = "auto";
+      updateSendBtn();
+
+      const prevAutoSpeak = autoSpeak;
+      if (liveAutoVoice.checked) autoSpeak = true;
+      liveStatusPill.textContent = "DÜŞÜNÜR";
+      await requestAssistantReply(c, displayText, filesToSend, userMsgIndex);
+      autoSpeak = prevAutoSpeak;
+
+      const lastBot = [...c.messages].reverse().find(m => m.role === "assistant");
+      if (lastBot && lastBot.content) {
+        liveTranscriptText.textContent = cleanTextForSpeech(lastBot.content).slice(0, 240);
+      }
+      liveStatusPill.textContent = screenStream ? "EKRAN CANLI" : "HAZIR";
+    }
+
+    liveBtn.addEventListener("click", () => {
+      liveModeOpen = true;
+      liveModal.classList.add("open");
+      liveBtn.classList.add("active");
+    });
+
+    liveCloseBtn.addEventListener("click", () => {
+      liveModeOpen = false;
+      liveMicActive = false;
+      clearTimeout(liveAutoSendTimer);
+      if (isListening && recognition) {
+        try { recognition.stop(); } catch {}
+      }
+      liveModal.classList.remove("open");
+      liveBtn.classList.toggle("active", Boolean(screenStream));
+    });
+
+    liveShareBtn.addEventListener("click", toggleScreenShare);
+
+    liveMicBtn.addEventListener("click", () => {
+      if (!recognition) {
+        showToast("Bu brauzer səs tanımanı dəstəkləmir");
+        return;
+      }
+      if (liveMicActive || isListening) {
+        liveMicActive = false;
+        clearTimeout(liveAutoSendTimer);
+        try { recognition.stop(); } catch {}
+      } else {
+        liveMicActive = true;
+        try { recognition.start(); } catch {}
+      }
+    });
+
+    liveSnapBtn.addEventListener("click", async () => {
+      if (!screenStream) {
+        showToast("Əvvəl ekranı paylaş");
+        return;
+      }
+      await sendLiveTurn(message.value.trim() || "Ekranımda nə var? Qısa izah et.");
+    });
 
     /* ---------- Markdown / Math / Images / Artifacts ---------- */
     function escapeHtml(str) {
@@ -1851,11 +2112,7 @@
       const blob = new Blob([art.code], { type: art.mime || "text/plain;charset=utf-8" });
       const file = new File([blob], art.name || "sado_fayl.txt", { type: art.mime || "text/plain" });
       selectedFiles.push({
-        file,
-        name: file.name,
-        type: file.type,
-        isImage: false,
-        previewUrl: ""
+        file, name: file.name, type: file.type, isImage: false, previewUrl: ""
       });
       renderChips();
       updateSendBtn();
@@ -1872,7 +2129,7 @@
         empty.className = "empty";
         empty.innerHTML = `
           <h2>Salam, mən Sado AI</h2>
-          <p>Sual ver, şəkil/albom, fayl/kod yüklə, 🎨 şəkil yarat, 🧠 Düşün rejimini yoxla.</p>
+          <p>Sual ver, şəkil/albom, fayl/kod yüklə, 🎨 şəkil yarat, 📺 canlı danış və ekran paylaş.</p>
           <div class="suggestions">
             <div class="suggestion">Bu gün hava necədir?</div>
             <div class="suggestion">Şəkildəki mətni tərcümə et</div>
@@ -1973,11 +2230,7 @@
         try {
           const file = await dataUrlToFile(imagesList[i], "sekil_" + (i + 1) + ".jpg");
           selectedFiles.push({
-            file,
-            name: file.name,
-            type: "image/jpeg",
-            isImage: true,
-            previewUrl: imagesList[i]
+            file, name: file.name, type: "image/jpeg", isImage: true, previewUrl: imagesList[i]
           });
         } catch {}
       }
@@ -2236,11 +2489,7 @@
           try { previewUrl = await makePreview(f, 900, 0.86); } catch {}
         }
         selectedFiles.push({
-          file: f,
-          name: f.name,
-          type: f.type || "",
-          isImage: isImg,
-          previewUrl
+          file: f, name: f.name, type: f.type || "", isImage: isImg, previewUrl
         });
       }
       renderChips();
@@ -2387,6 +2636,7 @@
       formData.append("message", displayText);
       formData.append("search", searchOn);
       formData.append("think", thinkOn);
+      formData.append("image_mode", imageModeOn);
       formData.append("history", JSON.stringify(historyArr));
       filesToSend.forEach((f) => formData.append("files", f));
       formData.append("stream", "true");
@@ -2476,6 +2726,7 @@
             fd2.append("message", displayText);
             fd2.append("search", searchOn);
             fd2.append("think", thinkOn);
+            fd2.append("image_mode", imageModeOn);
             fd2.append("history", JSON.stringify(historyArr));
             filesToSend.forEach((f) => fd2.append("files", f));
 
