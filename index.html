@@ -553,7 +553,6 @@
     .plus-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); transform: rotate(90deg); }
     .plus-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    /* Middle Red Mini Orb Button */
     .mini-red-orb {
       width: 32px; height: 32px; border-radius: 50%;
       border: 2px solid rgba(255,255,255,0.9);
@@ -657,7 +656,7 @@
 
     .hidden { display: none !important; }
 
-    /* ChatGPT-like Fullscreen Voice Orb with Red -> Blue Morph */
+    /* ChatGPT-like Fullscreen Voice Orb */
     .orb-screen {
       position: fixed; inset: 0; background: #ffffff; color: #18181b;
       display: none; flex-direction: column; justify-content: space-between;
@@ -760,33 +759,45 @@
       padding: 0 12px; max-height: 82px; overflow-y: auto;
     }
 
+    /* Bottom bar matching screenshot: [+ Ask Sado AI] [mic-off] [X] */
     .orb-bottom {
       display: flex; align-items: center; gap: 10px; max-width: 680px; width: 100%; margin: 0 auto;
     }
-    .orb-mic-left {
-      width: 48px; height: 48px; border-radius: 999px; border: 1px solid #e5e7eb;
-      background: #fff; color: #18181b; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.06); flex-shrink: 0;
-      transition: all 0.18s ease;
-    }
-    .orb-mic-left.active {
-      background: #eff6ff; border-color: #2563eb; color: #2563eb;
-    }
-    .orb-mic-left.muted {
-      background: #f3f4f6; color: #9ca3af;
-    }
     .orb-input-wrap {
-      flex: 1; display: flex; align-items: center; gap: 8px;
-      background: #fff; border: 1px solid #e5e7eb; border-radius: 999px;
-      padding: 6px 10px 6px 14px; box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+      flex: 1; display: flex; align-items: center; gap: 10px; height: 52px;
+      background: #ffffff; border: 1px solid #e5e7eb; border-radius: 999px;
+      padding: 6px 10px 6px 12px; box-shadow: 0 4px 18px rgba(0,0,0,0.06);
     }
+    .orb-plus-circle {
+      width: 34px; height: 34px; border-radius: 999px; border: none;
+      background: transparent; color: #18181b; font-size: 24px; line-height: 1;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .orb-plus-circle:hover { background: #f3f4f6; }
     .orb-input-wrap input {
-      flex: 1; border: none; outline: none; font-size: 14.5px; background: transparent; color: #18181b;
+      flex: 1; border: none; outline: none; font-size: 15px; background: transparent; color: #18181b;
+    }
+    .orb-send-mini {
+      width: 34px; height: 34px; border-radius: 999px; border: none;
+      background: #18181b; color: #fff; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .orb-mic-circle {
+      width: 52px; height: 52px; border-radius: 999px; border: none;
+      background: #f3f4f6; color: #18181b; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; transition: all 0.18s ease;
+    }
+    .orb-mic-circle.active {
+      background: #eff6ff; color: #2563eb;
+    }
+    .orb-mic-circle.muted {
+      background: #f3f4f6; color: #18181b;
     }
     .orb-exit-btn {
-      width: 48px; height: 48px; border-radius: 999px; border: none;
-      background: #111827; color: #fff; font-size: 19px; cursor: pointer;
+      width: 52px; height: 52px; border-radius: 999px; border: none;
+      background: #111827; color: #fff; font-size: 20px; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
 
@@ -959,7 +970,7 @@
       <div class="brand">
         <span class="dot"></span>
         Sado AI
-        <small>v11</small>
+        <small>v12</small>
         <button class="close-sidebar" id="closeSidebarBtn" title="Bağla">✕</button>
       </div>
 
@@ -978,7 +989,7 @@
     <main class="main">
       <div class="topbar">
         <button class="menu-btn" id="menuBtn" title="Menyu">☰</button>
-        <h1>Sado AI <span class="badge">v11</span></h1>
+        <h1>Sado AI <span class="badge">v12</span></h1>
         <button class="top-new" id="topNewBtn" title="Yeni söhbət">+ Yeni</button>
         <button class="live-top" id="liveBtn" title="Canlı səs və ekran paylaşımı">📺 Canlı</button>
         <button class="sound-top" id="soundBtn" title="Səsli oxu">🔊</button>
@@ -1052,22 +1063,23 @@
     </div>
 
     <div class="orb-bottom">
-      <button type="button" class="orb-mic-left active" id="orbMuteBtn" title="Mikrofonu aç/bağla">
-        <svg id="orbMicIcon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/>
-          <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
-          <line x1="12" y1="19" x2="12" y2="22"/>
-        </svg>
-      </button>
       <div class="orb-input-wrap">
-        <button type="button" class="plus-btn" id="orbPlusBtn" title="Şəkil/Fayl əlavə et">+</button>
-        <input type="text" id="orbInput" placeholder="Sado AI ilə danış və ya video istə..." autocomplete="off" />
-        <button type="button" class="send-btn" id="orbSendBtn" title="Göndər">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <button type="button" class="orb-plus-circle" id="orbPlusBtn" title="Şəkil/Fayl əlavə et">+</button>
+        <input type="text" id="orbInput" placeholder="Ask Sado AI" autocomplete="off" />
+        <button type="button" class="orb-send-mini" id="orbSendBtn" title="Göndər">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
             <path d="M5 12h14M13 5l7 7-7 7"/>
           </svg>
         </button>
       </div>
+      <button type="button" class="orb-mic-circle muted" id="orbMuteBtn" title="Mikrofonu aç/bağla">
+        <svg id="orbMicIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="2" y1="2" x2="22" y2="22"/>
+          <path d="M9 9v3a3 3 0 0 0 5.12 2.12M15 9.34V6a3 3 0 0 0-5.94-.6"/>
+          <path d="M17 16.95A7 7 0 0 1 5 12v-2m14 0v2a7 7 0 0 1-.11 1.23"/>
+          <line x1="12" y1="19" x2="12" y2="22"/>
+        </svg>
+      </button>
       <button type="button" class="orb-exit-btn" id="orbCloseBtn" title="Danışıqdan çıx">✕</button>
     </div>
   </div>
@@ -1214,11 +1226,11 @@
     let speechQueue = [];
     let speechEpoch = 0;
 
-    const CHATS_KEY = "sado_ai_chats_v11";
-    const ACTIVE_KEY = "sado_ai_active_v11";
-    const USER_KEY = "sado_ai_user_v11";
-    const RECENT_IMG_KEY = "sado_ai_recent_imgs_v11";
-    const G_ACCOUNTS_KEY = "sado_google_accounts_v11";
+    const CHATS_KEY = "sado_ai_chats_v12";
+    const ACTIVE_KEY = "sado_ai_active_v12";
+    const USER_KEY = "sado_ai_user_v12";
+    const RECENT_IMG_KEY = "sado_ai_recent_imgs_v12";
+    const G_ACCOUNTS_KEY = "sado_google_accounts_v12";
 
     const _artifacts = {};
     let _artifactSeq = 1;
@@ -1351,7 +1363,7 @@
         if (liveTalkMode) setOrbState("thinking", "Düşünür...");
       } else {
         message.placeholder = videoModeOn
-          ? "Video mövzusu yaz (məs. kosmosda raket, yağışlı Bakı)..."
+          ? "Video mövzusu yaz (məs. yolda sürən maşın)..."
           : (imageModeOn ? "Şəkil təsviri yaz..." : "Sado AI-yə mesaj yaz...");
         sendBtn.classList.remove("stop");
         sendBtn.innerHTML = ARROW_SVG;
@@ -1439,26 +1451,130 @@
       return new File([blob], filename || "sekil.jpg", { type: blob.type || "image/jpeg" });
     }
 
-    /* ---------- Topic-Aware Video Generator ---------- */
-    function pickVideoPalette(prompt) {
+    /* ---------- Scene-Aware Canvas Video Generator ---------- */
+    function drawRoadScene(ctx, w, h, t, prompt) {
       const p = String(prompt || "").toLowerCase();
-      if (/kosmos|ulduz|planet|raket|space|galaktika/.test(p)) {
-        return ["#06091a", "#1e1b4b", "#38bdf8", "#f472b6"];
+      const isNight = /gecə|night|kosmos|ulduz|fənər/.test(p);
+      const isSunset = /gün|axşam|sunset|qırmızı|narıncı/.test(p);
+
+      const sky = ctx.createLinearGradient(0, 0, 0, h * 0.56);
+      if (isNight) {
+        sky.addColorStop(0, "#050816");
+        sky.addColorStop(1, "#1e293b");
+      } else if (isSunset) {
+        sky.addColorStop(0, "#1e1b4b");
+        sky.addColorStop(0.55, "#be123c");
+        sky.addColorStop(1, "#fb923c");
+      } else {
+        sky.addColorStop(0, "#0284c7");
+        sky.addColorStop(1, "#bae6fd");
       }
-      if (/alov|od|qırmızı|maşın|yarış|fire|red/.test(p)) {
-        return ["#180608", "#7f1d1d", "#ef4444", "#fb923c"];
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, w, h * 0.56);
+
+      // Sun / Moon
+      ctx.beginPath();
+      ctx.arc(w * 0.78, h * 0.2, 26, 0, Math.PI * 2);
+      ctx.fillStyle = isNight ? "#f8fafc" : "#fde047";
+      ctx.fill();
+
+      // Mountains / Horizon
+      ctx.fillStyle = isNight ? "#0f172a" : "#14532d";
+      ctx.beginPath();
+      ctx.moveTo(0, h * 0.56);
+      ctx.lineTo(w * 0.22, h * 0.36);
+      ctx.lineTo(w * 0.45, h * 0.52);
+      ctx.lineTo(w * 0.7, h * 0.33);
+      ctx.lineTo(w, h * 0.56);
+      ctx.closePath();
+      ctx.fill();
+
+      // Ground
+      ctx.fillStyle = isNight ? "#090d16" : "#166534";
+      ctx.fillRect(0, h * 0.56, w, h * 0.44);
+
+      // Perspective Highway
+      const horizonY = h * 0.56;
+      ctx.fillStyle = "#1f2937";
+      ctx.beginPath();
+      ctx.moveTo(w * 0.41, horizonY);
+      ctx.lineTo(w * 0.59, horizonY);
+      ctx.lineTo(w * 0.98, h);
+      ctx.lineTo(w * 0.02, h);
+      ctx.closePath();
+      ctx.fill();
+
+      // Road edges
+      ctx.strokeStyle = "#f8fafc";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(w * 0.41, horizonY);
+      ctx.lineTo(w * 0.02, h);
+      ctx.moveTo(w * 0.59, horizonY);
+      ctx.lineTo(w * 0.98, h);
+      ctx.stroke();
+
+      // Animated center dashed lane lines
+      const offset = (t * 8) % 1;
+      for (let i = 0; i < 7; i++) {
+        const p1 = Math.pow(((i + offset) / 7), 1.7);
+        const p2 = Math.pow(((i + offset + 0.45) / 7), 1.7);
+        const y1 = horizonY + (h - horizonY) * p1;
+        const y2 = horizonY + (h - horizonY) * p2;
+        const lw = Math.max(1.5, 9 * p1);
+        ctx.strokeStyle = "#facc15";
+        ctx.lineWidth = lw;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.5, y1);
+        ctx.lineTo(w * 0.5, y2);
+        ctx.stroke();
       }
-      if (/dəniz|su|okean|yağış|mavi|sea|water/.test(p)) {
-        return ["#041c2c", "#0c4a6e", "#22d3ee", "#93c5fd"];
-      }
-      if (/meşə|təbiət|yaşıl|dağ|nature|forest/.test(p)) {
-        return ["#061a12", "#14532d", "#34d399", "#bef264"];
-      }
-      return ["#0f172a", "#312e81", "#e11d1d", "#60a5fa"];
+
+      // Moving Car in foreground
+      const sway = Math.sin(t * Math.PI * 6) * 4;
+      const carW = 148;
+      const carH = 54;
+      const carX = w * 0.5 - carW / 2 + sway;
+      const carY = h - 98 + Math.sin(t * Math.PI * 10) * 2.5;
+
+      // Shadow
+      ctx.fillStyle = "rgba(0,0,0,0.45)";
+      ctx.beginPath();
+      ctx.ellipse(w * 0.5 + sway, h - 40, 86, 12, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Cabin
+      ctx.fillStyle = /qırmızı|red/.test(p) ? "#dc2626" : "#ef4444";
+      ctx.beginPath();
+      ctx.roundRect(carX + 24, carY - 24, carW - 48, 34, 14);
+      ctx.fill();
+
+      // Windshield
+      ctx.fillStyle = "#93c5fd";
+      ctx.beginPath();
+      ctx.roundRect(carX + 34, carY - 18, carW - 68, 20, 8);
+      ctx.fill();
+
+      // Body
+      ctx.fillStyle = "#b91c1c";
+      ctx.beginPath();
+      ctx.roundRect(carX, carY, carW, carH, 14);
+      ctx.fill();
+
+      // Headlights & Taillights
+      ctx.fillStyle = "#fef08a";
+      ctx.fillRect(carX + 12, carY + 18, 22, 11);
+      ctx.fillRect(carX + carW - 34, carY + 18, 22, 11);
+
+      // Wheels
+      ctx.fillStyle = "#09090b";
+      ctx.beginPath();
+      ctx.arc(carX + 28, carY + carH, 16, 0, Math.PI * 2);
+      ctx.arc(carX + carW - 28, carY + carH, 16, 0, Math.PI * 2);
+      ctx.fill();
     }
 
     async function generateTopicVideo(prompt, onProgress) {
-      // Try backend video API first if available
       try {
         const res = await fetch("/api/video", {
           method: "POST",
@@ -1473,17 +1589,12 @@
         }
       } catch {}
 
-      // Local Canvas + MediaRecorder animated video generator
       const canvas = document.createElement("canvas");
       canvas.width = 640;
       canvas.height = 360;
       const ctx = canvas.getContext("2d");
 
-      const mimeCandidates = [
-        "video/webm;codecs=vp9",
-        "video/webm;codecs=vp8",
-        "video/webm"
-      ];
+      const mimeCandidates = ["video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"];
       const mimeType = mimeCandidates.find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || "";
       if (!canvas.captureStream || !mimeType) {
         throw new Error("Brauzer video yazmanı dəstəkləmir");
@@ -1494,15 +1605,8 @@
       const chunks = [];
       recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
 
-      const [c0, c1, c2, c3] = pickVideoPalette(prompt);
       const words = String(prompt || "Sado AI Video").trim().split(/\s+/).slice(0, 7).join(" ");
-      const particles = Array.from({ length: 42 }, (_, i) => ({
-        x: (i * 97) % canvas.width,
-        y: (i * 61) % canvas.height,
-        r: 1.8 + (i % 4) * 1.3,
-        vx: ((i % 5) - 2) * 0.7,
-        vy: -0.6 - (i % 3) * 0.55
-      }));
+      const isRoadCar = /maşın|yol|avtomobil|sür|yarış|car|road|drive/.test(String(prompt || "").toLowerCase());
 
       const durationMs = 4500;
       const startTime = performance.now();
@@ -1510,8 +1614,7 @@
       const donePromise = new Promise((resolve) => {
         recorder.onstop = () => {
           const blob = new Blob(chunks, { type: mimeType });
-          const url = URL.createObjectURL(blob);
-          resolve({ url, title: words, isLocal: true });
+          resolve({ url: URL.createObjectURL(blob), title: words, isLocal: true });
         };
       });
 
@@ -1523,62 +1626,29 @@
           const t = Math.min(1, elapsed / durationMs);
           if (onProgress) onProgress(Math.round(t * 100));
 
-          const grad = ctx.createLinearGradient(
-            canvas.width * (0.2 + 0.5 * Math.sin(t * Math.PI * 2)),
-            0,
-            canvas.width * (0.8 - 0.5 * Math.cos(t * Math.PI * 2)),
-            canvas.height
-          );
-          grad.addColorStop(0, c0);
-          grad.addColorStop(0.55, c1);
-          grad.addColorStop(1, c0);
-          ctx.fillStyle = grad;
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          if (isRoadCar) {
+            drawRoadScene(ctx, canvas.width, canvas.height, t, prompt);
+          } else {
+            const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            grad.addColorStop(0, "#0f172a");
+            grad.addColorStop(1, "#1d4ed8");
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-          // Animated orb in center
-          const pulse = 1 + 0.14 * Math.sin(t * Math.PI * 5);
-          const orbR = 68 * pulse;
-          const orbX = canvas.width / 2 + Math.sin(t * Math.PI * 2) * 28;
-          const orbY = canvas.height / 2 - 22 + Math.cos(t * Math.PI * 2) * 12;
-
-          const orbGrad = ctx.createRadialGradient(orbX - 18, orbY - 18, 8, orbX, orbY, orbR);
-          orbGrad.addColorStop(0, "#ffffff");
-          orbGrad.addColorStop(0.4, c2);
-          orbGrad.addColorStop(1, c3);
-          ctx.beginPath();
-          ctx.arc(orbX, orbY, orbR, 0, Math.PI * 2);
-          ctx.fillStyle = orbGrad;
-          ctx.fill();
-
-          // Moving particles
-          particles.forEach((pt) => {
-            pt.x = (pt.x + pt.vx + canvas.width) % canvas.width;
-            pt.y = (pt.y + pt.vy + canvas.height) % canvas.height;
+            const cx = canvas.width / 2 + Math.sin(t * Math.PI * 2) * 50;
+            const cy = canvas.height / 2 - 20;
             ctx.beginPath();
-            ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
-            ctx.fillStyle = "rgba(255,255,255,0.68)";
+            ctx.arc(cx, cy, 56, 0, Math.PI * 2);
+            ctx.fillStyle = "#60a5fa";
             ctx.fill();
-          });
+          }
 
-          // Captions & scene progress
-          ctx.fillStyle = "rgba(0,0,0,0.42)";
-          ctx.fillRect(0, canvas.height - 96, canvas.width, 96);
-
-          ctx.fillStyle = "#ffffff";
-          ctx.font = "700 24px -apple-system, BlinkMacSystemFont, sans-serif";
-          ctx.textAlign = "center";
-          ctx.fillText(words, canvas.width / 2, canvas.height - 52);
-
-          ctx.fillStyle = "rgba(255,255,255,0.75)";
-          ctx.font = "500 13px -apple-system, BlinkMacSystemFont, sans-serif";
-          const sceneNum = Math.min(3, Math.floor(t * 3) + 1);
-          ctx.fillText(`Sado AI Video • Səhnə ${sceneNum}/3`, canvas.width / 2, canvas.height - 24);
-
-          // Progress bar
-          ctx.fillStyle = "rgba(255,255,255,0.22)";
-          ctx.fillRect(0, canvas.height - 5, canvas.width, 5);
-          ctx.fillStyle = c2;
-          ctx.fillRect(0, canvas.height - 5, canvas.width * t, 5);
+          ctx.fillStyle = "rgba(0,0,0,0.45)";
+          ctx.fillRect(0, 0, canvas.width, 40);
+          ctx.fillStyle = "#fff";
+          ctx.font = "600 16px -apple-system, BlinkMacSystemFont, sans-serif";
+          ctx.textAlign = "left";
+          ctx.fillText("🎬 " + words, 14, 25);
 
           if (elapsed < durationMs) requestAnimationFrame(frame);
           else resolve();
@@ -2169,13 +2239,12 @@
     });
 
     async function createVideoInChat(topic) {
-      const cleanTopic = String(topic || "").trim() || "Sado AI animasiya";
+      const cleanTopic = String(topic || "").trim() || "Yolda sürən maşın";
       const c = getActiveChat();
       if (c.messages.length === 0) {
         c.title = "🎬 " + cleanTopic.slice(0, 22);
       }
       c.messages.push({ role: "user", content: "🎬 Video yarat: " + cleanTopic });
-      const userMsgIndex = c.messages.length - 1;
       saveChats(chats);
       renderSidebar();
       renderActiveChat();
@@ -2346,7 +2415,6 @@
       };
     }
 
-    /* ---------- Live Voice + Screen Share ---------- */
     async function captureScreenFrame() {
       if (!screenStream || !liveVideo.videoWidth || !liveVideo.videoHeight) return null;
       const canvas = document.createElement("canvas");
@@ -2498,7 +2566,6 @@
       await sendLiveTurn(message.value.trim() || "Ekranımda nə var? Qısa izah et.");
     });
 
-    /* ---------- Markdown / Math / Images / Videos / Artifacts ---------- */
     function escapeHtml(str) {
       return String(str || "")
         .replaceAll("&", "&amp;")
@@ -2595,12 +2662,7 @@
         const art = extractArtifact(lang, code);
         const artId = "a_" + (_artifactSeq++) + "_" + Math.random().toString(36).slice(2, 5);
         _artifacts[artId] = art;
-        codeBlocks.push({
-          lang: art.lang || "kod",
-          code: art.code,
-          artId,
-          name: art.name
-        });
+        codeBlocks.push({ lang: art.lang || "kod", code: art.code, artId, name: art.name });
         return "@@CODEBLOCK" + idx + "@@";
       });
 
@@ -2784,15 +2846,12 @@
       if (isBusy) { showToast("Cavab gözlənilir..."); return; }
       const blob = new Blob([art.code], { type: art.mime || "text/plain;charset=utf-8" });
       const file = new File([blob], art.name || "sado_fayl.txt", { type: art.mime || "text/plain" });
-      selectedFiles.push({
-        file, name: file.name, type: file.type, isImage: false, previewUrl: ""
-      });
+      selectedFiles.push({ file, name: file.name, type: file.type, isImage: false, previewUrl: "" });
       renderChips();
       updateSendBtn();
       showToast("📎 " + file.name + " əlavə olundu");
     }
 
-    /* ---------- Chat render ---------- */
     function renderActiveChat() {
       const c = getActiveChat();
       chatInner.innerHTML = "";
@@ -2805,7 +2864,7 @@
           <p>Sual ver, şəkil, 🎬 video yarat, orb ilə danış və ekran paylaş.</p>
           <div class="suggestions">
             <div class="suggestion">Bu gün hava necədir?</div>
-            <div class="suggestion">Kosmosda raket videosu yarat</div>
+            <div class="suggestion">Yolda sürən maşın videosu yarat</div>
             <div class="suggestion">Mənə pişik şəkli yarat</div>
             <div class="suggestion">Mənə Python faylı yarat</div>
           </div>
@@ -2902,9 +2961,7 @@
       for (let i = 0; i < imagesList.length; i++) {
         try {
           const file = await dataUrlToFile(imagesList[i], "sekil_" + (i + 1) + ".jpg");
-          selectedFiles.push({
-            file, name: file.name, type: "image/jpeg", isImage: true, previewUrl: imagesList[i]
-          });
+          selectedFiles.push({ file, name: file.name, type: "image/jpeg", isImage: true, previewUrl: imagesList[i] });
         } catch {}
       }
       renderChips();
@@ -3026,20 +3083,16 @@
       if (!msg || msg.role !== "user") return;
 
       const oldContent = msg.content || "";
-
       const editBox = document.createElement("div");
       editBox.className = "edit-box";
-
       const ta = document.createElement("textarea");
       ta.value = oldContent;
 
       const actions = document.createElement("div");
       actions.className = "edit-actions";
-
       const cancelBtn = document.createElement("button");
       cancelBtn.className = "edit-cancel";
       cancelBtn.textContent = "Ləğv et";
-
       const saveBtn = document.createElement("button");
       saveBtn.className = "edit-save";
       saveBtn.textContent = "Yadda saxla & Göndər";
@@ -3052,21 +3105,15 @@
       bubbleEl.replaceWith(editBox);
       ta.focus();
 
-      cancelBtn.onclick = () => {
-        if (isBusy) return;
-        editBox.replaceWith(bubbleEl);
-      };
-
+      cancelBtn.onclick = () => { if (!isBusy) editBox.replaceWith(bubbleEl); };
       saveBtn.onclick = async () => {
         if (isBusy) { showToast("Cavab gözlənilir..."); return; }
         const newText = ta.value.trim();
         if (!newText) return;
-
         c.messages[msgIndex].content = newText;
         c.messages = c.messages.slice(0, msgIndex + 1);
         saveChats(chats);
         renderActiveChat();
-
         await requestAssistantReply(c, newText, [], msgIndex);
       };
     }
@@ -3096,8 +3143,7 @@
     message.addEventListener("keydown", (e) => {
       if (e.key === "Enter" && !e.shiftKey) {
         e.preventDefault();
-        if (isBusy) return;
-        if (!sendBtn.disabled) send();
+        if (!isBusy && !sendBtn.disabled) send();
       }
     });
 
@@ -3119,13 +3165,8 @@
       if (imageModeOn) videoModeOn = false;
       imageGenBtn.classList.toggle("active", imageModeOn);
       videoGenBtn.classList.toggle("active", videoModeOn);
-      if (imageModeOn) {
-        showToast("🎨 Şəkil rejimi aktiv");
-        message.placeholder = "Şəkil təsviri yaz...";
-        message.focus();
-      } else {
-        message.placeholder = "Sado AI-yə mesaj yaz...";
-      }
+      message.placeholder = imageModeOn ? "Şəkil təsviri yaz..." : "Sado AI-yə mesaj yaz...";
+      if (imageModeOn) { showToast("🎨 Şəkil rejimi aktiv"); message.focus(); }
     });
 
     videoGenBtn.addEventListener("click", () => {
@@ -3134,13 +3175,8 @@
       if (videoModeOn) imageModeOn = false;
       videoGenBtn.classList.toggle("active", videoModeOn);
       imageGenBtn.classList.toggle("active", imageModeOn);
-      if (videoModeOn) {
-        showToast("🎬 Video rejimi aktiv: mövzu yaz, video yaradılacaq");
-        message.placeholder = "Video mövzusu yaz (məs. kosmosda raket, yağışlı Bakı)...";
-        message.focus();
-      } else {
-        message.placeholder = "Sado AI-yə mesaj yaz...";
-      }
+      message.placeholder = videoModeOn ? "Video mövzusu yaz (məs. yolda sürən maşın)..." : "Sado AI-yə mesaj yaz...";
+      if (videoModeOn) { showToast("🎬 Video rejimi aktiv"); message.focus(); }
     });
 
     plusBtn.addEventListener("click", (e) => {
@@ -3157,15 +3193,11 @@
     });
 
     pickImagesBtn.addEventListener("click", () => {
-      if (isBusy) return;
-      attachMenu.classList.remove("open");
-      imageInput.click();
+      if (!isBusy) { attachMenu.classList.remove("open"); imageInput.click(); }
     });
 
     pickFilesBtn.addEventListener("click", () => {
-      if (isBusy) return;
-      attachMenu.classList.remove("open");
-      fileInput.click();
+      if (!isBusy) { attachMenu.classList.remove("open"); fileInput.click(); }
     });
 
     async function addFiles(fileList) {
@@ -3176,9 +3208,7 @@
         if (isImg) {
           try { previewUrl = await makePreview(f, 900, 0.86); } catch {}
         }
-        selectedFiles.push({
-          file: f, name: f.name, type: f.type || "", isImage: isImg, previewUrl
-        });
+        selectedFiles.push({ file: f, name: f.name, type: f.type || "", isImage: isImg, previewUrl });
       }
       renderChips();
       updateSendBtn();
@@ -3236,7 +3266,6 @@
       }
       recentSection.classList.remove("hidden");
       recentGrid.innerHTML = "";
-
       recentImages.slice(0, 5).forEach((item) => {
         const im = document.createElement("img");
         im.src = item.dataUrl;
@@ -3255,9 +3284,7 @@
 
     function showTyping() {
       const { row, bubble, wrap } = renderMessageRow("assistant", "", [], [], -1);
-      const label = thinkOn
-        ? '<span class="thinking-label">🧠 Dərindən düşünür</span>'
-        : "Yazır";
+      const label = thinkOn ? '<span class="thinking-label">🧠 Dərindən düşünür</span>' : "Yazır";
       bubble.innerHTML = label + ' <span class="typing"><span></span><span></span><span></span></span>';
       typingEl = { row, bubble, wrap };
     }
@@ -3277,15 +3304,12 @@
         while ((idx = buf.indexOf("\n\n")) !== -1) {
           const chunk = buf.slice(0, idx);
           buf = buf.slice(idx + 2);
-
-          const lines = chunk.split(/\r?\n/);
-          for (const line of lines) {
+          for (const line of chunk.split(/\r?\n/)) {
             if (!line.startsWith("data:")) continue;
             const payload = line.slice(5).trim();
             if (!payload) continue;
             let obj;
             try { obj = JSON.parse(payload); } catch { continue; }
-
             if (obj.error) {
               const err = new Error(obj.error);
               err.isServerError = true;
@@ -3302,7 +3326,6 @@
           }
         }
       }
-
       return full;
     }
 
@@ -3337,8 +3360,7 @@
       let renderTimer = null;
 
       const updateBubble = (text) => {
-        if (!typingEl) return;
-        typingEl.bubble.innerHTML = renderMarkdown(text);
+        if (typingEl) typingEl.bubble.innerHTML = renderMarkdown(text);
       };
       const scheduleRender = () => {
         if (renderTimer) return;
@@ -3350,21 +3372,12 @@
       };
 
       try {
-        const res = await fetch("/api/chat", {
-          method: "POST",
-          body: formData,
-          signal: currentAbort.signal
-        });
-
+        const res = await fetch("/api/chat", { method: "POST", body: formData, signal: currentAbort.signal });
         if (!res.ok) {
           let errMsg = "Server xətası (" + res.status + ")";
-          try {
-            const d = await res.json();
-            if (d && d.error) errMsg = d.error;
-          } catch {}
+          try { const d = await res.json(); if (d && d.error) errMsg = d.error; } catch {}
           throw new Error(errMsg);
         }
-
         const ct = (res.headers.get("content-type") || "").toLowerCase();
         if (ct.includes("text/event-stream") && res.body) {
           const finalReply = await consumeSSE(res, (full) => {
@@ -3372,29 +3385,20 @@
             latestText = full;
             scheduleRender();
           });
-
           if (renderTimer) { clearTimeout(renderTimer); renderTimer = null; }
-
           replyText = finalReply || latestText || "";
           if (typingEl) {
             typingEl.bubble.innerHTML = renderMarkdown(replyText);
             renderMathIn(typingEl.bubble);
-            chat.scrollTop = chat.scrollHeight;
           }
         } else {
           const data = await res.json();
           replyText = data.reply || "";
-          if (typingEl) {
-            typingEl.bubble.innerHTML = renderMarkdown(replyText);
-            renderMathIn(typingEl.bubble);
-          }
         }
       } catch (err) {
         if (renderTimer) { clearTimeout(renderTimer); renderTimer = null; }
-
         if (err.name === "AbortError") {
-          const partial = (latestText || "").trim();
-          replyText = partial || "⏹ Cavab dayandırıldı.";
+          replyText = (latestText || "").trim() || "⏹ Cavab dayandırıldı.";
           showToast("Dayandırıldı");
         } else if (!receivedAnyDelta) {
           try {
@@ -3405,19 +3409,12 @@
             fd2.append("image_mode", imageModeOn);
             fd2.append("history", JSON.stringify(historyArr));
             filesToSend.forEach((f) => fd2.append("files", f));
-
-            const res2 = await fetch("/api/chat", {
-              method: "POST",
-              body: fd2,
-              signal: currentAbort ? currentAbort.signal : undefined
-            });
+            const res2 = await fetch("/api/chat", { method: "POST", body: fd2 });
             const data2 = await res2.json().catch(() => ({}));
             if (!res2.ok) throw new Error(data2.error || ("HTTP " + res2.status));
             replyText = data2.reply || "";
           } catch (err2) {
-            replyText = err2.name === "AbortError"
-              ? ((latestText || "").trim() || "⏹ Cavab dayandırıldı.")
-              : ("Xəta: " + (err2.message || err.message));
+            replyText = "Xəta: " + (err2.message || err.message);
           }
         } else {
           replyText = (latestText || "").trim() || ("Xəta: " + err.message);
@@ -3431,7 +3428,6 @@
         renderActiveChat();
         chat.scrollTop = chat.scrollHeight;
         typingEl = null;
-
         if (autoSpeak && replyText && !replyText.startsWith("Xəta") && !replyText.startsWith("⏹")) {
           speakText(replyText, true);
         }
@@ -3457,13 +3453,11 @@
       }
 
       const c = getActiveChat();
-
       const filesToSend = selectedFiles.map(x => x.file);
       const fileNames = selectedFiles.map(x => x.name);
       const imagesPreview = selectedFiles.filter(x => x.isImage && x.previewUrl).map(x => x.previewUrl);
 
       let displayText = text || (imagesPreview.length ? "Şəkli oxu və izah et" : "Faylı oxu");
-
       if (imageModeOn && text && !/şəkil|rəsm|foto|draw|image/i.test(text)) {
         displayText = "Şəkil yarat: " + text;
       }
@@ -3472,21 +3466,14 @@
         c.title = displayText.slice(0, 26) + (displayText.length > 26 ? "..." : "");
       }
 
-      c.messages.push({
-        role: "user",
-        content: displayText,
-        files: fileNames,
-        images: imagesPreview
-      });
+      c.messages.push({ role: "user", content: displayText, files: fileNames, images: imagesPreview });
       const userMsgIndex = c.messages.length - 1;
       saveChats(chats);
       renderSidebar();
       renderActiveChat();
 
       if (imagesPreview.length) {
-        selectedFiles.filter(x => x.isImage).forEach((it) => {
-          recentImages.unshift({ name: it.name, dataUrl: it.previewUrl });
-        });
+        selectedFiles.filter(x => x.isImage).forEach((it) => recentImages.unshift({ name: it.name, dataUrl: it.previewUrl }));
         recentImages = recentImages.slice(0, 5);
         saveRecentImages();
       }
@@ -3504,7 +3491,6 @@
       else send();
     });
 
-    /* ---------- Init ---------- */
     renderSidebar();
     renderActiveChat();
     bindSuggestions();
