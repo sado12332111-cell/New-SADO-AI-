@@ -4,7 +4,58 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Sado AI</title>
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="https://accounts.google.com/gsi/client" async defer>
+    // --- Settings & Language Patch ---
+    const LANG_KEY = "sado_lang_v12";
+    const TOKEN_KEY = "sado_google_token_v12";
+    let currentLang = localStorage.getItem(LANG_KEY) || "en";
+    const LANGUAGES = [
+      { code: "en", label: "English", speech: "en-US" },
+      { code: "az", label: "Azərbaycanca", speech: "az-AZ" },
+      { code: "tr", label: "Türkçe", speech: "tr-TR" },
+      { code: "ru", label: "Русский", speech: "ru-RU" },
+      { code: "de", label: "Deutsch", speech: "de-DE" },
+      { code: "fr", label: "Français", speech: "fr-FR" },
+      { code: "es", label: "Español", speech: "es-ES" },
+      { code: "it", label: "Italiano", speech: "it-IT" },
+      { code: "pt", label: "Português", speech: "pt-PT" },
+      { code: "ar", label: "العربية", speech: "ar-SA" },
+      { code: "zh", label: "中文", speech: "zh-CN" },
+      { code: "ja", label: "日本語", speech: "ja-JP" },
+      { code: "ko", label: "한국어", speech: "ko-KR" },
+      { code: "hi", label: "हिन्दी", speech: "hi-IN" },
+      { code: "uk", label: "Українська", speech: "uk-UA" },
+      { code: "fa", label: "فارسی", speech: "fa-IR" }
+    ];
+    (function initSettingsPatch() {
+      const sBtn = document.getElementById("settingsBtn");
+      const sModal = document.getElementById("settingsModal");
+      const cBtn = document.getElementById("closeSettingsBtn");
+      const list = document.getElementById("langList");
+      function renderLangs() {
+        if (!list) return;
+        list.innerHTML = "";
+        LANGUAGES.forEach(l => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.style.cssText = "display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-radius:10px;border:1px solid " + (l.code === currentLang ? "#2563eb" : "#e5e7eb") + ";background:" + (l.code === currentLang ? "#eff6ff" : "#fff") + ";color:" + (l.code === currentLang ? "#1d4ed8" : "#18181b") + ";cursor:pointer;font-size:14px;";
+          btn.innerHTML = "<span>" + l.label + "</span><span>" + (l.code === currentLang ? "✓" : l.code.toUpperCase()) + "</span>";
+          btn.onclick = () => {
+            currentLang = l.code;
+            localStorage.setItem(LANG_KEY, currentLang);
+            if (typeof recognition !== "undefined" && recognition) recognition.lang = l.speech;
+            renderLangs();
+            if (typeof showToast === "function") showToast(l.label);
+          };
+          list.appendChild(btn);
+        });
+      }
+      if (sBtn && sModal) sBtn.addEventListener("click", () => { renderLangs(); sModal.classList.add("open"); });
+      if (cBtn && sModal) cBtn.addEventListener("click", () => sModal.classList.remove("open"));
+      if (sModal) sModal.addEventListener("click", (e) => { if (e.target === sModal) sModal.classList.remove("open"); });
+    })();
+
+  </script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -960,6 +1011,12 @@
       .artifact-card { flex-wrap: wrap; }
       .artifact-btns { width: 100%; justify-content: flex-end; }
     }
+  
+    /* Blue/Snow Orb Override */
+    .sado-orb {
+      background: radial-gradient(circle at 35% 28%, #dbeafe 0%, #60a5fa 45%, #2563eb 85%, #1d4ed8 100%) !important;
+      box-shadow: 0 18px 50px rgba(37, 99, 235, 0.28) !important;
+    }
   </style>
 </head>
 <body>
@@ -993,6 +1050,7 @@
         <button class="top-new" id="topNewBtn" title="Yeni söhbət">+ Yeni</button>
         <button class="live-top" id="liveBtn" title="Canlı səs və ekran paylaşımı">📺 Canlı</button>
         <button class="sound-top" id="soundBtn" title="Səsli oxu">🔊</button>
+        <button class="sound-top" id="settingsBtn" title="Settings">⚙️</button>
         <button class="close-top" id="closeTopBtn" title="Bağla">✕</button>
       </div>
 
@@ -1583,6 +1641,9 @@
         });
         if (res.ok) {
           const data = await res.json().catch(() => ({}));
+          if (data && data.fallback_image_url) {
+            return { url: data.fallback_image_url, title: prompt, isLocal: false, kind: "image" };
+          }
           if (data && data.video_url) {
             return { url: data.video_url, title: prompt, isLocal: false };
           }
@@ -3350,6 +3411,7 @@
       formData.append("image_mode", imageModeOn);
       formData.append("history", JSON.stringify(historyArr));
       filesToSend.forEach((f) => formData.append("files", f));
+      formData.append("lang", typeof currentLang !== "undefined" ? currentLang : "en");
       formData.append("stream", "true");
 
       currentAbort = new AbortController();
@@ -3502,5 +3564,20 @@
       window.speechSynthesis.onvoiceschanged = () => pickBestVoice();
     }
   </script>
+
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="google-modal">
+      <div class="g-head">
+        <div>
+          <div class="g-title">⚙️ Settings</div>
+          <div class="g-sub">Language</div>
+        </div>
+        <button class="g-close" id="closeSettingsBtn">✕</button>
+      </div>
+      <div style="padding:12px 16px 18px;max-height:60vh;overflow-y:auto;">
+        <div id="langList" style="display:flex;flex-direction:column;gap:6px;"></div>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
